@@ -58322,15 +58322,15 @@
           "src": "ai_expand_2026_08"
         },
         {
-          "题": "He came to school ____ his new bike.",
-          "答案": "by",
-          "提示": "by后接交通方式表示乘坐某种交通工具",
+          "题": "He got ____ his new bike and rode it to school.",
+          "答案": "on",
+          "提示": "get on his bike 表示骑上他的自行车；只说出行方式时用 by bike，bike 前不加 his。",
           "src": "ai_expand_2026_08"
         },
         {
-          "题": "Please finish the work ____ Friday.",
+          "题": "The teacher accepts work sent early or exactly at 5 p.m. on Friday, but not after that. To be on time, the work must arrive ____ 5 p.m. on Friday.",
           "答案": "by",
-          "提示": "by表示不迟于某个时间点",
+          "提示": "by 表示不迟于这个时刻，刚好 5 点也算；before 不含 5 点，at 则只表示正好 5 点。",
           "src": "ai_expand_2026_08"
         },
         {
