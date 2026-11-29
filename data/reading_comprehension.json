@@ -778,5 +778,239 @@
       "只有队员们感到惊讶，教练没有。"
     ],
     "hint": "not only ... but also ... 表示不但……而且……。"
+  },
+  {
+    "id": "nov29_read_01",
+    "grade": "L1",
+    "topic": "时间",
+    "question": "Amy washes her hands before she feeds the rabbit.",
+    "answer": "埃米喂兔子前洗手。",
+    "options": [
+      "埃米喂兔子前洗手。",
+      "埃米喂兔子后洗手。",
+      "埃米喂兔子的时候也在洗手。"
+    ],
+    "hint": "before 后面是较晚发生的动作。"
+  },
+  {
+    "id": "nov29_read_02",
+    "grade": "L1",
+    "topic": "数量",
+    "question": "Only a few seats are empty near the door.",
+    "answer": "门边只有几个空座位。",
+    "options": [
+      "门边只有几个空座位。",
+      "门边只有几个座位有人坐。",
+      "门边所有座位都是空的。"
+    ],
+    "hint": "a few seats are empty 数的是空座位。"
+  },
+  {
+    "id": "nov29_read_03",
+    "grade": "L1",
+    "topic": "频率",
+    "question": "Leo hardly ever takes the bus on Fridays.",
+    "answer": "利奥星期五几乎从不坐公交车。",
+    "options": [
+      "利奥星期五几乎从不坐公交车。",
+      "利奥每周五都坐公交车。",
+      "利奥只在星期五坐公交车。"
+    ],
+    "hint": "hardly ever 表示几乎从不。"
+  },
+  {
+    "id": "nov29_read_04",
+    "grade": "L1",
+    "topic": "物主",
+    "question": "The blue gloves are hers, but the scarf is mine.",
+    "answer": "蓝手套是她的，但围巾是我的。",
+    "options": [
+      "蓝手套是她的，但围巾是我的。",
+      "蓝手套是我的，但围巾是她的。",
+      "蓝手套和围巾都是她的。"
+    ],
+    "hint": "hers 和 mine 分别代替她的东西和我的东西。"
+  },
+  {
+    "id": "nov29_read_05",
+    "grade": "L1",
+    "topic": "祈使句",
+    "question": "Don't wake the baby until seven.",
+    "answer": "七点以前别叫醒宝宝。",
+    "options": [
+      "七点以前别叫醒宝宝。",
+      "一定要在七点之前叫醒宝宝。",
+      "七点以后别叫醒宝宝。"
+    ],
+    "hint": "until seven 给出了禁止叫醒的截止时间。"
+  },
+  {
+    "id": "nov29_read_06",
+    "grade": "L1",
+    "topic": "方位",
+    "question": "The desk between the two windows is Ben's.",
+    "answer": "两扇窗户之间的书桌是本的。",
+    "options": [
+      "两扇窗户之间的书桌是本的。",
+      "书桌和窗户之间站着本。",
+      "两扇窗户旁边各有一张本的书桌。"
+    ],
+    "hint": "between the two windows 修饰单数名词 desk。"
+  },
+  {
+    "id": "nov29_read_07",
+    "grade": "L2",
+    "topic": "时间从句",
+    "question": "I was packing my bag when the lights went out.",
+    "answer": "灯熄灭时，我正在收拾包。",
+    "options": [
+      "灯熄灭时，我正在收拾包。",
+      "我收拾完包后关了灯。",
+      "灯一亮我就开始收拾包。"
+    ],
+    "hint": "was packing 表示当时正在做的事。"
+  },
+  {
+    "id": "nov29_read_08",
+    "grade": "L2",
+    "topic": "比较",
+    "question": "This route is less crowded than the one by the lake.",
+    "answer": "这条路没有湖边那条路拥挤。",
+    "options": [
+      "这条路没有湖边那条路拥挤。",
+      "这条路比湖边那条路拥挤。",
+      "两条路一样拥挤。"
+    ],
+    "hint": "less crowded than 指拥挤程度较低。"
+  },
+  {
+    "id": "nov29_read_09",
+    "grade": "L2",
+    "topic": "词义",
+    "question": "Nora has kept the guidebook for a week.",
+    "answer": "诺拉保管这本指南已有一周。",
+    "options": [
+      "诺拉保管这本指南已有一周。",
+      "诺拉一周后才会拿到指南。",
+      "诺拉每周都买一本指南。"
+    ],
+    "hint": "has kept 配合 for a week 表示持续到现在。"
+  },
+  {
+    "id": "nov29_read_10",
+    "grade": "L2",
+    "topic": "条件从句",
+    "question": "You can use my tablet as long as you return it tonight.",
+    "answer": "只要你今晚归还，就可以用我的平板。",
+    "options": [
+      "只要你今晚归还，就可以用我的平板。",
+      "即使你今晚不还，也可以用我的平板。",
+      "今晚归还之后你才能开始用我的平板。"
+    ],
+    "hint": "as long as 引出使用平板的条件。"
+  },
+  {
+    "id": "nov29_read_11",
+    "grade": "L2",
+    "topic": "非谓语",
+    "question": "We stopped to check the map at the bridge.",
+    "answer": "我们在桥边停下来查看地图。",
+    "options": [
+      "我们在桥边停下来查看地图。",
+      "我们到了桥边就停止看地图。",
+      "我们看完地图才决定去桥边。"
+    ],
+    "hint": "stop to do 表示停下原来的事去做另一件事。"
+  },
+  {
+    "id": "nov29_read_12",
+    "grade": "L2",
+    "topic": "数量",
+    "question": "Neither of the twins missed the last bus.",
+    "answer": "这对双胞胎都赶上了末班车。",
+    "options": [
+      "这对双胞胎都赶上了末班车。",
+      "这对双胞胎都错过了末班车。",
+      "这对双胞胎只有一个赶上了末班车。"
+    ],
+    "hint": "neither 否定两个人；miss 在这里指没赶上。"
+  },
+  {
+    "id": "nov29_read_13",
+    "grade": "L3",
+    "topic": "被动语态",
+    "question": "The old photos will be shown after the talk.",
+    "answer": "讲座结束后将展出这些老照片。",
+    "options": [
+      "讲座结束后将展出这些老照片。",
+      "这些老照片已在讲座前展出。",
+      "讲座将在老照片展出后开始。"
+    ],
+    "hint": "will be shown 表示将来被展出，after 指明顺序。"
+  },
+  {
+    "id": "nov29_read_14",
+    "grade": "L3",
+    "topic": "宾语从句",
+    "question": "Mia asked how long the shop had been closed.",
+    "answer": "米娅问这家店已经关门多久了。",
+    "options": [
+      "米娅问这家店已经关门多久了。",
+      "米娅问这家店还要多久才关门。",
+      "米娅问这家店为什么关门。"
+    ],
+    "hint": "how long 问时长，had been closed 指提问前已持续的状态。"
+  },
+  {
+    "id": "nov29_read_15",
+    "grade": "L3",
+    "topic": "定语从句",
+    "question": "The nurse who found my wallet works upstairs.",
+    "answer": "捡到我钱包的护士在楼上工作。",
+    "options": [
+      "捡到我钱包的护士在楼上工作。",
+      "我在楼上捡到了护士的钱包。",
+      "护士捡到的钱包一直放在楼上。"
+    ],
+    "hint": "who found my wallet 修饰 nurse；works 是主句谓语。"
+  },
+  {
+    "id": "nov29_read_16",
+    "grade": "L3",
+    "topic": "让步从句",
+    "question": "Although the clock was slow, we caught the train.",
+    "answer": "尽管钟走得慢，我们还是赶上了火车。",
+    "options": [
+      "尽管钟走得慢，我们还是赶上了火车。",
+      "因为钟走得慢，我们错过了火车。",
+      "尽管赶上了火车，我们还是把钟拨慢了。"
+    ],
+    "hint": "although 引出让步，caught 表示已经赶上。"
+  },
+  {
+    "id": "nov29_read_17",
+    "grade": "L3",
+    "topic": "过去完成时",
+    "question": "By the time I reached the hall, the guests had left.",
+    "answer": "我到达大厅时，客人们已经离开了。",
+    "options": [
+      "我到达大厅时，客人们已经离开了。",
+      "我离开大厅以后客人们才到。",
+      "我到大厅之后客人们才离开。"
+    ],
+    "hint": "had left 发生在 reached 之前。"
+  },
+  {
+    "id": "nov29_read_18",
+    "grade": "L3",
+    "topic": "条件从句",
+    "question": "Unless the wind dies down, the race will be delayed.",
+    "answer": "如果风不减弱，比赛将推迟。",
+    "options": [
+      "如果风不减弱，比赛将推迟。",
+      "只要风减弱，比赛就一定推迟。",
+      "无论风是否减弱，比赛都已取消。"
+    ],
+    "hint": "unless 相当于 if ... not；delayed 是推迟。"
   }
 ]

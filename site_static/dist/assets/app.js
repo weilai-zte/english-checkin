@@ -913,6 +913,16 @@ document.addEventListener('input', function(e) {
     }
     return picked;
   }
+  function sampleWithNewFirst(pool, count, keyFn) {
+    const seen = progress.question_seen_count || {};
+    const recent = recentSeenKeys(7, false);
+    const fresh = pool.filter(q => q.id && q.id.startsWith('nov29_') &&
+      !seen[keyFn(q)] && !recent.has(keyFn(q)));
+    const first = sample(fresh, count);
+    if (first.length === count) return first;
+    const rest = pool.filter(q => !first.includes(q));
+    return first.concat(sampleUnseen(rest, count - first.length, keyFn));
+  }
   function bumpSeenCount(key, delta) {
     if (!progress.question_seen_count) progress.question_seen_count = {};
     progress.question_seen_count[key] = (progress.question_seen_count[key] || 0) + (delta || 1);
@@ -2466,7 +2476,7 @@ document.addEventListener('input', function(e) {
     const spec = DRILL_SPECS[type];
     const pool = drillPool(type);
     if (!pool.length) { navigate('home'); return; }
-    const picked = sampleUnseen(recentAvoidingPool(pool, q => drillSeenKey(type, q)),
+    const picked = sampleWithNewFirst(recentAvoidingPool(pool, q => drillSeenKey(type, q)),
                                 Math.min(10, pool.length), q => drillSeenKey(type, q));
     const questions = picked.map(q => ({
       q: type === 'phonetic' ? q.question.replace(/划线|所标/g, '') : q.question,
@@ -2763,7 +2773,7 @@ document.addEventListener('input', function(e) {
   function renderTranslate(app) {
     _rng = seededRandom(makeSeed('translate'));
     const pool = translationPoolForDifficulty();
-    const sents = sample(recentAvoidingPool(pool, s => 'tr::' + (s.en || s.cn)), Math.min(5, pool.length));
+    const sents = sampleWithNewFirst(pool, Math.min(5, pool.length), s => 'tr::' + (s.en || s.cn));
     const cleanAnswer = value => value.toLowerCase().replace(/[^a-z']/g, '');
 
     app.innerHTML = `
@@ -2885,6 +2895,7 @@ document.addEventListener('input', function(e) {
       });
       progress.wrong_grammar = progress.wrong_grammar.slice(-100);
       saveProgress();
+      sents.forEach(s => bumpSeenCount('tr::' + (s.en || s.cn), 1));
       markSeen(sents.map(s => 'tr::' + (s.en || s.cn)));
       toast(`${totalCorrect}/${sents.length}` + (totalCorrect === sents.length ? ' 完全正确' : ' 答对'), 2500);
       app.querySelector('#tr-submit').style.display = 'none';
@@ -2899,7 +2910,7 @@ document.addEventListener('input', function(e) {
     const choiceBank = schoolGradePool(D.reading_questions || []);
     if (!bank.length || !choiceBank.length) { navigate('home'); return; }
     const choiceKey = q => 'reading-choice::' + q.id;
-    const choices = sampleUnseen(recentAvoidingPool(choiceBank, choiceKey), Math.min(5, choiceBank.length), choiceKey);
+    const choices = sampleWithNewFirst(recentAvoidingPool(choiceBank, choiceKey), Math.min(5, choiceBank.length), choiceKey);
     const usedSentences = new Set(choices.map(q => q.question.trim().toLowerCase()));
     const writingPool = bank.filter(q => {
       const sentence = (q.en || '').trim().toLowerCase();
@@ -2908,7 +2919,7 @@ document.addEventListener('input', function(e) {
       return true;
     });
     const writeKey = q => 'reading-write::' + q.en;
-    const writing = sampleUnseen(recentAvoidingPool(writingPool, writeKey), Math.min(5, writingPool.length), writeKey);
+    const writing = sampleWithNewFirst(recentAvoidingPool(writingPool, writeKey), Math.min(5, writingPool.length), writeKey);
     const questions = shuffle([
       ...choices.map(q => ({ kind: 'choice', en: q.question, answer: q.answer, hint: q.hint, options: shuffle(q.options.slice()), seenKey: choiceKey(q) })),
       ...writing.map(q => ({ kind: 'write', en: q.en, answer: q.cn, hint: q.hint, seenKey: writeKey(q) })),

@@ -7,7 +7,7 @@ BANK = Path(__file__).resolve().parents[1] / 'data' / 'reading_comprehension.jso
 
 def test_reading_bank_has_balanced_grade_pools_and_valid_options():
     questions = json.loads(BANK.read_text(encoding='utf-8'))
-    assert Counter(q['grade'] for q in questions) == {'L1': 20, 'L2': 20, 'L3': 20}
+    assert Counter(q['grade'] for q in questions) == {'L1': 26, 'L2': 26, 'L3': 26}
     assert len({q['id'] for q in questions}) == len(questions)
     assert len({q['question'].lower() for q in questions}) == len(questions)
     for q in questions:

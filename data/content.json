@@ -3,22 +3,22 @@
     "schema_version": "2.0",
     "title": "初中英语统一内容库",
     "description": "所有内容类型 (vocab/grammar/translate/tense) 统一为 flat + tags 结构,可按 type/grade/topic/freq/difficulty 等属性过滤",
-    "total": 5395,
+    "total": 5404,
     "type_count": {
       "vocab": 3834,
       "grammar": 108,
       "translate": 534,
       "tense": 324,
       "cloze": 105,
-      "confusable": 122,
+      "confusable": 131,
       "nonfinite": 123,
       "phonetic": 120,
       "wordform": 125
     },
     "grade_count": {
-      "L1": 1969,
-      "L2": 2118,
-      "L3": 1308
+      "L1": 1972,
+      "L2": 2121,
+      "L3": 1311
     },
     "filter_attrs": [
       "type",
@@ -45,7 +45,8 @@
       "data/drill_bank_nonfinite_2026_10.json",
       "data/drill_bank_phonetic_2026_10.json",
       "data/drill_bank_wordform_2026_10.json",
-      "data/drill_bank_cloze_2026_11.json"
+      "data/drill_bank_cloze_2026_11.json",
+      "nov29_2026"
     ],
     "note": "vocab 已按 (word, grade) 去重,合并 src junior/pdf983/legacy 的字段",
     "coverage_standard": "36 个初中核心知识点，每项至少 6 道练习"
@@ -98287,6 +98288,195 @@
         "非谓语动词"
       ],
       "src": "codex_expand_2026_10"
+    },
+    {
+      "id": "nov29_cf_01",
+      "type": "confusable",
+      "grade": "L1",
+      "topic": "wear / put on",
+      "freq": 4,
+      "difficulty": "easy",
+      "question": "It is cold outside. Please ____ your gloves before you leave.",
+      "options": [
+        "put on",
+        "wears",
+        "dress",
+        "in"
+      ],
+      "answer": "put on",
+      "hint": "put on 强调戴上手套的动作。",
+      "knowledge_points": [
+        "易混词辨析"
+      ],
+      "src": "nov29_2026"
+    },
+    {
+      "id": "nov29_cf_02",
+      "type": "confusable",
+      "grade": "L1",
+      "topic": "hear / listen",
+      "freq": 4,
+      "difficulty": "medium",
+      "question": "Please ____ to the last line of the song again.",
+      "options": [
+        "listen",
+        "hear",
+        "sound",
+        "heard"
+      ],
+      "answer": "listen",
+      "hint": "listen to 表示有意去听，hear 直接接宾语。",
+      "knowledge_points": [
+        "易混词辨析"
+      ],
+      "src": "nov29_2026"
+    },
+    {
+      "id": "nov29_cf_03",
+      "type": "confusable",
+      "grade": "L1",
+      "topic": "bring / take",
+      "freq": 4,
+      "difficulty": "hard",
+      "question": "I am waiting here at the gate. Can you ____ my coat to me?",
+      "options": [
+        "bring",
+        "borrow",
+        "wear",
+        "lend"
+      ],
+      "answer": "bring",
+      "hint": "bring ... to me 指把东西带到说话人这里。",
+      "knowledge_points": [
+        "易混词辨析"
+      ],
+      "src": "nov29_2026"
+    },
+    {
+      "id": "nov29_cf_04",
+      "type": "confusable",
+      "grade": "L2",
+      "topic": "cost / spend",
+      "freq": 4,
+      "difficulty": "easy",
+      "question": "The two tickets ____ us eighty yuan yesterday.",
+      "options": [
+        "cost",
+        "spent",
+        "paid",
+        "took"
+      ],
+      "answer": "cost",
+      "hint": "物作主语，cost sb money 表示某物花了某人多少钱。",
+      "knowledge_points": [
+        "易混词辨析"
+      ],
+      "src": "nov29_2026"
+    },
+    {
+      "id": "nov29_cf_05",
+      "type": "confusable",
+      "grade": "L2",
+      "topic": "since / for",
+      "freq": 4,
+      "difficulty": "medium",
+      "question": "We have lived above the bakery ____ it opened in May.",
+      "options": [
+        "since",
+        "for",
+        "during",
+        "until"
+      ],
+      "answer": "since",
+      "hint": "since 后接过去发生的事，表示持续状态的起点。",
+      "knowledge_points": [
+        "易混词辨析"
+      ],
+      "src": "nov29_2026"
+    },
+    {
+      "id": "nov29_cf_06",
+      "type": "confusable",
+      "grade": "L2",
+      "topic": "alone / lonely",
+      "freq": 4,
+      "difficulty": "hard",
+      "question": "Jin lives alone but loves the quiet. She never feels ____ or wishes for company.",
+      "options": [
+        "lonely",
+        "loneliness",
+        "lonelier than",
+        "a loneliness"
+      ],
+      "answer": "lonely",
+      "hint": "lives alone 指独自居住；feel lonely 指主观上感到孤单。",
+      "knowledge_points": [
+        "易混词辨析"
+      ],
+      "src": "nov29_2026"
+    },
+    {
+      "id": "nov29_cf_07",
+      "type": "confusable",
+      "grade": "L3",
+      "topic": "rise / raise",
+      "freq": 4,
+      "difficulty": "easy",
+      "question": "Please ____ your voice so the people at the back can hear.",
+      "options": [
+        "raise",
+        "rise",
+        "arise",
+        "rose"
+      ],
+      "answer": "raise",
+      "hint": "raise 是及物动词，raise your voice 指提高嗓音。",
+      "knowledge_points": [
+        "易混词辨析"
+      ],
+      "src": "nov29_2026"
+    },
+    {
+      "id": "nov29_cf_08",
+      "type": "confusable",
+      "grade": "L3",
+      "topic": "except / besides",
+      "freq": 4,
+      "difficulty": "medium",
+      "question": "Everyone handed in a poster ____ Ella, who was still drawing hers.",
+      "options": [
+        "except",
+        "besides",
+        "including",
+        "among"
+      ],
+      "answer": "except",
+      "hint": "Ella 还在画，说明她被排除在已经交稿的人之外。",
+      "knowledge_points": [
+        "易混词辨析"
+      ],
+      "src": "nov29_2026"
+    },
+    {
+      "id": "nov29_cf_09",
+      "type": "confusable",
+      "grade": "L3",
+      "topic": "lay / lie",
+      "freq": 4,
+      "difficulty": "hard",
+      "question": "Yesterday the guide ____ the old map flat on the table.",
+      "options": [
+        "laid",
+        "lay",
+        "lain",
+        "lied"
+      ],
+      "answer": "laid",
+      "hint": "lay sth flat 指把东西平放，过去式是 laid。",
+      "knowledge_points": [
+        "易混词辨析"
+      ],
+      "src": "nov29_2026"
     }
   ]
 }
