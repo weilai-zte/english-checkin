@@ -2,12 +2,10 @@
 import functools
 import http.server
 import json
-import shutil
 import threading
 from pathlib import Path
 
 import pytest
-from playwright.sync_api import sync_playwright
 
 
 @pytest.fixture(scope='module')
@@ -24,17 +22,12 @@ def static_site():
 
 
 @pytest.fixture
-def isolated_page():
-    chrome = shutil.which('google-chrome')
-    mac_chrome = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
-    if not chrome and mac_chrome.exists():
-        chrome = str(mac_chrome)
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, executable_path=chrome)
-        context = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+def isolated_page(browser):
+    context = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+    try:
         yield context.new_page()
+    finally:
         context.close()
-        browser.close()
 
 
 @pytest.mark.parametrize('grade', ['g7', 'g8', 'g9'])

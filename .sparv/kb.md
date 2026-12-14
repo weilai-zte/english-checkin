@@ -70,3 +70,4 @@ else:
 - [stats_page division by zero]: Guard `max_wrong or 1` for empty topic lists
 - [account sync overwrite]: Supabase upsert 前必须先读取账号行并 `mergeProgress()`；读取失败时禁止写入，避免新浏览器空进度覆盖历史
 - [tense distractors]: 旧逻辑从全题答案池乱抽干扰项导致词根完全不同（用户原话：一眼排除）；必须用 `tenseDistractors()` 走 IRREGULAR_VERBS + 规则变形表生成同词根变体
+- [2026-12-14] 语境专项用可选 `progress.p0` 增量字段。首次卷和纠错卷用同一尝试 ID 独立存储，训练、原题复习、陌生基线和延迟验证分别记录。跨设备合并优先保留已完成尝试，旧题只加入训练库。P0 和原有打卡草稿分别保存。

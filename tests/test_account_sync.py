@@ -363,7 +363,8 @@ def test_safe_cloud_write_preserves_existing_remote_history():
     """端到端模拟：新浏览器写账号行前，必须带上已有云端历史。"""
     blocks = "\n".join(
         _function_block(name)
-        for name in ("defaultProgress", "mergeProgress", "remoteRowProgress", "syncToSupabaseNow")
+        for name in ("defaultProgress", "mergeP0Progress", "mergeProgress", "remoteRowProgress",
+                     "mergeP0SyncState", "syncToSupabaseNow")
     )
     result = _run_node(
         r"""
@@ -421,3 +422,37 @@ async function loadFromRemoteByKey() {
         "mastered": ["apple"],
         "devices": ["new-browser", "old-browser"],
     }
+
+
+def test_p0_merge_keeps_first_answer_and_legacy_records_after_retry():
+    source = "\n".join(_function_block(name) for name in ("mergeP0Progress", "mergeProgress"))
+    result = _run_node(source + r"""
+const local = {
+  checkins: [{date: '2026-12-13', grammar_id: 'old', score: '2/3'}],
+  wrong_words: [{word: 'book', date: '2026-12-13'}],
+  p0: {
+    attempts: [{id: 'q1', first: {answer: 'but'}}],
+    sessions: {daily: {updatedAt: '2026-12-14T09:50:00Z', index: 0}},
+    settings: {starts: {logic: 0}}, settingsUpdatedAt: '2026-12-13T09:00:00Z',
+  },
+};
+const remote = {
+  p0: {
+    attempts: [
+      {id: 'q1', first: {answer: 'but'}, final: {answer: 'so'}, finishedAt: '2026-12-14T09:45:00Z'},
+      {id: 'q2', first: {answer: 'however'}},
+    ],
+    sessions: {daily: {updatedAt: '2026-12-14T09:45:00Z', completedAt: '2026-12-14T09:45:00Z', index: 1}},
+    settings: {starts: {logic: 2}}, settingsUpdatedAt: '2026-12-14T09:00:00Z',
+  },
+};
+console.log(JSON.stringify(mergeProgress(mergeProgress(local, remote), remote)));
+""")
+    assert result["checkins"][0]["score"] == "2/3"
+    assert result["wrong_words"][0]["word"] == "book"
+    state = result["p0"]
+    assert len(state["attempts"]) == 2
+    assert state["attempts"][0]["first"]["answer"] == "but"
+    assert state["attempts"][0]["final"]["answer"] == "so"
+    assert state["sessions"]["daily"]["index"] == 1
+    assert state["settings"]["starts"]["logic"] == 2

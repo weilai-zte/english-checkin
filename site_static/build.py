@@ -290,12 +290,16 @@ INDEX_HTML = """<!DOCTYPE html>
 <title>初中英语打卡</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/p0.css">
 </head>
 <body>
 <div id="app"></div>
 <div id="toast" class="toast"></div>
 <script src="assets/vendor/supabase.min.js"></script>
 <script src="assets/data.js"></script>
+<script src="assets/p0_bank.js"></script>
+<script src="assets/p0_engine.js"></script>
+<script src="assets/p0_ui.js"></script>
 <script src="assets/games/_shared.js"></script>
 <script src="assets/games/memory.js"></script>
 <script src="assets/games/wordle.js"></script>
@@ -330,11 +334,14 @@ def write_netlify_config():
 def copy_assets():
     ASSETS.mkdir(parents=True, exist_ok=True)
     # main entry assets
-    for f in ("style.css", "app.js"):
-        src = HERE / f
-        if src.exists():
-            shutil.copy(src, ASSETS / f)
-            print(f"  ✓ {f}")
+    for f in ("style.css", "app.js", "p0.css", "p0_engine.js", "p0_ui.js"):
+        shutil.copy(HERE / f, ASSETS / f)
+        print(f"  ✓ {f}")
+    bank = json.loads((PROJECT_ROOT / "data" / "p0_bank.json").read_text(encoding="utf-8"))
+    (ASSETS / "p0_bank.js").write_text(
+        "window.P0Bank = " + json.dumps(bank, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        encoding="utf-8",
+    )
     knowledge_src = HERE / "assets" / "knowledge"
     if knowledge_src.is_dir():
         knowledge_dst = ASSETS / "knowledge"

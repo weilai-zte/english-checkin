@@ -1,7 +1,9 @@
 """
 E2E tests for english-checkin Flask app.
-Run: playwright test tests/e2e/
+Run: python3 -m pytest tests/e2e/test_app_spec.py
 """
+import re
+
 import pytest
 from playwright.sync_api import Page, expect
 
@@ -24,7 +26,7 @@ class TestHomePage:
 
     def test_home_loads_successfully(self, page: Page):
         page.goto(BASE_URL)
-        expect(page).to_have_title(/初一英语|英语打卡/i)
+        expect(page).to_have_title(re.compile("初一英语|英语打卡", re.IGNORECASE))
         # No crash or 500
         expect(page.locator("body")).not_to_be_empty()
 
