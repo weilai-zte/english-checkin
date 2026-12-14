@@ -11,7 +11,7 @@ jobs:
   # 1. Python syntax check
   syntax:
     name: Python syntax
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -30,7 +30,7 @@ jobs:
   # 2. Run pytest (12 unit tests)
   test:
     name: Pytest unit tests
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     needs: syntax
     steps:
       - uses: actions/checkout@v4
@@ -54,7 +54,7 @@ jobs:
   # 3. doc-as-data schema validation
   doc-validate:
     name: doc-as-data schema validation
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     needs: syntax
     steps:
       - uses: actions/checkout@v4
@@ -105,7 +105,7 @@ jobs:
   # 4. Vocab data quality check
   vocab-check:
     name: Vocab data quality
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     needs: syntax
     steps:
       - uses: actions/checkout@v4
@@ -152,7 +152,7 @@ jobs:
   # 5. Build static site (verify build.py works)
   build:
     name: Build static site
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     needs: syntax
     steps:
       - uses: actions/checkout@v4
@@ -189,7 +189,7 @@ jobs:
   # 6. All-pass summary
   all-pass:
     name: ✅ All checks passed
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     needs: [syntax, test, doc-validate, vocab-check, build]
     if: success()
     steps:
