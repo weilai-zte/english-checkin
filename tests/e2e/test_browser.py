@@ -110,20 +110,18 @@ class TestTranslateEn:
         body = page.locator("body").inner_text()
         assert len(body) > 0
 
-    def test_translate_en_has_options(self, page):
+    def test_translate_en_has_fillable_blanks(self, page):
         page.goto(f"{BASE}/translate-en")
-        opts = page.locator(".opt").all()
-        assert len(opts) >= 4, "Should have at least 4 option buttons"
+        blanks = page.locator(".question-card input.word-input")
+        assert blanks.count() >= 4
 
-    def test_translate_en_option_selectable(self, page):
+    def test_translate_en_blank_gives_feedback(self, page):
         page.goto(f"{BASE}/translate-en")
-        opts = page.locator(".opt").all()
-        opts[0].click()
-        # Selected class should be added
-        assert "selected" in opts[0].get_attribute("class")
+        blank = page.locator(".word-input").first
+        blank.fill(blank.get_attribute("data-target"))
+        assert "correct" in blank.get_attribute("class").split()
 
     def test_translate_en_home_link_visible(self, page):
         page.goto(f"{BASE}/translate-en")
-        # 提交按钮存在
-        submit = page.locator(".submit-btn")
-        assert submit.is_visible()
+        assert page.get_by_role("button", name="提交答案").is_visible()
+        assert page.get_by_role("link", name="返回首页").is_visible()

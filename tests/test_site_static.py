@@ -369,9 +369,10 @@ def test_checkin_type_picker_constants_and_route():
     assert 'function finishMixedCheckin' in APP_JS_SRC
 
 
-def test_render_home_cta_goes_to_checkin_config():
+def test_render_home_cta_defaults_to_p0_with_custom_checkin_available():
     block = _function_block('renderHome')
-    assert 'href="#/checkin-config"' in block, "首页 CTA 应跳转到题型选择页"
+    assert "? '#/checkin-config' : '#/p0'" in block
+    assert 'href="#/checkin-config"' in block
     assert 'href="#/learn"' in block, "已打卡时仍保留 learn 入口"
 
 
@@ -965,7 +966,7 @@ def test_passage_fill_uses_shared_word_bank_and_inline_text_inputs():
     assert 'q.a' not in slot and 'q.hint' not in slot and 'placeholder=' not in slot
     assert 'D.passage_fill_questions' in _function_block('clozePool')
     assert 'passageWordBank(passage)' in block
-    assert block.index('buildClozeStem(passage.passage, questions)') < block.index('passage-word-bank-title')
+    assert block.index('passage-word-bank-title') < block.index('buildClozeStem(passage.passage, questions)')
     assert 'wordBank.map' in block
 
 

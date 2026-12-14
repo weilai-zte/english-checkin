@@ -71,6 +71,7 @@ document.addEventListener('input', function(e) {
     return selected.length >= (minimum || 1) ? selected : (items || []);
   }
   function checkinTypeMeta(key) {
+    if (key === 'p0') return { key, label: '语境专项', icon: '📘', route: 'p0' };
     return CHECKIN_TYPES.find(t => t.key === key) || { key: key, label: key, icon: '·', route: key };
   }
   function checkinTypeLabel(key) {
@@ -308,6 +309,7 @@ document.addEventListener('input', function(e) {
       const plan = progress.daily_checkin_plan;
       if (!plan || plan.date !== today()) return; // 非打卡流程不落草稿
       const route = parseRoute().name;
+      if (route === 'p0') return;
       const prev = loadDraft();
       // 当前 URL 题型已完成（如提交后未点"继续"就刷新/切后台）：保留草稿推进后的
       // route，避免 pagehide 时用旧 URL 把草稿拉回已完成题型（导致刷新重抽）。
@@ -321,6 +323,7 @@ document.addEventListener('input', function(e) {
     } catch (e) { /* 隐私模式/配额超限静默 */ }
   }
   function restoreAnswers(app) {
+    if (parseRoute().name === 'p0') return;
     const d = loadDraft();
     if (!d || !app || d.route !== parseRoute().name) return;
     // 题目改版或抽到不同短文时，不把旧答案按题号错填到新短文。
@@ -393,6 +396,27 @@ document.addEventListener('input', function(e) {
       avatar: AVATAR_CHOICES[0], // #account emoji 头像
     };
   }
+
+  function mergeP0Progress(local = {}, remote = {}) {
+    local = local || {};
+    remote = remote || {};
+    const attempts = new Map();
+    for (const attempt of [...(remote.attempts || []), ...(local.attempts || [])]) {
+      const current = attempts.get(attempt.id);
+      if (!current || (!current.finishedAt && attempt.finishedAt)) attempts.set(attempt.id, attempt);
+    }
+    const sessions = { ...remote.sessions };
+    for (const [key, session] of Object.entries(local.sessions || {})) {
+      const other = sessions[key];
+      if (!other || Number(Boolean(session.completedAt)) > Number(Boolean(other.completedAt)) ||
+        (Boolean(session.completedAt) === Boolean(other.completedAt) &&
+          (session.updatedAt || '') >= (other.updatedAt || ''))) sessions[key] = session;
+    }
+    const settings = local.settings && (!remote.settings ||
+      (local.settingsUpdatedAt || '') >= (remote.settingsUpdatedAt || '')) ? local : remote;
+    return { ...remote, ...local, attempts: Array.from(attempts.values()), sessions,
+      settings: settings.settings, settingsUpdatedAt: settings.settingsUpdatedAt };
+  }
   // 把 nickname 转成稳定的 user_key (云端 user_key 字段)
   function nicknameToKey(name) {
     var n = (name || '').trim();
@@ -412,6 +436,7 @@ document.addEventListener('input', function(e) {
     local = local || {};
     remote = remote || {};
     var out = Object.assign({}, remote, local);
+    if (local.p0 || remote.p0) out.p0 = mergeP0Progress(local.p0, remote.p0);
     // 删除标记值 = 删除发生的时间戳（ISO）。并集合并，较新的删除时间胜。
     // 旧版布尔 true → 归一为 '0'（视为过期：只作用于无 created_at 的旧记录，不误删新建记录）。
     function normTs(v) { return typeof v === 'string' ? v : '0'; }
@@ -647,6 +672,25 @@ document.addEventListener('input', function(e) {
     clearTimeout(_syncTimer);
     _syncTimer = setTimeout(syncToSupabaseNow, 300);
   }
+  function mergeP0SyncState(previous) {
+    // The current exercise holds this object while account sync is in flight.
+    if (!previous || !progress.p0) return;
+    const merged = progress.p0;
+    const hash = window.location?.hash;
+    const active = hash?.match(/^#\/p0(?:\/([^/]+))?$/);
+    const key = active ? today() + ':' + (active[1] || 'daily') : '';
+    const sessionChanged = key && previous.sessions?.[key] !== merged.sessions[key];
+    if (previous.attempts) {
+      previous.attempts.length = 0;
+      merged.attempts.forEach(attempt => previous.attempts.push(attempt));
+      merged.attempts = previous.attempts;
+    }
+    if (previous.sessions) merged.sessions = Object.assign(previous.sessions, merged.sessions);
+    progress.p0 = Object.assign(previous, merged);
+    if (sessionChanged) queueMicrotask(() => {
+      if (window.location.hash === hash) render();
+    });
+  }
   async function syncToSupabaseNow() {
     if (!sb) return false;
     clearTimeout(_syncTimer);
@@ -671,7 +715,9 @@ document.addEventListener('input', function(e) {
           const remote = await loadProgressFromAuth(userId);
           if (remote && remote.data) {
             const remoteData = remoteRowProgress(remote);
+            const previousP0 = progress.p0;
             progress = Object.assign(defaultProgress(), mergeProgress(progress, remoteData));
+            mergeP0SyncState(previousP0);
             // 邮箱优先作为 user_name (空昵称用户也能看到自己)
             if (!progress.user_name && _authSession.user.email) {
               progress.user_name = _authSession.user.email.split('@')[0];
@@ -692,7 +738,9 @@ document.addEventListener('input', function(e) {
         const remote = await loadFromRemoteByKey(key);
         if (remote && remote.data) {
           const remoteData = remoteRowProgress(remote);
+          const previousP0 = progress.p0;
           progress = Object.assign(defaultProgress(), mergeProgress(progress, remoteData));
+          mergeP0SyncState(previousP0);
           if (accountName) progress.user_name = accountName;
           window.progress = progress;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
@@ -1196,6 +1244,39 @@ document.addEventListener('input', function(e) {
     window.speechSynthesis.speak(u);
   }
 
+  function playP0English(text, rate, { onend, onerror }) {
+    const synth = window.speechSynthesis;
+    const voices = synth?.getVoices().filter(voice => /^en(?:-|$)/i.test(voice.lang)) || [];
+    const voice = pickBestVoice(voices);
+    if (!voice || typeof window.SpeechSynthesisUtterance !== 'function') {
+      onerror('当前设备没有可用的英语语音。请在系统设置中启用英语语音后重试。');
+      return () => {};
+    }
+    let pending = true;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = voice.lang;
+    utterance.voice = voice;
+    utterance.rate = rate;
+    const settle = (callback) => {
+      if (!pending) return;
+      pending = false;
+      clearTimeout(timeout);
+      callback();
+    };
+    const fail = () => onerror('英语音频播放失败。请检查设备声音与英语语音设置，再点播放。');
+    const timeout = setTimeout(() => settle(() => { synth.cancel(); fail(); }),
+      Math.max(15000, text.split(/\s+/).length * 850 / rate));
+    utterance.onend = () => settle(onend);
+    utterance.onerror = () => settle(fail);
+    try {
+      synth.cancel();
+      synth.speak(utterance);
+    } catch (error) {
+      settle(fail);
+    }
+    return () => settle(() => synth.cancel());
+  }
+
   // ─── 统一内容过滤 (D.content.items, 按属性筛选) ─────────────────
   // 用法: D.filter({type:"vocab", grade:"L1", topic:"饮食健康"})
   function filterContent(attrs) {
@@ -1470,6 +1551,7 @@ document.addEventListener('input', function(e) {
 
   // ─── 路由 ───────────────────────────────────────────
   const routes = {
+    'p0': renderP0,
     '': renderHome,
     'home': renderHome,
     'learn': renderLearn,
@@ -1519,11 +1601,13 @@ document.addEventListener('input', function(e) {
     // 首次把家长标记的"不熟悉"词播种进进度（只一次，之后随孩子练习动态变化）
     try { seedUnfamiliarBaseline(); } catch (e) { /* ignore */ }
     const r = parseRoute();
+    if (r.name !== 'p0') window.P0UI?.leave?.();
     // 自动恢复：当天未完成的打卡草稿 → 回到离开时的题型/进度（仅首次）
     if (!didAutoRestore) {
       didAutoRestore = true;
       const d = loadDraft();
-      if (d && progress.daily_checkin_plan && progress.daily_checkin_plan.date === today()) {
+      if (r.name !== 'p0' && d && d.route !== 'p0' &&
+        progress.daily_checkin_plan && progress.daily_checkin_plan.date === today()) {
         if ((d.route === 'vocab' || d.route === 'grammar') && (!currentTask || currentTask.date !== today())) {
           currentTask = generateDailyTask(); // seed 固定，重建同一套题
         }
@@ -1653,6 +1737,72 @@ document.addEventListener('input', function(e) {
   }
 
   // ─── 视图：Home ────────────────────────────────────
+  function renderP0(app, params) {
+    if (!window.P0UI || !window.P0Engine || !window.P0Bank?.length) {
+      app.innerHTML = `${topBar('语境专项')}<div class="container"><div class="card">
+        <p role="alert">专项题库或练习资源加载失败，请刷新重试。</p>
+        <a class="btn btn-secondary" href="#/checkin-config">进入自选打卡</a>
+      </div></div>`;
+      return;
+    }
+    const date = today();
+    progress.p0 ||= {};
+    window.P0UI.render(app, {
+      date,
+      bank: p0Bank,
+      state: progress.p0,
+      checkedIn: checkedInToday(),
+      escapeHtml, topBar, navigate,
+      playEnglish: playP0English,
+      save: saveProgress,
+      finish(summary) {
+        if (date !== today() || checkedInToday()) return false;
+        progress.checkins.push({
+          date,
+          created_at: new Date().toISOString(),
+          vocab: [],
+          grammar_id: 'p0',
+          grammar_title: '语境专项',
+          score: `${summary.correct}/${summary.total}`,
+          types: ['p0'],
+          first_accuracy: { correct: summary.correct, total: summary.total },
+        });
+        refreshCheckinStats(progress);
+        saveProgress();
+        return true;
+      },
+    }, params);
+  }
+
+  function p0PassagePractice(passages, track) {
+    return passages.filter(passage => passage.grade === 'L2').flatMap(passage => {
+      const blanks = passage.blanks || [];
+      return blanks.filter(blank => blank.answer && blank.hint).map(blank => ({
+        id: `legacy-${passage.id}-${blank.n}`,
+        family: `legacy-${passage.id}`,
+        mode: 'train', track, stage: 0,
+        tags: [track],
+        prompt: track === 'wordbank'
+          ? '从词库选词，并填入适当形式。词库 · ' +
+            blanks.map(entry => entry.word).filter(Boolean).sort().join(' / ')
+          : '根据上下文选择最合适的词。',
+        passage: passage.passage.replace(/\((\d+)\)_{2,}/g, (match, number) => {
+          if (Number(number) === blank.n) return '____';
+          return blanks.find(entry => entry.n === Number(number))?.answer || match;
+        }),
+        options: blank.options,
+        answers: [blank.answer, ...(blank.accepted_answers || [])],
+        explanation: blank.hint,
+      }));
+    });
+  }
+
+  const p0Bank = [
+    ...(window.P0Bank || []),
+    ...p0PassagePractice(D?.cloze_questions || [], 'cloze'),
+    ...p0PassagePractice(D?.passage_fill_questions || [], 'wordbank'),
+  ];
+
   // 个人成就 / 学习时长卡 — ponytail: 累计题数 * 0.5min 粗估,add when 接入精确计时
   function renderPersonalStatsCard(streak, totalDays, mastered) {
     var unlocked = Object.keys(progress.achievements_unlocked || {}).length;
@@ -1711,8 +1861,13 @@ document.addEventListener('input', function(e) {
           </div>
         </div>
         ` : `
-        <a class="btn btn-cta" href="#/checkin-config">🚀 开始今日打卡 →</a>
+        <a class="btn btn-cta" href="${progress.daily_checkin_plan?.date === today() ? '#/checkin-config' : '#/p0'}">🚀 开始今日打卡 →</a>
         `}
+        <div class="btn-row">
+          <a class="btn btn-secondary" href="#/p0/logic">语境专项</a>
+          <a class="btn btn-secondary" href="#/p0/history">专项记录</a>
+          <a class="btn btn-secondary" href="#/checkin-config">自选打卡</a>
+        </div>
 
         ${renderDailyWordCard()}
 
@@ -2586,13 +2741,13 @@ document.addEventListener('input', function(e) {
       <div class="container">
         <div class="card cloze-paper">
           <h1 class="cloze-paper-title">${escapeHtml(passage.title)}</h1>
-          <p class="cloze-instruction" id="passage-fill-instruction">从下方词库中选择单词，并根据上下文用适当形式填空。每空一词，每词限用一次，注意时态和词形变化。</p>
-          <div class="cloze-passage" lang="en">${buildClozeStem(passage.passage, questions)}</div>
+          <p class="cloze-instruction" id="passage-fill-instruction">从词库中选择单词，并根据上下文用适当形式填空。每空一词，每词限用一次，注意时态和词形变化。</p>
           <section class="passage-word-bank" aria-labelledby="passage-word-bank-title">
             <h2 id="passage-word-bank-title">候选单词</h2>
             <ul class="passage-word-list" lang="en">${wordBank.map(word => `<li>${escapeHtml(word)}</li>`).join('')}</ul>
-            <p>单词顺序已打乱，请选词并按需要变形后填入上方空格。</p>
+            <p>单词顺序已打乱，请选词并按需要变形后填入下方空格。</p>
           </section>
+          <div class="cloze-passage" lang="en">${buildClozeStem(passage.passage, questions)}</div>
         </div>
         <p id="passage-fill-status" role="status"></p>
         <div class="cloze-review" id="cloze-review" hidden></div>

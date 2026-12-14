@@ -126,7 +126,7 @@
     "readme",
     "changelog"
   ],
-  "version": "v0.20.0",
+  "version": "v0.21.0",
   "last_validated": "2026-10-16",
   "evolution": [
     {
@@ -256,6 +256,22 @@
       "what": "短文下方提供打乱的候选原词，选词并按需变形填空，保持每日必选",
       "why": "用户查看后修正题型口径：应有候选词库并考查时态或词形变化",
       "by": "codex"
+    },
+    {
+      "date": "2026-11-18",
+      "version": "passage-layout",
+      "action": "change",
+      "what": "候选词库统一置于短文上方，填空输入框从104px收窄为72px",
+      "why": "用户反馈填空框过宽，词库建议放在上方",
+      "by": "codex"
+    },
+    {
+      "date": "2026-12-14",
+      "version": "v0.21.0",
+      "action": "add",
+      "what": "首页默认进入语境专项打卡，保留自选打卡和原有学习入口。新增独立尝试、分层纠错、题族隔离、延迟验证和可配置任务预算。",
+      "why": "针对上下文关系、词形、证据整合、听力信息填空与陌生迁移的重复失分。",
+      "by": "Codex"
     }
   ],
   "details": {
@@ -413,8 +429,14 @@
       {
         "id": "F-026",
         "priority": "P0",
-        "statement": "短文填空使用 data/passage_fill_questions.json 的精选改编短文。每篇10空，在完整短文下方提供10个打乱的候选词，每词限用一次；孩子选词并按语境变换时态或词形后手动填写，每空一词。交卷后按变形答案判分，展示候选原词、参考答案和解析，错题入本；仍为每日默认选中且不可取消的必选题型。",
+        "statement": "短文填空使用 data/passage_fill_questions.json 的精选改编短文。每篇10空，在完整短文上方提供10个打乱的候选词，每词限用一次；孩子选词并按语境变换时态或词形后手动填写，每空一词。交卷后按变形答案判分，展示候选原词、参考答案和解析，错题入本；在原自选打卡中仍默认选中且不可取消。",
         "verification": "pytest tests/test_passage_fill_bank.py tests/test_site_static.py -q + 浏览器输入、判分、草稿与队列衔接验证"
+      },
+      {
+        "id": "F-027",
+        "priority": "P0",
+        "statement": "默认约25分钟，词汇词形5、逻辑5、综合8、听力5、复盘2。综合周一开放语篇、周二证据整合、周三完形、周四选词变形、周五篇章逻辑、周六陌生验证、周日轻复习或阅读。以完成练习及必要纠错记打卡，首次准确率与陌生延迟验证另记。训练起点、分钟权重和听力参数可调。",
+        "verification": "pytest tests/test_p0_engine.py tests/e2e/test_p0_flow.py"
       }
     ],
     "§4_non_functional_requirements": [
