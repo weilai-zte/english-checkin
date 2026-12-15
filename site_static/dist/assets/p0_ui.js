@@ -19,6 +19,15 @@
   let cancelPlayback;
   let preReadTimer;
 
+  const confidenceLabels = { unknown: '未标记', certain: '确定', uncertain: '不确定', guess: '猜测' };
+
+  function confidenceField(value) {
+    return '<label class="p0-field">你有多确定？（选填）<select name="confidence">' +
+      Object.entries(confidenceLabels).map(([key, label]) =>
+        '<option value="' + key + '"' + (key === value ? ' selected' : '') + '>' + label + '</option>').join('') +
+      '</select></label>';
+  }
+
   function stopPlayback() {
     window.clearTimeout(preReadTimer);
     if (typeof cancelPlayback === 'function') cancelPlayback();
@@ -42,7 +51,7 @@
     const attemptById = new Map(attempts.map(item => [item.id, item]));
     const subnav = '<nav class="p0-nav" aria-label="打卡导航">' +
       '<a href="#/p0">今日任务</a><a href="#/p0/history">练习记录</a>' +
-      '<a href="#/p0/settings">训练设置</a></nav>';
+      '<a href="#/p0/profile">能力画像</a><a href="#/p0/settings">训练设置</a></nav>';
 
     function page(title, content) {
       app.innerHTML = api.topBar(title) + '<main class="container p0">' + subnav + content + '</main>';
@@ -135,6 +144,12 @@
       if (!item) return '';
       const grade = attempt.firstGrade;
       const final = attempt.finalGrade;
+      const confidence = confidenceLabels[attempt.first.confidence] ||
+        (attempt.first.unsure ? confidenceLabels.uncertain : confidenceLabels.unknown);
+      const confidenceDetail = '<p>首次作答确定性 · ' + confidence + '</p>';
+      const steps = attempt.final?.diagnosticSteps || attempt.final?.diagnosis || [];
+      const diagnosticDetail = Array.isArray(steps) && steps.length ?
+        '<p>思路检查 · ' + steps.map(step => escape(step.answer || '已跳过')).join(' / ') + '</p>' : '';
       if (item.fields?.length && grade.listening) {
         const isContrast = item.mode === 'contrast';
         const oral = api.readOral?.(attempt.id) || [];
@@ -155,7 +170,7 @@
         return '<details class="p0-attempt"><summary>听力 · ' +
           escape(practiceLabels[attempt.practice] || '练习') + '</summary><p>' + escape(item.prompt) +
           '</p><p>首次作答条件 ' + escape(listeningConditions[attempt.first.condition] || '整段播放') +
-          ' · ' + listeningPlayback(attempt.first) + '</p>' + matched + oralExposure + first + followup +
+          ' · ' + listeningPlayback(attempt.first) + '</p>' + confidenceDetail + matched + oralExposure + first + followup +
           (isContrast && !oral.some(Boolean) ? '<p>口答未记录。</p>' : '') +
           '<p lang="en">' + item.sentences.map(escape).join(' ') + '</p></details>';
       }
@@ -172,8 +187,8 @@
       return '<details class="p0-attempt"><summary>' + escape(labels[item.track]) + ' · ' +
         escape(practiceLabels[attempt.practice] || '练习') + ' · ' + scoreText(grade.correct) +
         '</summary><p>' + escape(item.prompt) + '</p><p>首次答案 ' +
-        escape(attempt.first.answer) + (attempt.first.unsure ? '（不确定）' : '') +
-        '</p><p>最后作答 ' + escape(attempt.final.answer) + ' · ' + scoreText(final.correct) +
+        escape(attempt.first.answer) + '</p>' + confidenceDetail + diagnosticDetail +
+        '<p>最后作答 ' + escape(attempt.final.answer) + ' · ' + scoreText(final.correct) +
         '</p><p>参考答案 ' + item.answers.map(escape).join(' / ') + '</p><p>' +
         escape(item.explanation) + '</p>' + evidence + pos + audio + '</details>';
     }
@@ -257,7 +272,7 @@
         session.blocks.some(block => block.mode === 'test' && !block.submittedAt &&
           block.entries.some(entry => entry.practice === 'weekly' && !entry.deferred)));
       const scheduled = weeklyPending ? attempts.concat({ practice: 'weekly', date: api.date }) : attempts;
-      if (isDaily || isOverview) return engine.plan(available, api.date, settings, scheduled);
+      if (isDaily || isOverview) return (api.plan || engine.plan)(available, api.date, settings, scheduled);
       if (route === 'listening-weekly') {
         return [{ key: 'listening', minutes: 0, mode: 'test',
           items: engine.weeklyListening(available, api.date, scheduled) }];
@@ -279,18 +294,21 @@
       return [{ key, minutes: 0, mode: 'train', items }];
     }
 
-    function createSession(blocks, fromOverview = false) {
+    function createSession(blocks, fromOverview = false, foundationTypes = ['vocab']) {
       const session = {
         date: api.date, index: 0, audio: settings.audio, createdAt: new Date().toISOString(),
-        ...(isDaily || isOverview ? { integrated: true } : {}),
+        ruleVersion: blocks.find(block => block.ruleVersion)?.ruleVersion,
+        ...(isDaily || isOverview ? { integrated: true, foundationTypes } : {}),
         blocks: blocks.map(block => ({
-          key: block.key, minutes: block.minutes, mode: block.mode,
-          entries: block.items.map(item => ({ itemId: item.id, practice: item.practice }))
+          key: block.key, minutes: block.minutes, mode: block.mode, reason: block.reason, budget: block.budget,
+          entries: block.items.map(item => ({ itemId: item.id, practice: item.practice, p1: item.p1 }))
         }))
       };
       sessions[sessionKey] = session;
       saveSession(session);
-      if (fromOverview) api.navigate('p0/daily');
+      if (fromOverview && foundationTypes.length && !blocks.some(block => block.items.length)) {
+        api.startFoundation(foundationTypes);
+      } else if (fromOverview) api.navigate('p0/daily');
       else renderAgain();
     }
 
@@ -303,55 +321,56 @@
     }
 
     function bindFoundation() {
-      app.querySelector('#p0-start-foundation')?.addEventListener('click', () => api.startFoundation());
+      app.querySelector('#p0-start-foundation')?.addEventListener('click', () => api.startFoundation(session?.foundationTypes));
     }
 
     if (isOverview) {
       const blocks = session ? session.blocks : prepareBlocks();
-      const weakMinutes = blocks.reduce((total, block) => total + block.minutes, 0);
-      const weakCount = blocks.reduce((total, block) => total + (block.entries || block.items).length, 0);
-      const weakComplete = Boolean(session && session.index >= weakCount);
-      const readyToCheckIn = weakComplete && (foundation.done || !session.integrated);
-      const currentLabel = weakComplete ? '查看弱项结果' : session ? '继续弱项练习' : '开始弱项练习';
-      const weakPlan = blocks.filter(block => block.minutes || (block.entries || block.items).length).map(block => {
-        const entries = block.entries || block.items;
-        return '<li><strong>' + labels[block.key] + '</strong>' +
-          (block.minutes ? '<span>' + block.minutes + ' 分钟</span>' : '') +
-          (entries.length ? '<span>' + entries.length + ' 项</span>' :
-            block.key === 'light' ? '<span>自主阅读或复习</span>' : '<span>暂无练习</span>') + '</li>';
-      }).join('');
-      const finish = readyToCheckIn && !api.checkedIn;
-      const weakAction = session
-        ? '<a id="p0-start-weak" class="btn btn-primary" href="#/p0/daily">' +
-          (finish ? '查看结果并完成打卡' : currentLabel) + '</a>'
-        : weakCount ? '<button id="p0-start-weak" class="btn btn-primary">' + currentLabel + '</button>' :
-          '<p>今天暂无待做的弱项练习。</p>' +
-          (foundation.done && !api.checkedIn
-            ? '<button id="p0-start-weak" class="btn btn-primary">查看结果并完成打卡</button>' : '');
-      page('每日打卡', '<header class="p0-daily-header"><h1>每日打卡</h1><p>' +
-        (api.checkedIn ? '今日已完成打卡。' : '预计 ' + (weakMinutes + foundation.minutes) +
-          ' 分钟 · 建议先做弱项，再完成基础复习。') + '</p></header>' +
-        '<section class="card p0-daily-weak" id="p0-weak-section" aria-labelledby="p0-weak-heading">' +
-        '<div class="p0-daily-title"><h2 id="p0-weak-heading">弱项练习</h2><span>约 ' + weakMinutes +
-        ' 分钟</span></div>' + (weakComplete ? '<p>今日弱项练习已完成。</p>' : '') +
-        '<ul class="p0-plan p0-daily-plan">' + weakPlan + '</ul>' + weakAction + trackLinks() + '</section>' +
-        '<section class="card" id="p0-foundation-section" aria-labelledby="p0-foundation-heading">' +
-        '<div class="p0-daily-title"><h2 id="p0-foundation-heading">基础掌握</h2><span>约 ' +
-        foundation.minutes + ' 分钟</span></div><p>' +
-        (foundation.done ? '今天的词汇复习已完成。' :
-          foundation.legacyPending ? '有一组已开始的任务，可以从上次的位置继续。' :
-            '复习当天词汇，保持基础熟练。') + '</p>' +
-        (!foundation.done && !api.checkedIn ? '<button class="btn btn-secondary" id="p0-start-foundation">' +
-          foundationLabel() + '</button>' : '') +
-        '<details class="p0-attempt"><summary>其他基础练习</summary><div class="p0-links">' +
-        '<a class="btn btn-secondary" href="#/tense">时态</a><a class="btn btn-secondary" href="#/preposition">介词</a>' +
-        '<a class="btn btn-secondary" href="#/translate-en">英译中</a>' +
-        '<a class="btn btn-secondary" href="#/translate">中译英</a>' +
-        '<a class="btn btn-secondary" href="#/cloze">短文填空</a></div></details></section>');
-      bindFoundation();
-      if (!session) app.querySelector('#p0-start-weak')?.addEventListener('click', () => createSession(blocks, true));
+      const locked = Boolean(session || foundation.active || foundation.legacyPending || api.checkedIn);
+      const picked = session?.foundationTypes ?? ['vocab'];
+      page('每日打卡', `<form id="p0-checkin-options">
+        <header class="p0-daily-header"><h1>每日打卡</h1>
+          <p>${api.checkedIn ? '今日已完成打卡。' : locked ? '已开始的任务可以接着做。' : '勾选今天要做的内容，专项练习优先。'}</p></header>
+        <fieldset class="card p0-daily-weak" id="p0-weak-section">
+          <legend>专项练习</legend>
+          ${blocks.filter(block => block.minutes || (block.entries || block.items).length).map(block => {
+            const count = (block.entries || block.items).length;
+            return `<label class="p0-choice"><input type="checkbox" name="weak" value="${block.key}"
+              ${count ? 'checked' : ''} ${locked || !count ? 'disabled' : ''}>
+              <span>${labels[block.key]} · ${count ? count + ' 项' : '暂无待做内容'}</span></label>`;
+          }).join('')}
+        </fieldset>
+        <fieldset class="card" id="p0-foundation-section">
+          <legend>基础掌握</legend>
+          ${[['vocab', '词汇卡复习'], ['tense', '基础时态'], ['preposition', '基础介词']].map(([key, label]) =>
+            `<label class="p0-choice"><input type="checkbox" name="foundation" value="${key}"
+              ${picked.includes(key) ? 'checked' : ''} ${locked ? 'disabled' : ''}><span>${label}</span></label>`).join('')}
+        </fieldset>
+        ${!api.checkedIn ? `<button id="p0-start-checkin" class="btn btn-primary" type="submit">
+          ${locked ? '继续打卡' : '开始打卡'}</button>` : ''}
+      </form>${trackLinks()}`);
+      const form = app.querySelector('#p0-checkin-options');
+      const start = form.querySelector('#p0-start-checkin');
+      if (!start) return;
+      const update = () => { start.disabled = !locked && !form.querySelector('input:checked'); };
+      form.addEventListener('change', update);
+      update();
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (foundation.legacyPending || (foundation.active && !session)) return api.startFoundation();
+        if (session) return api.navigate('p0/daily');
+        const values = new FormData(form);
+        const selected = values.getAll('weak');
+        const chosen = blocks.filter(block => selected.includes(block.key));
+        const assigned = new Set(chosen.filter(block => block.key !== 'review')
+          .flatMap(block => block.items.map(item => item.id)));
+        createSession(chosen.map(block => block.key === 'review'
+          ? { ...block, items: block.items.filter(item => !assigned.has(item.id)) } : block),
+        true, values.getAll('foundation'));
+      });
       return;
     }
+    if (isDaily && !session) { api.navigate('p0'); return; }
     if (!session) {
       const blocks = prepareBlocks();
       const label = isDaily ? '弱项练习' : labels[route] || '练习';
@@ -388,7 +407,7 @@
       const total = independent.reduce((count, attempt) => count + (attempt.firstGrade.listening?.total ?? 1), 0);
       const correct = independent.reduce((count, attempt) =>
         count + (attempt.firstGrade.listening?.strict ?? Number(attempt.firstGrade.correct)), 0);
-      const needsFoundation = isDaily && session.integrated && !foundation.done && !api.checkedIn;
+      const needsFoundation = isDaily && session.integrated && (session.foundationTypes ?? ['vocab']).length > 0 && !foundation.done && !api.checkedIn;
       const nextBlocks = isDaily ? [] : prepareBlocks();
       const canRepeat = nextBlocks.some(block => block.items.length);
       page(isDaily ? '弱项练习结果' : '练习完成', '<div class="card"><h1>练习完成</h1>' +
@@ -431,7 +450,8 @@
     const item = { ...bankItem, practice: entry.practice };
     const test = block.mode === 'test';
     const attempt = attemptById.get(entry.attemptId);
-    const draft = session.draft || (session.draft = { itemId: item.id, shownAt: Date.now() });
+    const draft = session.draft || (session.draft = block.savedDraft || { itemId: item.id, shownAt: Date.now() });
+    delete block.savedDraft;
     function advance(updated) {
       if (updated) {
         const i = attempts.findIndex(value => value.id === updated.id);
@@ -464,6 +484,19 @@
       advance();
     }
 
+    const canDefer = isDaily && block.mode === 'train' && !attempt && !block.deferredByLearner &&
+      block.entries[0] === entry && queue.slice(session.index + 1).some(next => next.blockIndex > blockIndex);
+    const deferControl = canDefer ? '<button type="button" class="btn btn-secondary" id="p0-defer-task">这项放到最后</button>' : '';
+    function bindDefer() {
+      app.querySelector('#p0-defer-task')?.addEventListener('click', () => {
+        block.deferredByLearner = new Date().toISOString();
+        if (session.draft) block.savedDraft = session.draft;
+        session.blocks.push(...session.blocks.splice(blockIndex, 1));
+        delete session.draft;
+        saveSession(session);
+        renderAgain();
+      });
+    }
     if (item.fields?.length && item.sentences?.length) {
       renderListening({ item, test, attempt, draft, advance, save: () => saveSession(session),
         renderAgain, page, api, app, escape, engine, listeningResults, stage: listeningStages[item.stage] + (listeningSteps[item.step] ?
@@ -474,7 +507,8 @@
           attempts.push(started);
           entry.attemptId = started.id;
         },
-        defer: deferAudio });
+        defer: deferAudio, deferControl });
+      bindDefer();
       return;
     }
     const locked = Boolean(attempt);
@@ -534,7 +568,17 @@
       '<button type="button" id="p0-play" class="btn btn-secondary">播放英文</button>' +
       '<p id="p0-audio-status" role="status"></p>' +
       '<button type="button" class="btn btn-secondary" id="p0-audio-defer" hidden>暂缓听力，继续其他任务</button></section>' : '';
-    const optional = !locked ? '<label class="p0-choice"><input type="checkbox" name="unsure"' +
+    const diagnostic = needsCorrection && !showExplanation ? (
+      item.track === 'logic' ? [
+        ['meaning', '用自己的话说说前后两句分别表达什么。'],
+        ['relation', '这两句是什么关系？']
+      ] : item.track === 'evidence' ? [['evidence', '哪条证据或哪个条件需要再核对？']] :
+        item.pos ? [['word-form', '你会用什么依据判断这个空需要的词性？']] : []) : [];
+    const diagnosticFields = diagnostic.length ? '<details class="p0-attempt"><summary>检查思路（可跳过）</summary>' +
+      diagnostic.map(([kind, prompt]) => '<label class="p0-field">' + prompt +
+        '<input type="text" name="diagnostic-' + kind + '" maxlength="160" value="' +
+        escape(draft.diagnostics?.[kind] || '') + '"></label>').join('') + '</details>' : '';
+    const optional = !locked ? confidenceField(draft.confidence || (draft.unsure ? 'uncertain' : 'unknown')) + '<label class="p0-choice"><input type="checkbox" name="unsure"' +
       (draft.unsure ? ' checked' : '') + '>我对这个答案不确定</label>' +
       (item.audio ? '<label class="p0-field">家长口答观察（选填）<select name="oral">' +
         ['', '口答和书写一致', '口答与书写不同', '未能口答'].map(oral =>
@@ -547,13 +591,14 @@
       (stage ? ' · ' + stage : '') + (test ? ' · 验证' : '') + '</p><h1>' + escape(item.prompt) + '</h1>' +
       (item.passage ? '<div class="p0-passage" lang="en">' + escape(item.passage) + '</div>' : '') +
       audioSection + feedback + '<form id="p0-answer">' + evidenceFields() + posField() +
-      answerField() + optional + '<div class="p0-actions"><button class="btn btn-primary" type="submit">' +
+      answerField() + optional + diagnosticFields + '<div class="p0-actions"><button class="btn btn-primary" type="submit">' +
       submitLabel + '</button>' +
       (needsCorrection && !showExplanation && item.hint && !hintLevel ?
         '<button class="btn btn-secondary" id="p0-hint" type="button">看提示</button>' : '') +
       (needsCorrection && !showExplanation ?
         '<button class="btn btn-secondary" id="p0-explain" type="button">查看解析</button>' : '') +
-      '</div><p id="p0-status" role="status"></p></form></article>');
+      deferControl + '</div><p id="p0-status" role="status"></p></form></article>');
+    bindDefer();
 
     const form = app.querySelector('#p0-answer');
     const status = form.querySelector('#p0-status');
@@ -563,12 +608,23 @@
       draft.evidence = fields.getAll('evidence').map(Number);
       draft.pos = String(fields.get('pos') || '');
       if (!locked) {
-        draft.unsure = fields.has('unsure');
+        draft.confidence = fields.get('confidence') || 'unknown';
+        draft.unsure = draft.confidence === 'unknown' ? fields.has('unsure') :
+          draft.confidence === 'uncertain' || draft.confidence === 'guess';
         draft.oral = String(fields.get('oral') || '');
       }
+      for (const [kind] of diagnostic) {
+        (draft.diagnostics ||= {})[kind] = String(fields.get('diagnostic-' + kind) || '').trim();
+      }
+      if (diagnostic.length) draft.diagnosticKinds = diagnostic.map(([kind]) => kind);
     }
     function snapshot() {
-      return { answer: draft.answer || '', evidence: draft.evidence, pos: draft.pos, unsure: draft.unsure,
+      const diagnosticSteps = (draft.diagnosticKinds || []).map(kind => {
+        const answer = draft.diagnostics?.[kind] || '';
+        return { kind, answer, status: answer ? 'answered' : 'skipped' };
+      });
+      return { confidence: draft.confidence === 'unknown' && draft.unsure ? 'uncertain' : draft.confidence,
+        diagnosticSteps, elapsedSeconds: Math.max(0, Math.round((Date.now() - draft.shownAt) / 1000)), answer: draft.answer || '', evidence: draft.evidence, pos: draft.pos, unsure: draft.unsure,
         oral: draft.oral, plays: draft.plays || 0, hintLevel: draft.hintLevel || 0 };
     }
 
@@ -691,7 +747,7 @@
 
   function renderListening(context) {
     const { item, test, attempt, draft, advance, save, renderAgain, page, api,
-      app, escape, engine, listeningResults, stage, position, audio, oralKey, defer } = context;
+      app, escape, engine, listeningResults, stage, position, audio, oralKey, defer, deferControl } = context;
     const contrast = item.mode === 'contrast';
     const phase = contrast ? (attempt ? 'text' : draft.phase || 'oral') : 'written';
     const playback = draft.playback || (draft.playback = {
@@ -713,7 +769,7 @@
       item.fields.map((field, index) => {
         const name = phase === 'oral' ? 'oral-answer' : 'field-answer';
         const entered = phase === 'oral' ? oral[index] : (draft.fieldAnswers || [])[index];
-        const category = !test && phase === 'written' && !correction && field.category
+        const category = !test && item.listeningVariant !== 'L2-B' && phase === 'written' && !correction && field.category
           ? '<small>' + escape(field.category) + '</small>' : '';
         return '<tr><th scope="row"><label for="p0-listen-field-' + index + '">' +
           escape(field.label) + '</label>' + category +
@@ -744,12 +800,13 @@
     const buttonText = phase === 'oral' ? '进入书面填写' : phase === 'text' ? '提交文本对照' :
       test ? '交卷' : contrast ? '锁定书面答案' : correction ? '完成复盘并继续' : '锁定首次答案';
     page(contrast ? '听力对照' : '听力' , '<article class="card"><p class="p0-step">' +
-      (test ? '完整短文独立验证' : contrast ? listeningConditions[phase] : escape(stage || '听力')) +
+      (test ? (item.listeningVariant === 'L2-B' ? '微语篇独立验证' : '完整短文独立验证') : contrast ? listeningConditions[phase] : escape(stage || '听力')) +
       ' · ' + position + '</p><h1>' + escape(item.prompt) + '</h1><p>' + instructions + '</p>' +
       (test ? '<p>语速 1.0，预读 ' + playback.preReadSeconds + ' 秒，整段播放 ' + audio.testPlays + ' 次。</p>' : '') +
       player + transcript + feedback + '<form id="p0-answer">' +
-      (fieldsOpen ? table : '') + oralFields + '<button class="btn btn-primary" type="submit">' +
-      buttonText + '</button><p id="p0-status" role="status"></p></form></article>');
+      (fieldsOpen ? table : '') + oralFields + (!attempt && phase === 'written' ?
+        confidenceField(draft.confidence) : '') + '<button class="btn btn-primary" type="submit">' +
+      buttonText + '</button>' + deferControl + '<p id="p0-status" role="status"></p></form></article>');
     const form = app.querySelector('#p0-answer');
     const status = app.querySelector('#p0-status');
     const values = name => Array.from(form.querySelectorAll('[name="' + name + '"]'), input => input.value.trim());
@@ -762,6 +819,7 @@
         return;
       }
       draft.fieldAnswers = values('field-answer');
+      draft.confidence = form.elements.confidence?.value || draft.confidence;
       save();
     });
     let playing = false;
@@ -794,6 +852,9 @@
       playback.failed = draft.audioFailedCount || 0;
       const response = {
         fieldAnswers,
+        confidence: attempt?.first.confidence || draft.confidence || 'unknown',
+        unsure: ['uncertain', 'guess'].includes(attempt?.first.confidence || draft.confidence),
+        elapsedSeconds: Math.max(0, Math.round((Date.now() - draft.shownAt) / 1000)),
         playback,
         condition: phase === 'text' ? 'text' : contrast ? 'written' : segments ? 'segment' : 'whole',
         oralFields: item.fields.map((_, index) => oralSnapshot[index] ? 'recorded' : 'unrecorded')

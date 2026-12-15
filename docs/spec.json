@@ -835,7 +835,8 @@
           "_updated_at 由 saveProgress 自动写入 ISO 时间；reader 不必关心",
           "语境专项 checkins 的 types 为 ['p0']，score 为首次正确数/已答数；完成度按流程记录，streak 仍按连续日期计算",
           "听力未获得有效播放时只记录跳过，不写入错误尝试；家长录入的原始口头答词留在账号范围内的本机存储",
-          "统一打卡的基础词汇复用 daily_checkin_plan，foundation=true；弱项会话 integrated=true 时等待基础完成；结算仅写一条 checkin。"
+          "统一打卡的基础词汇复用 daily_checkin_plan，foundation=true；统一会话在 foundationTypes 保存所选基础项目，只在有勾选基础时等待该队列完成；结算仅写一条 checkin。",
+          "P1 由 P0 尝试重算；首次确定性与后续追问分别保存。家长观察、规则和感受使用账号范围本机记录及独立备份。"
         ]
       },
       "vocab_scope_json": {
@@ -1193,7 +1194,7 @@
     "readme",
     "changelog"
   ],
-  "version": "v0.21.0",
+  "version": "v0.22.0",
   "last_validated": "2026-10-16",
   "evolution": [
     {
@@ -1434,6 +1435,14 @@
       "action": "change",
       "what": "首页统一每日打卡，默认基础掌握约5分钟、弱项练习约20分钟，两部分完成后记一条打卡。",
       "why": "把基础复习和新增弱项训练合并到同一学习路径，近期优先弱项。",
+      "by": "Codex"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "v0.22.0",
+      "action": "add",
+      "what": "P1 能力画像、确定性、诊断、动态编排与四周回顾。",
+      "why": "依据独立表现调整学习任务，同时保留既有进度。",
       "by": "Codex"
     }
   ]

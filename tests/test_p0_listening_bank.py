@@ -39,3 +39,18 @@ def test_listening_passages_have_complete_distinct_materials():
     assert len(tests) >= 3
     assert tests == {item["contrastFor"] for item in listening
                      if item["mode"] == "contrast" and item["stage"] == 5}
+
+
+def test_l2_variants_match_material_shape_and_use_independent_families():
+    items = json.loads(BANK.read_text(encoding="utf-8"))
+    groups = {variant: [item for item in items if item.get("listeningVariant") == variant]
+              for variant in ("L2-A", "L2-B")}
+    assert len(groups["L2-A"]) == len(groups["L2-B"]) >= 2
+    unique_families = {item["family"] for group in groups.values() for item in group}
+    assert len(unique_families) == sum(map(len, groups.values()))
+    for variant, mode in (("L2-A", "train"), ("L2-B", "test")):
+        for item in groups[variant]:
+            assert item["track"] == "listening" and item["stage"] == 3 and item["mode"] == mode
+            assert len(item["sentences"]) == len(item["fields"]) == 3
+            assert [field["category"] for field in item["fields"]] == ["星期", "时间", "物品"]
+            assert all(field["label"].isascii() for field in item["fields"])
