@@ -4834,5 +4834,439 @@
     ],
     "audio": "We're collecting toys for a children's center. There will be two collection boxes near the entrance all week. Put only clean toys in the boxes. On Friday, Mia will take the toys to the center. Please tell her if a toy has any tiny parts. Before the van leaves, the team will take a photo.",
     "step": "fullLength"
+  },
+  {
+    "id": "p0-listening-l2a-weaving",
+    "family": "p0-listening-l2a-weaving",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "listeningVariant": "L2-A",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Monday"
+    ],
+    "explanation": "回到对应句子，分别核对星期、时间和需要带的物品。",
+    "sentences": [
+      "The weaving club will have an open afternoon on Monday.",
+      "Please come to the workroom at twenty past three.",
+      "Bring a ruler so you can measure the cloth."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Monday"
+        ],
+        "explanation": "第一句说活动在 Monday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "3:20",
+          "twenty past three"
+        ],
+        "time": true,
+        "explanation": "第二句说的 twenty past three 可以写作 3:20。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "ruler",
+          "a ruler"
+        ],
+        "explanation": "第三句要求带 ruler。"
+      }
+    ],
+    "audio": "The weaving club will have an open afternoon on Monday. Please come to the workroom at twenty past three. Bring a ruler so you can measure the cloth."
+  },
+  {
+    "id": "p0-listening-l2a-rowing",
+    "family": "p0-listening-l2a-rowing",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "listeningVariant": "L2-A",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Thursday"
+    ],
+    "explanation": "回到对应句子，分别核对星期、时间和需要带的物品。",
+    "sentences": [
+      "The rowing team will meet by the lake on Thursday.",
+      "We'll check the boats at a quarter to eight.",
+      "Remember to bring a pair of gloves."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Thursday"
+        ],
+        "explanation": "第一句说活动在 Thursday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "7:45",
+          "a quarter to eight"
+        ],
+        "time": true,
+        "explanation": "第二句说的 a quarter to eight 可以写作 7:45。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "gloves",
+          "a pair of gloves"
+        ],
+        "explanation": "第三句要求带 gloves。"
+      }
+    ],
+    "audio": "The rowing team will meet by the lake on Thursday. We'll check the boats at a quarter to eight. Remember to bring a pair of gloves."
+  },
+  {
+    "id": "p0-listening-l2a-radio-play",
+    "family": "p0-listening-l2a-radio-play",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "listeningVariant": "L2-A",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Tuesday"
+    ],
+    "explanation": "回到对应句子，分别核对星期、时间和需要带的物品。",
+    "sentences": [
+      "Our radio play will be recorded on Tuesday.",
+      "Meet in the hall at a quarter past four.",
+      "Bring the printed script with you."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Tuesday"
+        ],
+        "explanation": "第一句说活动在 Tuesday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "4:15",
+          "a quarter past four"
+        ],
+        "time": true,
+        "explanation": "第二句说的 a quarter past four 可以写作 4:15。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "printed script",
+          "the printed script",
+          "script"
+        ],
+        "explanation": "第三句要求带 printed script。"
+      }
+    ],
+    "audio": "Our radio play will be recorded on Tuesday. Meet in the hall at a quarter past four. Bring the printed script with you."
+  },
+  {
+    "id": "p0-listening-l2a-puppets",
+    "family": "p0-listening-l2a-puppets",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "listeningVariant": "L2-A",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Sunday"
+    ],
+    "explanation": "回到对应句子，分别核对星期、时间和需要带的物品。",
+    "sentences": [
+      "The puppet workshop is taking place on Sunday.",
+      "The teacher will open the room at half past ten.",
+      "Please bring a clean sock for your puppet."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Sunday"
+        ],
+        "explanation": "第一句说活动在 Sunday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "10:30",
+          "half past ten"
+        ],
+        "time": true,
+        "explanation": "第二句说的 half past ten 可以写作 10:30。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "clean sock",
+          "a clean sock",
+          "sock"
+        ],
+        "explanation": "第三句要求带 clean sock。"
+      }
+    ],
+    "audio": "The puppet workshop is taking place on Sunday. The teacher will open the room at half past ten. Please bring a clean sock for your puppet."
+  },
+  {
+    "id": "p0-listening-l2b-seed-swap",
+    "family": "p0-listening-l2b-seed-swap",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "listeningVariant": "L2-B",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Saturday"
+    ],
+    "explanation": "回到对应句子，分别核对星期、时间和需要带的物品。",
+    "sentences": [
+      "We are holding a seed swap on Saturday.",
+      "Come to the garden office at ten past nine.",
+      "Please bring an envelope for the seeds."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Saturday"
+        ],
+        "explanation": "第一句说活动在 Saturday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "9:10",
+          "ten past nine"
+        ],
+        "time": true,
+        "explanation": "第二句说的 ten past nine 可以写作 9:10。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "envelope",
+          "an envelope"
+        ],
+        "explanation": "第三句要求带 envelope。"
+      }
+    ],
+    "audio": "We are holding a seed swap on Saturday. Come to the garden office at ten past nine. Please bring an envelope for the seeds."
+  },
+  {
+    "id": "p0-listening-l2b-poetry",
+    "family": "p0-listening-l2b-poetry",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "listeningVariant": "L2-B",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Wednesday"
+    ],
+    "explanation": "回到对应句子，分别核对星期、时间和需要带的物品。",
+    "sentences": [
+      "The poetry group has a meeting on Wednesday.",
+      "Be in the reading room at twenty to five.",
+      "Remember to bring a dictionary."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Wednesday"
+        ],
+        "explanation": "第一句说活动在 Wednesday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "4:40",
+          "twenty to five"
+        ],
+        "time": true,
+        "explanation": "第二句说的 twenty to five 可以写作 4:40。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "dictionary",
+          "a dictionary"
+        ],
+        "explanation": "第三句要求带 dictionary。"
+      }
+    ],
+    "audio": "The poetry group has a meeting on Wednesday. Be in the reading room at twenty to five. Remember to bring a dictionary."
+  },
+  {
+    "id": "p0-listening-l2b-lake-walk",
+    "family": "p0-listening-l2b-lake-walk",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "listeningVariant": "L2-B",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Sunday"
+    ],
+    "explanation": "回到对应句子，分别核对星期、时间和需要带的物品。",
+    "sentences": [
+      "Our nature walk will take place on Sunday.",
+      "Meet at the visitor center at half past eight.",
+      "Bring a raincoat because it may get wet."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Sunday"
+        ],
+        "explanation": "第一句说活动在 Sunday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "8:30",
+          "half past eight"
+        ],
+        "time": true,
+        "explanation": "第二句说的 half past eight 可以写作 8:30。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "raincoat",
+          "a raincoat"
+        ],
+        "explanation": "第三句要求带 raincoat。"
+      }
+    ],
+    "audio": "Our nature walk will take place on Sunday. Meet at the visitor center at half past eight. Bring a raincoat because it may get wet."
+  },
+  {
+    "id": "p0-listening-l2b-model-planes",
+    "family": "p0-listening-l2b-model-planes",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "listeningVariant": "L2-B",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Friday"
+    ],
+    "explanation": "回到对应句子，分别核对星期、时间和需要带的物品。",
+    "sentences": [
+      "The model plane club is meeting on Friday.",
+      "Please come to the school workshop at a quarter to three.",
+      "Bring a pair of scissors to cut the card."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Friday"
+        ],
+        "explanation": "第一句说活动在 Friday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "2:45",
+          "a quarter to three"
+        ],
+        "time": true,
+        "explanation": "第二句说的 a quarter to three 可以写作 2:45。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "scissors",
+          "a pair of scissors"
+        ],
+        "explanation": "第三句要求带 scissors。"
+      }
+    ],
+    "audio": "The model plane club is meeting on Friday. Please come to the school workshop at a quarter to three. Bring a pair of scissors to cut the card."
   }
 ]

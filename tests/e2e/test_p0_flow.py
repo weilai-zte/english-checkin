@@ -52,8 +52,9 @@ def choose_wrong(page, item):
     return "wrong answer"
 
 
-def finish_foundation(page, *, refresh=False):
-    page.locator("#p0-start-foundation").click()
+def finish_foundation(page, *, refresh=False, started=False):
+    if not started:
+        page.locator("#p0-start-foundation").click()
     expect(page.get_by_text("基础掌握 · 词汇", exact=False)).to_be_visible()
     title = page.locator(".top-bar .title")
     remaining = int(re.search(r"/\s*(\d+)", title.inner_text()).group(1))
@@ -74,10 +75,13 @@ def test_daily_mobile_refresh_wrong_answers_and_legacy_progress(isolated_page, s
     expect(page.locator("#p0-weak-section")).to_be_visible()
     expect(page.locator("#p0-foundation-section")).to_be_visible()
     expect(page.locator("main")).not_to_contain_text("原有打卡入口")
-    page.locator("#p0-start-weak").click()
+    expect(page.locator("#p0-checkin-options button[type=submit]")).to_have_count(1)
+    assert page.locator('input[name=foundation]:checked').evaluate_all("(inputs) => inputs.map(i => i.value)") == ["vocab"]
+    assert page.locator('input[name=weak]:enabled:not(:checked)').count() == 0
+    page.locator("#p0-start-checkin").click()
     expect(page.locator("#p0-answer")).to_be_visible()
     session = progress(page)["p0"]["sessions"]["2026-12-14:daily"]
-    assert [block["key"] for block in session["blocks"]] == ["forms", "logic", "open", "listening", "review"]
+    assert [block["key"] for block in session["blocks"]] == ["forms", "logic", "open", "listening"]
     entries = [entry for block in session["blocks"] for entry in block["entries"]]
     assert entries
     bank = {item["id"]: item for item in page.evaluate("window.P0Bank")}
@@ -107,9 +111,8 @@ def test_daily_mobile_refresh_wrong_answers_and_legacy_progress(isolated_page, s
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     expect(page.locator("#p0-finish")).to_have_count(0)
     assert len(progress(page)["checkins"]) == 1
-    page.evaluate("location.hash = '#/p0'")
     finish_foundation(page, refresh=True)
-    page.locator("#p0-start-weak").click()
+    page.locator("#p0-start-checkin").click()
     page.locator("#p0-finish").click()
     expect(page.locator("#p0-finish-status")).to_contain_text("今日已完成打卡")
     saved = progress(page)
@@ -248,8 +251,8 @@ def test_no_english_audio_on_daily_can_check_in_without_scoring(isolated_page, s
         "minutes": {"forms": 0, "logic": 0, "combined": 0, "listening": 5, "review": 0},
         "audio": {"preReadSeconds": 0},
     }}})
-    finish_foundation(page)
-    page.locator("#p0-start-weak").click()
+    page.locator('input[name=foundation][value=vocab]').uncheck()
+    page.locator("#p0-start-checkin").click()
     expect(page.locator("#p0-play")).to_be_visible()
     session = progress(page)["p0"]["sessions"]["2026-12-14:daily"]
     planned = sum(len(block["entries"]) for block in session["blocks"])
@@ -318,9 +321,55 @@ def test_unified_entry_resumes_existing_plan_and_preserves_makeup(isolated_page,
     page.evaluate("""localStorage.setItem('ck_checkin_draft_v1', JSON.stringify({
         date: '2026-12-14', route: 'vocab', idx: 1, answers: []
     }))""")
-    page.get_by_role("button", name="继续待完成的打卡").click()
+    page.get_by_role("button", name="继续打卡").click()
     expect(page.locator(".top-bar .title")).to_contain_text("词汇 2 /")
     assert progress(page)["daily_checkin_plan"] == plan
     page.evaluate("location.hash = '#/checkin-config/2026-12-12'")
     expect(page.locator("#checkin-date")).to_have_value("2026-12-12")
     expect(page.locator("#checkin-start")).to_contain_text("开始补打卡")
+
+
+def test_checkin_can_select_only_basics_and_rejects_empty_selection(isolated_page, static_site):
+    page = isolated_page
+    enter(page, static_site, "p0")
+    for box in page.locator('input[name=weak]:enabled').all():
+        box.uncheck()
+    vocab = page.locator('input[name=foundation][value=vocab]')
+    vocab.uncheck()
+    expect(page.locator("#p0-start-checkin")).to_be_disabled()
+    vocab.check()
+    page.locator("#p0-start-checkin").click()
+    finish_foundation(page, started=True)
+    page.locator("#p0-start-checkin").click()
+    page.locator("#p0-finish").click()
+    assert progress(page)["checkins"][-1]["types"] == ["vocab"]
+
+
+def test_p1_baseline_and_manual_observation_are_separate(isolated_page, static_site):
+    page = isolated_page
+    enter(page, static_site, "p0")
+    page.locator("#p0-start-checkin").click()
+    session = progress(page)["p0"]["sessions"]["2026-12-14:daily"]
+    assert session["ruleVersion"] == "p1.1"
+    listening = next(block for block in session["blocks"] if block["key"] == "listening")
+    assert listening["mode"] == "test"
+    assert listening["entries"][0]["itemId"].startswith("p0-listening-l2b-")
+    page.evaluate("location.hash = '#/p0/profile'")
+    expect(page.get_by_role("heading", name="能力画像")).to_be_visible()
+    page.get_by_text("家长记录与规则", exact=True).click()
+    page.locator("#p1-observation input[name=source]").fill("模拟考试")
+    page.locator("#p1-observation select[name=skill]").select_option("listeningPassage")
+    page.locator("#p1-observation textarea").fill("观察样本 3/5")
+    page.get_by_role("button", name="确认并保存观察").click()
+    expect(page.get_by_text("连续语篇信息提取 · 待诊断", exact=True)).to_be_visible()
+    assert not progress(page)["p0"].get("attempts")
+    assert "观察样本" not in json.dumps(progress(page), ensure_ascii=False)
+    backup = {"version": 1, "preferences": {}, "reflections": {}, "observations": [
+        {"id": "imported-observation", "source": "历史诊断", "note": "手工记录", "date": ""}
+    ]}
+    file = {"name": "p1.json", "mimeType": "application/json", "buffer": json.dumps(backup).encode()}
+    for _ in range(2):
+        page.locator("#p1-import").set_input_files(file)
+        expect(page.locator("#p1-status")).to_have_text("已合并备份。")
+        page.get_by_text("家长记录与规则", exact=True).click()
+    expect(page.get_by_text("手工记录", exact=False)).to_have_count(1)

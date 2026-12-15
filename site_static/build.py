@@ -299,6 +299,8 @@ INDEX_HTML = """<!DOCTYPE html>
 <script src="assets/data.js"></script>
 <script src="assets/p0_bank.js"></script>
 <script src="assets/p0_engine.js"></script>
+<script src="assets/p1_engine.js"></script>
+<script src="assets/p1_page.js"></script>
 <script src="assets/p0_ui.js"></script>
 <script src="assets/games/_shared.js"></script>
 <script src="assets/games/memory.js"></script>
@@ -334,7 +336,7 @@ def write_netlify_config():
 def copy_assets():
     ASSETS.mkdir(parents=True, exist_ok=True)
     # main entry assets
-    for f in ("style.css", "app.js", "p0.css", "p0_engine.js", "p0_ui.js"):
+    for f in ("style.css", "app.js", "p0.css", "p0_engine.js", "p0_ui.js", "p1_engine.js", "p1_page.js"):
         shutil.copy(HERE / f, ASSETS / f)
         print(f"  ✓ {f}")
     bank = json.loads((PROJECT_ROOT / "data" / "p0_bank.json").read_text(encoding="utf-8"))

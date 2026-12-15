@@ -126,7 +126,7 @@
     "readme",
     "changelog"
   ],
-  "version": "v0.21.0",
+  "version": "v0.22.0",
   "last_validated": "2026-10-16",
   "evolution": [
     {
@@ -287,6 +287,14 @@
       "action": "change",
       "what": "首页统一每日打卡，默认基础掌握约5分钟、弱项练习约20分钟，两部分完成后记一条打卡。",
       "why": "把基础复习和新增弱项训练合并到同一学习路径，近期优先弱项。",
+      "by": "Codex"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "v0.22.0",
+      "action": "add",
+      "what": "P1 能力画像、确定性、诊断、动态编排与四周回顾。",
+      "why": "依据独立表现调整学习任务，同时保留既有进度。",
       "by": "Codex"
     }
   ],
@@ -463,8 +471,14 @@
       {
         "id": "F-029",
         "priority": "P0",
-        "statement": "每日打卡从一个入口安排基础掌握和弱项练习，先推荐弱项。基础复用词汇复习，弱项保持星期轮换与听力训练，两部分完成记一条打卡。历史补打和已开始的任务仍可完成。",
+        "statement": "每日打卡使用一张清单和一个开始按钮。默认选中有题可做的专项和基础词汇卡，基础时态和介词按需勾选。完成所选任务记一条打卡，历史补打和已开始的任务可继续。",
         "verification": "pytest tests/e2e/test_p0_flow.py tests/test_p0_engine.py"
+      },
+      {
+        "id": "F-030",
+        "priority": "P1",
+        "statement": "按条件和陌生题族汇总能力证据，保存首次确定性与可选诊断，约25分钟内按证据替换练习，提供四周回顾和本机家长观察。",
+        "verification": "pytest tests/test_p1_engine.py tests/e2e/test_p0_flow.py"
       }
     ],
     "§4_non_functional_requirements": [

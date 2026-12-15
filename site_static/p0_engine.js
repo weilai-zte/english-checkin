@@ -158,6 +158,12 @@
       plays: setting(response.plays, 0, 0, Number.MAX_SAFE_INTEGER),
       oral: String(response.oral ?? ''),
     };
+    saved.confidence = ['certain', 'uncertain', 'guess'].includes(response.confidence) ? response.confidence : 'unknown';
+    if (Number.isFinite(response.elapsedSeconds)) saved.elapsedSeconds = Math.max(0, Math.min(3600, response.elapsedSeconds));
+    if (Array.isArray(response.diagnosticSteps)) saved.diagnosticSteps = response.diagnosticSteps.slice(0, 2)
+      .filter(step => typeof step?.kind === 'string')
+      .map(step => ({ kind: step.kind.slice(0, 30), answer: String(step.answer ?? '').slice(0, 200),
+        status: step.status === 'answered' ? 'answered' : 'skipped' }));
     if (response.fieldAnswers || response.fields) saved.fieldAnswers = listeningValues(response).map(value => String(value ?? ''));
     if (response.playback) saved.playback = playbackSnapshot(response);
     if (response.conditionPlayback) saved.conditionPlayback = Object.fromEntries(Object.entries(response.conditionPlayback)
@@ -187,6 +193,7 @@
       family: item.family,
       track: item.track,
       stage: item.stage,
+      ...(item.listeningVariant ? { listeningVariant: item.listeningVariant } : {}),
       ...(item.step ? { step: item.step } : {}),
       tags: Array.isArray(item.tags) ? item.tags.slice() : [item.track],
       mode: item.mode,
@@ -289,7 +296,7 @@
       attempt.practice !== 'review' && attempt.finishedAt && dayNumber(attempt.date) <= cutoff &&
       attempt.finishedAt > (latestTransfer.get(skillKey(attempt)) || '')).map(skillKey));
     const fresh = uniqueFamilies(validTestItems(bank, attempts)
-      .filter(item => !fullListening(item) && eligible.has(skillKey(item))));
+      .filter(item => !fullListening(item) && item.listeningVariant !== 'L2-B' && eligible.has(skillKey(item))));
     const bySkill = fresh.filter((item, index) => fresh.findIndex(other => skillKey(other) === skillKey(item)) === index);
     return acrossTracks(bySkill, date)
       .map(item => ({ ...item, practice: 'transfer' }));
@@ -301,7 +308,7 @@
     const trained = new Set(attempts.filter(attempt => attempt.mode === 'train').map(skillKey));
     const candidates = validTestItems(bank, attempts).filter(item => {
       const start = item.track === 'listening' && starts.listening === -1 ? 2 : starts[item.track] ?? 0;
-      return !fullListening(item) && item.stage >= start && !trained.has(skillKey(item));
+      return !fullListening(item) && item.listeningVariant !== 'L2-B' && item.stage >= start && !trained.has(skillKey(item));
     });
     const baseline = acrossTracks(uniqueFamilies(candidates), date)
       .map(item => ({ ...item, practice: 'baseline' }));

@@ -1763,18 +1763,53 @@ document.addEventListener('input', function(e) {
       nicknameToKey(progress.user_name) || getUserKey();
     const oralKey = id => 'ck_p0_oral_v1:' + accountKey + ':' + id;
     progress.p0 ||= {};
+    const localKey = 'ck_p1_v1:' + accountKey;
+    let localP1 = {};
+    try { localP1 = JSON.parse(localStorage.getItem(localKey) || '{}') || {}; } catch (error) { /* keep defaults */ }
+    const observations = localP1.observations || [];
+    const preferences = localP1.preferences || {};
+    const saveLocal = patch => {
+      Object.assign(localP1, patch);
+      localStorage.setItem(localKey, JSON.stringify(localP1));
+    };
+    if (params[0] === 'profile' && window.P1Page && window.P1Engine) {
+      window.P1Page.render(app, { state: progress.p0, bank: p0Bank, date, observations,
+        preferences, escapeHtml, topBar, reflection: localP1.reflections?.[date],
+        savePreferences: config => saveLocal({ preferences: config }),
+        backup: () => ({ version: 1, preferences, observations, reflections: localP1.reflections || {} }),
+        restore(backup) {
+          const merged = new Map(backup.observations.map(row => [row.id, row]));
+          observations.forEach(row => merged.set(row.id, row));
+          saveLocal({ observations: [...merged.values()], preferences: { ...backup.preferences, ...preferences },
+            reflections: { ...backup.reflections, ...localP1.reflections } });
+          render();
+          app.querySelector('#p1-status').textContent = '已合并备份。';
+        },
+        addObservation(row) {
+          if (!row.source || !row.note) return;
+          observations.push({ ...row, id: createDeviceId(), type: 'parent', recordedAt: new Date().toISOString() });
+          saveLocal({ observations });
+          render();
+        },
+        saveReflection: note => saveLocal({ reflections: { ...localP1.reflections, [date]: note } }),
+      });
+      return;
+    }
     const plan = progress.daily_checkin_plan?.date === date ? progress.daily_checkin_plan : null;
-    const foundationDone = Boolean(plan?.foundation && plan.completed.includes('vocab'));
+    const foundationDone = Boolean(plan?.foundation && plan.queue.every(type => (plan.completed || []).includes(type)));
     window.P0UI.render(app, {
       date,
       bank: p0Bank,
+      plan: window.P1Page && window.P1Engine ? (bank, day, settings, attempts) =>
+        window.P1Page.plan(window.P0Engine.plan, bank, day, settings, attempts, observations,
+          preferences, progress.p0.sessions) : undefined,
       state: progress.p0,
       checkedIn: checkedInToday(),
       foundation: { minutes: 5, done: foundationDone ||
         progress.checkins.some(c => c.date === date && c.types?.includes('vocab')),
         active: Boolean(plan?.foundation && !foundationDone),
         legacyPending: Boolean(plan && !plan.foundation) },
-      startFoundation() {
+      startFoundation(types = ['vocab']) {
         if (plan && !plan.foundation) {
           const draft = loadDraft();
           const remaining = plan.queue.filter(type => !(plan.completed || []).includes(type));
@@ -1791,25 +1826,31 @@ document.addEventListener('input', function(e) {
           return;
         }
         if (foundationDone || checkedInToday()) return;
-        currentTask = generateDailyTask();
-        currentVocabIdx = plan && loadDraft()?.route === 'vocab' ? loadDraft().idx || 0 : 0;
         if (!plan) {
           clearDraft();
           if (progress._deleted) delete progress._deleted.plan;
           progress.daily_checkin_plan = {
             date, target_date: date, created_at: new Date().toISOString(),
-            foundation: true, queue: ['vocab'], completed: [],
+            foundation: true, queue: types.filter(type => ['vocab', 'tense', 'preposition'].includes(type)), completed: [],
           };
         }
-        if (!currentTask.vocab.length) {
-          advanceCheckinPlan('vocab');
-          render();
-          return;
+        const active = progress.daily_checkin_plan;
+        let next = active.queue.find(type => !active.completed.includes(type));
+        const draft = loadDraft();
+        if (next === 'vocab') {
+          currentTask = generateDailyTask();
+          currentVocabIdx = draft?.route === 'vocab' ? draft.idx || 0 : 0;
+          if (!currentTask.vocab.length) {
+            advanceCheckinPlan('vocab');
+            next = active.queue.find(type => !active.completed.includes(type));
+          }
         }
-        const draft = { date, route: 'vocab', idx: currentVocabIdx, answers: [], updated: Date.now() };
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
         saveProgress();
-        navigate('vocab');
+        if (!next) { navigate('p0'); return; }
+        if (draft?.route !== next) localStorage.setItem(DRAFT_KEY, JSON.stringify({
+          date, route: next, idx: 0, answers: [], updated: Date.now(),
+        }));
+        navigate(routeForCheckinType(next));
       },
       escapeHtml, topBar, navigate,
       playEnglish: playP0English,
@@ -1834,7 +1875,7 @@ document.addEventListener('input', function(e) {
       finish(summary) {
         if (date !== today() || checkedInToday()) return false;
         const session = progress.p0.sessions?.[date + ':daily'];
-        if (session?.integrated && !foundationDone) return false;
+        if (session?.integrated && (session.foundationTypes ?? ['vocab']).length && !foundationDone) return false;
         progress.checkins.push({
           date,
           created_at: new Date().toISOString(),
@@ -1842,7 +1883,7 @@ document.addEventListener('input', function(e) {
           grammar_id: 'p0',
           grammar_title: session?.integrated ? '每日打卡' : '语境专项',
           score: `${summary.correct}/${summary.total}`,
-          types: foundationDone ? ['vocab', 'p0'] : ['p0'],
+          types: [...(foundationDone ? plan.queue : []), ...(session?.blocks.length || !foundationDone ? ['p0'] : [])],
           first_accuracy: { correct: summary.correct, total: summary.total },
           ...(summary.skippedAudio ? { skipped_audio: summary.skippedAudio } : {}),
         });
@@ -1913,6 +1954,19 @@ document.addEventListener('input', function(e) {
     '</div>';
   }
 
+  function renderP1Growth(done) {
+    if (!window.P1Engine || !window.P0Bank) return '';
+    const rows = window.P1Engine.profile(window.P0Bank, progress.p0?.attempts || [], [], {}, today());
+    const stable = rows.find(row => row.status === '暂时稳定');
+    const focus = rows.find(row => row.status === '待诊断') || rows.find(row => row.status === '训练中');
+    return `<section class="card" aria-label="学习成长">
+      <p><strong>今天</strong> · ${done ? '已完成打卡' : '待完成打卡'}</p>
+      <p><strong>正在练</strong> · ${focus ? escapeHtml(focus.label) : '正在验证独立作答表现'}</p>
+      <p><strong>下一步</strong> · ${focus ? escapeHtml(focus.next) :
+        stable ? '用新的材料复测' + escapeHtml(stable.label) : '先做少量陌生题收集证据'}</p>
+      <a href="#/p0/profile">查看学习成长</a></section>`;
+  }
+
   function renderHome(app) {
     const cfg = getDifficultyCfg();
     const done = checkedInToday();
@@ -1935,6 +1989,7 @@ document.addEventListener('input', function(e) {
         ${renderPersonalStatsCard(streak, totalDays, mastered)}
 
         ${renderLearningPlanCard()}
+        ${renderP1Growth(done)}
 
         ${done ? `
         <div class="card" style="text-align:center;background:linear-gradient(135deg,#eafaf1,#d4f5e2);">
@@ -2261,7 +2316,7 @@ document.addEventListener('input', function(e) {
         </div>
         <div class="btn-row">
           <button class="btn btn-secondary" id="reveal-btn">👁️ 揭晓</button>
-          <button class="btn btn-primary" id="next-btn">${isLast ? (foundation ? '完成基础掌握' : '继续 →') : '下一个 →'}</button>
+          <button class="btn btn-primary" id="next-btn">${isLast ? (foundation && progress.daily_checkin_plan.queue.at(-1) === 'vocab' ? '完成基础掌握' : '继续 →') : '下一个 →'}</button>
         </div>
         <div style="margin-top:10px;display:flex;gap:8px;align-items:center;justify-content:center;">
           <button class="btn-sm" id="familiar-btn" style="background:${isUnfamiliar(w.word) ? '#eaf6ea' : '#fdf2ef'};color:${isUnfamiliar(w.word) ? 'var(--success)' : 'var(--danger)'};border:none;padding:8px 16px;border-radius:8px;cursor:pointer;">
