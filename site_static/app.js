@@ -309,7 +309,8 @@ document.addEventListener('input', function(e) {
       const plan = progress.daily_checkin_plan;
       if (!plan || plan.date !== today()) return; // 非打卡流程不落草稿
       const route = parseRoute().name;
-      if (route === 'p0') return;
+      if (route === 'p0' || (plan.foundation && (!plan.queue.includes(route) ||
+        plan.completed.includes(route)))) return;
       const prev = loadDraft();
       // 当前 URL 题型已完成（如提交后未点"继续"就刷新/切后台）：保留草稿推进后的
       // route，避免 pagehide 时用旧 URL 把草稿拉回已完成题型（导致刷新重抽）。
@@ -1246,8 +1247,15 @@ document.addEventListener('input', function(e) {
 
   function playP0English(text, rate, { onend, onerror }) {
     const synth = window.speechSynthesis;
-    const voices = synth?.getVoices().filter(voice => /^en(?:-|$)/i.test(voice.lang)) || [];
-    const voice = pickBestVoice(voices);
+    let voices = [];
+    try {
+      voices = (synth?.getVoices() || []).filter(voice => /^en(?:-|$)/i.test(voice.lang));
+    } catch (error) {
+      onerror('当前浏览器无法读取英语语音。请检查系统设置后重试。');
+      return () => {};
+    }
+    const localVoices = voices.filter(voice => voice.localService === true);
+    const voice = pickBestVoice(localVoices.length ? localVoices : voices);
     if (!voice || typeof window.SpeechSynthesisUtterance !== 'function') {
       onerror('当前设备没有可用的英语语音。请在系统设置中启用英语语音后重试。');
       return () => {};
@@ -1438,6 +1446,10 @@ document.addEventListener('input', function(e) {
     card.style.background = 'linear-gradient(135deg, #eef2ff, #dbe5ff)';
     if (next === 'finish') {
       const plan = progress.daily_checkin_plan || { queue: [] };
+      if (plan.foundation) {
+        navigate('p0');
+        return true;
+      }
       card.innerHTML = `
         <div style="font-size:14px;color:var(--text-2);">✅ 本题型完成</div>
         <div style="font-size:18px;font-weight:bold;color:var(--accent);margin:6px 0 12px;">${plan.target_date || plan.date || today()} 打卡全部完成 🎉</div>
@@ -1479,6 +1491,7 @@ document.addEventListener('input', function(e) {
     plan.completed = Array.from(new Set([...(plan.completed || []), type]));
     saveProgress();
     const next = plan.queue[idx + 1] || 'finish';
+    if (plan.foundation && next === 'finish') clearDraft();
     // 提交完成：草稿同步推进到下一题型（清空答案），避免提交后刷新重抽已完成题型
     if (next && next !== 'finish') {
       try {
@@ -1739,39 +1752,111 @@ document.addEventListener('input', function(e) {
   // ─── 视图：Home ────────────────────────────────────
   function renderP0(app, params) {
     if (!window.P0UI || !window.P0Engine || !window.P0Bank?.length) {
-      app.innerHTML = `${topBar('语境专项')}<div class="container"><div class="card">
+      app.innerHTML = `${topBar('每日打卡')}<div class="container"><div class="card">
         <p role="alert">专项题库或练习资源加载失败，请刷新重试。</p>
-        <a class="btn btn-secondary" href="#/checkin-config">进入自选打卡</a>
+        <a class="btn btn-secondary" href="#/home">返回首页</a>
       </div></div>`;
       return;
     }
     const date = today();
+    const accountKey = _authSession?.user?.id ||
+      nicknameToKey(progress.user_name) || getUserKey();
+    const oralKey = id => 'ck_p0_oral_v1:' + accountKey + ':' + id;
     progress.p0 ||= {};
+    const plan = progress.daily_checkin_plan?.date === date ? progress.daily_checkin_plan : null;
+    const foundationDone = Boolean(plan?.foundation && plan.completed.includes('vocab'));
     window.P0UI.render(app, {
       date,
       bank: p0Bank,
       state: progress.p0,
       checkedIn: checkedInToday(),
+      foundation: { minutes: 5, done: foundationDone ||
+        progress.checkins.some(c => c.date === date && c.types?.includes('vocab')),
+        active: Boolean(plan?.foundation && !foundationDone),
+        legacyPending: Boolean(plan && !plan.foundation) },
+      startFoundation() {
+        if (plan && !plan.foundation) {
+          const draft = loadDraft();
+          const remaining = plan.queue.filter(type => !(plan.completed || []).includes(type));
+          if (!remaining.length) {
+            finishMixedCheckin(plan.queue);
+            render();
+            return;
+          }
+          const route = remaining.map(routeForCheckinType).includes(draft?.route)
+            ? draft.route : routeForCheckinType(remaining[0]);
+          if (remaining.includes('vocab') || remaining.includes('grammar')) currentTask = generateDailyTask();
+          currentVocabIdx = draft?.route === 'vocab' && route === 'vocab' ? draft.idx || 0 : 0;
+          navigate(route);
+          return;
+        }
+        if (foundationDone || checkedInToday()) return;
+        currentTask = generateDailyTask();
+        currentVocabIdx = plan && loadDraft()?.route === 'vocab' ? loadDraft().idx || 0 : 0;
+        if (!plan) {
+          clearDraft();
+          if (progress._deleted) delete progress._deleted.plan;
+          progress.daily_checkin_plan = {
+            date, target_date: date, created_at: new Date().toISOString(),
+            foundation: true, queue: ['vocab'], completed: [],
+          };
+        }
+        if (!currentTask.vocab.length) {
+          advanceCheckinPlan('vocab');
+          render();
+          return;
+        }
+        const draft = { date, route: 'vocab', idx: currentVocabIdx, answers: [], updated: Date.now() };
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        saveProgress();
+        navigate('vocab');
+      },
       escapeHtml, topBar, navigate,
       playEnglish: playP0English,
+      readOral(id) {
+        try {
+          const values = JSON.parse(localStorage.getItem(oralKey(id)) || '[]');
+          return Array.isArray(values) ? values : [];
+        } catch (error) {
+          return [];
+        }
+      },
+      saveOral(id, values) {
+        try {
+          if (values.some(Boolean)) localStorage.setItem(oralKey(id), JSON.stringify(values));
+          else localStorage.removeItem(oralKey(id));
+          return true;
+        } catch (error) {
+          return false;
+        }
+      },
       save: saveProgress,
       finish(summary) {
         if (date !== today() || checkedInToday()) return false;
+        const session = progress.p0.sessions?.[date + ':daily'];
+        if (session?.integrated && !foundationDone) return false;
         progress.checkins.push({
           date,
           created_at: new Date().toISOString(),
           vocab: [],
           grammar_id: 'p0',
-          grammar_title: '语境专项',
+          grammar_title: session?.integrated ? '每日打卡' : '语境专项',
           score: `${summary.correct}/${summary.total}`,
-          types: ['p0'],
+          types: foundationDone ? ['vocab', 'p0'] : ['p0'],
           first_accuracy: { correct: summary.correct, total: summary.total },
+          ...(summary.skippedAudio ? { skipped_audio: summary.skippedAudio } : {}),
         });
+        if (foundationDone) {
+          progress._deleted ||= {};
+          progress._deleted.plan = new Date().toISOString();
+          delete progress.daily_checkin_plan;
+          clearDraft();
+        }
         refreshCheckinStats(progress);
         saveProgress();
         return true;
       },
-    }, params);
+    }, params.length ? params : ['overview']);
   }
 
   function p0PassagePractice(passages, track) {
@@ -1856,18 +1941,13 @@ document.addEventListener('input', function(e) {
           <div style="font-size:40px;">🎉</div>
           <div style="color:var(--success);font-size:18px;font-weight:bold;margin-top:4px;">今日已完成打卡！</div>
           <div class="btn-row" style="margin-top:8px;">
-            <a class="btn btn-secondary" href="#/learn">📖 继续练习（不计打卡）</a>
+            <a class="btn btn-secondary" href="#/p0">查看每日打卡</a>
             <button class="btn btn-secondary" id="home-undo" style="color:var(--danger);">↩ 撤销今日打卡（补打）</button>
           </div>
         </div>
         ` : `
-        <a class="btn btn-cta" href="${progress.daily_checkin_plan?.date === today() ? '#/checkin-config' : '#/p0'}">🚀 开始今日打卡 →</a>
+        <a class="btn btn-cta" href="#/p0">🚀 开始今日打卡 →</a>
         `}
-        <div class="btn-row">
-          <a class="btn btn-secondary" href="#/p0/logic">语境专项</a>
-          <a class="btn btn-secondary" href="#/p0/history">专项记录</a>
-          <a class="btn btn-secondary" href="#/checkin-config">自选打卡</a>
-        </div>
 
         ${renderDailyWordCard()}
 
@@ -1965,6 +2045,7 @@ document.addEventListener('input', function(e) {
   function renderCheckinConfig(app, selectedDate) {
     const routeDate = parseRoute().params[0];
     const targetDate = typeof selectedDate === 'string' ? selectedDate : (/^\d{4}-\d{2}-\d{2}$/.test(routeDate || '') && routeDate <= today() ? routeDate : today());
+    if (targetDate === today()) { navigate('p0'); return; }
     const datePicker = `<div class="card">
       <label for="checkin-date">打卡日期（可选择漏打的日期补打）</label>
       <input id="checkin-date" type="date" max="${today()}" value="${targetDate}" style="display:block;margin-top:8px;max-width:100%;">
@@ -2157,10 +2238,12 @@ document.addEventListener('input', function(e) {
     }
     const w = t.vocab[currentVocabIdx];
     const isLast = currentVocabIdx === t.vocab.length - 1;
+    const foundation = progress.daily_checkin_plan?.date === today() &&
+      progress.daily_checkin_plan.foundation;
     const hideWord = w.hide === 'word';
 
     app.innerHTML = `
-      ${topBar(`词汇 ${currentVocabIdx + 1} / ${t.vocab.length}`)}
+      ${topBar(`${foundation ? '基础掌握 · ' : ''}词汇 ${currentVocabIdx + 1} / ${t.vocab.length}`)}
       <div class="container">
         <div class="vocab-card">
           <div class="card-title" style="margin-bottom:16px;">${hideWord ? '英文是什么？' : '中文意思？'}</div>
@@ -2178,7 +2261,7 @@ document.addEventListener('input', function(e) {
         </div>
         <div class="btn-row">
           <button class="btn btn-secondary" id="reveal-btn">👁️ 揭晓</button>
-          <button class="btn btn-primary" id="next-btn">${isLast ? '开始语法 →' : '下一个 →'}</button>
+          <button class="btn btn-primary" id="next-btn">${isLast ? (foundation ? '完成基础掌握' : '继续 →') : '下一个 →'}</button>
         </div>
         <div style="margin-top:10px;display:flex;gap:8px;align-items:center;justify-content:center;">
           <button class="btn-sm" id="familiar-btn" style="background:${isUnfamiliar(w.word) ? '#eaf6ea' : '#fdf2ef'};color:${isUnfamiliar(w.word) ? 'var(--success)' : 'var(--danger)'};border:none;padding:8px 16px;border-radius:8px;cursor:pointer;">

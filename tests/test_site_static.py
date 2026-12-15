@@ -369,11 +369,11 @@ def test_checkin_type_picker_constants_and_route():
     assert 'function finishMixedCheckin' in APP_JS_SRC
 
 
-def test_render_home_cta_defaults_to_p0_with_custom_checkin_available():
+def test_render_home_cta_has_one_daily_checkin_entry():
     block = _function_block('renderHome')
-    assert "? '#/checkin-config' : '#/p0'" in block
-    assert 'href="#/checkin-config"' in block
-    assert 'href="#/learn"' in block, "已打卡时仍保留 learn 入口"
+    assert 'href="#/p0">🚀 开始今日打卡' in block
+    assert 'href="#/checkin-config"' not in block
+    assert 'href="#/p0/logic"' not in block
 
 
 def test_render_checkin_config_renders_type_picker():

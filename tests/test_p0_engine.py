@@ -36,14 +36,14 @@ def test_weekday_rotation_and_configured_budgets():
         for (const [offset, key] of days.entries()) {
           const plan = p0.plan([], '2026-12-' + (14 + offset), {}, []);
           assert.equal(plan[2].key, key);
-          assert.equal(plan.reduce((sum, task) => sum + task.minutes, 0), 25);
+          assert.equal(plan.reduce((sum, task) => sum + task.minutes, 0), 20);
         }
         const cfg = p0.config({
           minutes: {forms: 0, combined: 11, logic: -5},
           starts: {logic: 3, listening: 2},
           audio: {rate: 0.9, preReadSeconds: 0, testPlays: 3}
         });
-        assert.deepEqual(cfg.minutes, {forms:0,logic:5,combined:11,listening:5,review:2});
+        assert.deepEqual(cfg.minutes, {forms:0,logic:4,combined:11,listening:5,review:2});
         assert.deepEqual(cfg.starts, {logic:3,listening:2});
         assert.deepEqual(cfg.audio, {rate:0.9,preReadSeconds:0,testPlays:3});
     """)
@@ -119,7 +119,7 @@ def test_saturday_balances_tracks_and_reserves_delayed_transfer_material():
         const bank = [
           leg, item('sibling','logic','train','old-family'),
           item('test1','logic'), item('test2','logic'), item('test3','logic'),
-          item('test4','evidence'), item('test5','listening')
+          item('test4','evidence'), {...item('test5','listening'),stage:2}
         ];
         const time = '2026-12-17T10:00:00Z';
         const training = p0.correct(leg, p0.start(leg,{answer:'yes'},time,'2026-12-17'),
@@ -163,4 +163,119 @@ def test_delayed_logic_verification_matches_the_practiced_relation():
         const attempt = p0.correct(training, p0.start(training,{answer:'yes'},time,'2026-12-17'),
           {answer:'yes'}, time);
         assert.deepEqual(p0.due(bank,'2026-12-19',[attempt]).map(q => q.id), ['contrast']);
+    """)
+
+
+def test_listening_separates_strict_information_blank_and_spelling():
+    run_engine("""
+        const item = {id:'test', family:'new', track:'listening', stage:5, mode:'test',
+          fields:[
+            {category:'时间', answers:['6:30'], time:true},
+            {category:'物品', answers:['potatoes']},
+            {category:'活动', answers:['fruit salad']},
+            {category:'行动', answers:['wash your hands']},
+            {category:'数量', answers:['twenty-three']}
+          ]};
+        const response = {fieldAnswers:[' 06.30。 ', 'potatoes for dinner', 'salats', ' ', 'twenty three'],
+          playback:{full:2,extra:0,sentences:[],rate:1,preReadSeconds:5}, condition:'whole',
+          conditionPlayback:{oral:{sentences:[1,1,2],rate:1,failed:1}},
+          oralFields:['recorded','any other text']};
+        const first = p0.start(item,response);
+        const g = first.firstGrade.listening;
+        assert.equal(g.strict, 2);
+        assert.equal(g.information, 3);
+        assert.equal(g.blanks, 1);
+        assert.equal(g.fields[1].extra, true);
+        assert.equal(g.fields[2].strict, false);
+        assert.equal(g.fields[2].information, false);
+        assert.equal(g.fields[2].spelling, true);
+        assert.equal(g.fields[3].blank, true);
+        assert.equal(p0.grade(item,{fieldAnswers:['6:50','potatoe','fruit salat','',23]}).listening.fields[2].spelling, true);
+        assert.deepEqual(first.first.oralFields, ['recorded','unrecorded']);
+        assert.equal(first.first.playback.full, 2);
+        assert.deepEqual(first.first.conditionPlayback.oral.sentences, [1,1,2]);
+        assert.equal(first.first.conditionPlayback.oral.failed, 1);
+        const final = p0.correct(item,first,{fields:['6:30','potatoes','fruit salad','wash your hands','twenty-three'],
+          conditionAnswers:{written:['6:30','','','',''],text:['6:30','potatoes','','','']}});
+        assert.equal(final.firstGrade.listening.strict, 2);
+        assert.equal(final.finalGrade.listening.strict, 5);
+        assert.equal(final.finalGrade.conditions.written.strict, 1);
+        assert.equal(final.finalGrade.conditions.text.strict, 2);
+    """)
+
+
+def test_listening_alternates_promotes_by_independent_families_and_rolls_back():
+    run_engine("""
+        const item = (id, stage, step) => ({
+          id, family:id, track:'listening', stage, step, mode:'train',
+          fields:Array.from({length:stage === 2 ? 1 : 2}, () => ({answers:['yes']}))
+        });
+        const one = item('one',2), microOne = item('m1',3), microTwo = item('m2',3);
+        const longOne = item('l1',4,'length'), longTwo = item('l2',4,'length');
+        const moreFields = item('f1',4,'fields'), fullLength = item('f2',4,'fullLength');
+        const bank = [one,microOne,microTwo,longOne,longTwo,moreFields,fullLength,item('full',5)];
+        const fit = (q, day, answer, condition='whole') => {
+          const date = '2026-12-' + day;
+          const time = date + 'T10:00:00Z';
+          const response = {fieldAnswers:q.fields.map(() => answer),condition};
+          return p0.correct(q, p0.start(q,response,time,date),response,time);
+        };
+        const stage = (day, attempts) => p0.trainingItems(bank,'listening','2026-12-' + day,
+          attempts,p0.config(),1)[0];
+        assert.equal(stage(14,[]).stage,2);
+        const base = [fit(one,14,'yes')];
+        assert.equal(stage(15,base).stage,3);
+        const firstMicro = fit(microOne,15,'yes');
+        assert.equal(stage(16,[...base,firstMicro]).stage,2);
+        assert.notEqual(stage(19,[...base,firstMicro,fit(microTwo,17,'yes','segment')]).stage,4);
+        assert.notEqual(stage(19,[...base,firstMicro,fit(microOne,17,'yes')]).stage,4);
+        const promoted = [...base,firstMicro,fit(microTwo,17,'yes')];
+        assert.equal(stage(19,promoted).step,'length');
+        assert.equal(stage(22,[...promoted,fit(longOne,19,'yes'),fit(longTwo,20,'yes')]).step,'fields');
+        assert.ok([2,3].includes(stage(22,[...promoted,fit(longOne,19,'no'),fit(longTwo,20,'')]).stage));
+    """)
+
+
+def test_weekly_listening_is_independent_and_contrast_pairs_stay_outside_verification():
+    run_engine("""
+        const fields = Array.from({length:5}, () => ({answers:['yes']}));
+        const item = (id, mode, contrastFor) => ({
+          id,family:id,track:'listening',stage:5,mode,fields,contrastFor
+        });
+        const bank = [item('exam1','test'),item('exam2','test'),item('pair1','contrast','exam1')];
+        const task = p0.plan(bank,'2026-12-19',{minutes:{listening:0,combined:0}},[])[3];
+        assert.equal(task.mode,'test');
+        assert.equal(task.items[0].practice,'weekly');
+        assert.equal(task.items[0].id,'exam1');
+        assert.deepEqual(p0.verification(bank,'2026-12-19',[],{}),[]);
+        assert.deepEqual(p0.contrast(bank,[]),[]);
+        const response={fieldAnswers:['yes','yes','yes','yes','yes'],condition:'whole'};
+        const time='2026-12-19T10:00:00Z';
+        const taken = p0.correct(task.items[0],p0.start(task.items[0],response,time,'2026-12-19'),response,time);
+        assert.deepEqual(p0.weeklyListening(bank,'2026-12-20',[taken]),[]);
+        assert.equal(p0.weeklyListening(bank,'2026-12-21',[taken])[0].id,'exam2');
+        assert.equal(p0.contrast(bank,[taken])[0].id,'pair1');
+    """)
+
+
+def test_listening_short_checks_are_spaced_and_do_not_replace_the_main_work():
+    run_engine("""
+        const primary = (id, stage) => ({
+          id,family:id,track:'listening',stage,mode:'train',fields:[{answers:['yes']}]
+        });
+        const legacy = (id, stage) => ({id,family:id,track:'listening',stage,mode:'train',answers:['yes']});
+        const spelling = legacy('word',0), choice = legacy('choice',1);
+        const single = primary('single',2), micro = primary('micro',3);
+        const bank = [spelling,choice,single,micro];
+        const response = {fieldAnswers:['yes'],condition:'whole'};
+        const firstDate = '2026-12-01';
+        const firstTime = firstDate + 'T10:00:00Z';
+        const start = p0.correct(single,p0.start(single,response,firstTime,firstDate),response,firstTime);
+        const training = (date, attempts) => p0.trainingItems(bank,'listening',date,attempts,p0.config(),1);
+        assert.equal(training('2026-12-14',[start]).some(q => q.practice==='spot-check'),false);
+        const due = training('2026-12-15',[start]);
+        assert.deepEqual(due.map(q => q.stage),[3,0]);
+        const spotTime = '2026-12-15T10:00:00Z';
+        const done = p0.correct(due[1],p0.start(due[1],{answer:'yes'},spotTime,'2026-12-15'),{answer:'yes'},spotTime);
+        assert.deepEqual(training('2026-12-29',[start,done]).map(q => q.stage),[3,1]);
     """)

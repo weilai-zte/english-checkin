@@ -833,7 +833,9 @@
           "设置类字段 (difficulty/checkin_types/daily_checkin_plan/avatar/school_grade) 按整个 progress._updated_at 较新者胜",
           "game_stats[i].played/won/lost/best 取 max(a,b)，history 按 max 100 截断",
           "_updated_at 由 saveProgress 自动写入 ISO 时间；reader 不必关心",
-          "语境专项 checkins 的 types 为 ['p0']，score 为首次正确数/已答数；完成度按流程记录，streak 仍按连续日期计算"
+          "语境专项 checkins 的 types 为 ['p0']，score 为首次正确数/已答数；完成度按流程记录，streak 仍按连续日期计算",
+          "听力未获得有效播放时只记录跳过，不写入错误尝试；家长录入的原始口头答词留在账号范围内的本机存储",
+          "统一打卡的基础词汇复用 daily_checkin_plan，foundation=true；弱项会话 integrated=true 时等待基础完成；结算仅写一条 checkin。"
         ]
       },
       "vocab_scope_json": {
@@ -858,9 +860,12 @@
           "family": "题族或篇章",
           "track": "能力分类",
           "stage": "分层起点",
-          "mode": "train | test",
+          "mode": "train | test | contrast",
           "tags": "能力标签列表",
-          "answers": "审核过的参考答案和变体"
+          "answers": "审核过的参考答案和变体",
+          "sentences": "听力音频对应的完整句子数组",
+          "fields": "听力表格各空的标签、类别、答案、可选时间规则和解析",
+          "contrastFor": "对照材料对应的独立验证题 ID"
         },
         "invariants": [
           "同一题族只属于一个模式",
@@ -1413,6 +1418,22 @@
       "action": "add",
       "what": "首页默认进入语境专项打卡，保留自选打卡和原有学习入口。新增独立尝试、分层纠错、题族隔离、延迟验证和可配置任务预算。",
       "why": "针对上下文关系、词形、证据整合、听力信息填空与陌生迁移的重复失分。",
+      "by": "Codex"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "v0.21.1",
+      "action": "change",
+      "what": "更新 P0-04 听力为单句精确填空、微语篇、长段和独立五空验证；区分信息命中、严格得分和音频不可用。",
+      "why": "听力训练重点转向连续语篇的信息提取，保留逐句和书面输出对照。",
+      "by": "Codex"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "v0.21.2",
+      "action": "change",
+      "what": "首页统一每日打卡，默认基础掌握约5分钟、弱项练习约20分钟，两部分完成后记一条打卡。",
+      "why": "把基础复习和新增弱项训练合并到同一学习路径，近期优先弱项。",
       "by": "Codex"
     }
   ]
