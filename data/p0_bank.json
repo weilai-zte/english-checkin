@@ -2490,5 +2490,2349 @@
       "The tray came from the kitchen.",
       "The cloth kept the cups from sliding about."
     ]
+  },
+  {
+    "id": "p0-listening-v11-train-2-practice",
+    "family": "p0-listening-v11-train-2-practice",
+    "track": "listening",
+    "stage": 2,
+    "mode": "train",
+    "tags": [
+      "单句精确填空",
+      "时间"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "4:10"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The dance practice now begins at ten past four."
+    ],
+    "fields": [
+      {
+        "label": "排练开始时间",
+        "category": "时间",
+        "answers": [
+          "4:10"
+        ],
+        "time": true,
+        "explanation": "原文说 ten past four。把这个时间写进空格即可。"
+      }
+    ],
+    "audio": "The dance practice now begins at ten past four."
+  },
+  {
+    "id": "p0-listening-v11-train-2-seeds",
+    "family": "p0-listening-v11-train-2-seeds",
+    "track": "listening",
+    "stage": 2,
+    "mode": "train",
+    "tags": [
+      "单句精确填空",
+      "数量"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "6",
+      "six"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Ruth put six beans in each pot for the experiment."
+    ],
+    "fields": [
+      {
+        "label": "每个花盆里的豆子数",
+        "category": "数量",
+        "answers": [
+          "6",
+          "six"
+        ],
+        "explanation": "原文说 six，该空只填数量。"
+      }
+    ],
+    "audio": "Ruth put six beans in each pot for the experiment."
+  },
+  {
+    "id": "p0-listening-v11-train-2-snack",
+    "family": "p0-listening-v11-train-2-snack",
+    "track": "listening",
+    "stage": 2,
+    "mode": "train",
+    "tags": [
+      "单句精确填空",
+      "食物"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "rice cakes"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "For our morning break, we'll have rice cakes in the main hall."
+    ],
+    "fields": [
+      {
+        "label": "上午休息时吃的点心",
+        "category": "食物",
+        "answers": [
+          "rice cakes"
+        ],
+        "explanation": "原文里的目标信息是 rice cakes。按表格只填写这一项。"
+      }
+    ],
+    "audio": "For our morning break, we'll have rice cakes in the main hall."
+  },
+  {
+    "id": "p0-listening-v11-test-2-locker",
+    "family": "p0-listening-v11-test-2-locker",
+    "track": "listening",
+    "stage": 2,
+    "mode": "test",
+    "tags": [
+      "单句精确填空",
+      "数量"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "23",
+      "twenty-three",
+      "twenty three"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Put your folded jacket on shelf number twenty-three."
+    ],
+    "fields": [
+      {
+        "label": "架子编号",
+        "category": "数量",
+        "answers": [
+          "23",
+          "twenty-three",
+          "twenty three"
+        ],
+        "explanation": "原文说 twenty-three，该空只填数量。"
+      }
+    ],
+    "audio": "Put your folded jacket on shelf number twenty-three."
+  },
+  {
+    "id": "p0-listening-v11-contrast-2-locker",
+    "family": "p0-listening-v11-contrast-2-locker",
+    "track": "listening",
+    "stage": 2,
+    "mode": "contrast",
+    "tags": [
+      "单句精确填空",
+      "数量"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "16",
+      "sixteen"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Leave your swimming cap in locker number sixteen."
+    ],
+    "fields": [
+      {
+        "label": "储物柜编号",
+        "category": "数量",
+        "answers": [
+          "16",
+          "sixteen"
+        ],
+        "explanation": "原文说 sixteen，该空只填数量。"
+      }
+    ],
+    "audio": "Leave your swimming cap in locker number sixteen.",
+    "contrastFor": "p0-listening-v11-test-2-locker"
+  },
+  {
+    "id": "p0-listening-v11-test-2-class",
+    "family": "p0-listening-v11-test-2-class",
+    "track": "listening",
+    "stage": 2,
+    "mode": "test",
+    "tags": [
+      "单句精确填空",
+      "时间"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "5:20"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "On Thursday, the painting class ends at twenty past five."
+    ],
+    "fields": [
+      {
+        "label": "绘画课结束时间",
+        "category": "时间",
+        "answers": [
+          "5:20"
+        ],
+        "time": true,
+        "explanation": "原文说 twenty past five。把这个时间写进空格即可。"
+      }
+    ],
+    "audio": "On Thursday, the painting class ends at twenty past five."
+  },
+  {
+    "id": "p0-listening-v11-contrast-2-class",
+    "family": "p0-listening-v11-contrast-2-class",
+    "track": "listening",
+    "stage": 2,
+    "mode": "contrast",
+    "tags": [
+      "单句精确填空",
+      "时间"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "3:50"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "On Monday, the music lesson begins at ten to four."
+    ],
+    "fields": [
+      {
+        "label": "音乐课开始时间",
+        "category": "时间",
+        "answers": [
+          "3:50"
+        ],
+        "time": true,
+        "explanation": "原文说 ten to four。把这个时间写进空格即可。"
+      }
+    ],
+    "audio": "On Monday, the music lesson begins at ten to four.",
+    "contrastFor": "p0-listening-v11-test-2-class"
+  },
+  {
+    "id": "p0-listening-v11-test-2-after-school",
+    "family": "p0-listening-v11-test-2-after-school",
+    "track": "listening",
+    "stage": 2,
+    "mode": "test",
+    "tags": [
+      "单句精确填空",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "broken clock"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "After school, take the broken clock to the repair room."
+    ],
+    "fields": [
+      {
+        "label": "放学后要拿去修的东西",
+        "category": "物品",
+        "answers": [
+          "broken clock"
+        ],
+        "explanation": "原文里的目标信息是 broken clock。按表格只填写这一项。"
+      }
+    ],
+    "audio": "After school, take the broken clock to the repair room."
+  },
+  {
+    "id": "p0-listening-v11-contrast-2-after-school",
+    "family": "p0-listening-v11-contrast-2-after-school",
+    "track": "listening",
+    "stage": 2,
+    "mode": "contrast",
+    "tags": [
+      "单句精确填空",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "empty bottle"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Before lunch, bring the empty bottle to the science room."
+    ],
+    "fields": [
+      {
+        "label": "午饭前要带去科学教室的东西",
+        "category": "物品",
+        "answers": [
+          "empty bottle"
+        ],
+        "explanation": "原文里的目标信息是 empty bottle。按表格只填写这一项。"
+      }
+    ],
+    "audio": "Before lunch, bring the empty bottle to the science room.",
+    "contrastFor": "p0-listening-v11-test-2-after-school"
+  },
+  {
+    "id": "p0-listening-v11-train-3-dance",
+    "family": "p0-listening-v11-train-3-dance",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "tags": [
+      "微语篇信息填空",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "3:15"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The dance group will meet in the small studio at a quarter past three.",
+      "Please bring a water bottle."
+    ],
+    "fields": [
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "3:15"
+        ],
+        "time": true,
+        "explanation": "原文说 a quarter past three。把这个时间写进空格即可。"
+      },
+      {
+        "label": "要带的东西",
+        "category": "物品",
+        "answers": [
+          "water bottle"
+        ],
+        "explanation": "原文里的目标信息是 water bottle。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The dance group will meet in the small studio at a quarter past three. Please bring a water bottle."
+  },
+  {
+    "id": "p0-listening-v11-train-3-bicycle",
+    "family": "p0-listening-v11-train-3-bicycle",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "tags": [
+      "微语篇信息填空",
+      "数量",
+      "地点"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "4",
+      "four"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Anna collected four old bicycle lights.",
+      "She left them in the repair shop.",
+      "A friend will fix them tomorrow."
+    ],
+    "fields": [
+      {
+        "label": "旧车灯数量",
+        "category": "数量",
+        "answers": [
+          "4",
+          "four"
+        ],
+        "explanation": "原文说 four，该空只填数量。"
+      },
+      {
+        "label": "车灯放置地点",
+        "category": "地点",
+        "answers": [
+          "repair shop"
+        ],
+        "explanation": "原文里的目标信息是 repair shop。按表格只填写这一项。"
+      }
+    ],
+    "audio": "Anna collected four old bicycle lights. She left them in the repair shop. A friend will fix them tomorrow."
+  },
+  {
+    "id": "p0-listening-v11-train-3-soup",
+    "family": "p0-listening-v11-train-3-soup",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "tags": [
+      "微语篇信息填空",
+      "食物",
+      "人物"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "tomato soup"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The kitchen team made tomato soup this morning.",
+      "Owen will take it to the dining room before the break."
+    ],
+    "fields": [
+      {
+        "label": "早上做的食品",
+        "category": "食物",
+        "answers": [
+          "tomato soup"
+        ],
+        "explanation": "原文里的目标信息是 tomato soup。按表格只填写这一项。"
+      },
+      {
+        "label": "负责送过去的人",
+        "category": "人物",
+        "answers": [
+          "Owen"
+        ],
+        "explanation": "原文里的目标信息是 Owen。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The kitchen team made tomato soup this morning. Owen will take it to the dining room before the break."
+  },
+  {
+    "id": "p0-listening-v11-test-3-gym",
+    "family": "p0-listening-v11-test-3-gym",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "tags": [
+      "微语篇信息填空",
+      "时间",
+      "地点"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "1:40",
+      "1:40 pm",
+      "13:40"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The games will start at twenty to two this afternoon.",
+      "Please wait near the yellow line until Sam opens the door."
+    ],
+    "fields": [
+      {
+        "label": "比赛开始时间",
+        "category": "时间",
+        "answers": [
+          "1:40",
+          "1:40 pm",
+          "13:40"
+        ],
+        "time": true,
+        "explanation": "原文说 twenty to two。把这个时间写进空格即可。"
+      },
+      {
+        "label": "等候的位置",
+        "category": "地点",
+        "answers": [
+          "yellow line"
+        ],
+        "explanation": "原文里的目标信息是 yellow line。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The games will start at twenty to two this afternoon. Please wait near the yellow line until Sam opens the door."
+  },
+  {
+    "id": "p0-listening-v11-contrast-3-gym",
+    "family": "p0-listening-v11-contrast-3-gym",
+    "track": "listening",
+    "stage": 3,
+    "mode": "contrast",
+    "tags": [
+      "微语篇信息填空",
+      "时间",
+      "地点"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "10:50",
+      "10:50 am"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The first race begins at ten to eleven in the morning.",
+      "Wait by the wooden fence until the coach calls your name."
+    ],
+    "fields": [
+      {
+        "label": "第一场竞赛开始时间",
+        "category": "时间",
+        "answers": [
+          "10:50",
+          "10:50 am"
+        ],
+        "time": true,
+        "explanation": "原文说 ten to eleven。把这个时间写进空格即可。"
+      },
+      {
+        "label": "等候的位置",
+        "category": "地点",
+        "answers": [
+          "wooden fence"
+        ],
+        "explanation": "原文里的目标信息是 wooden fence。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The first race begins at ten to eleven in the morning. Wait by the wooden fence until the coach calls your name.",
+    "contrastFor": "p0-listening-v11-test-3-gym"
+  },
+  {
+    "id": "p0-listening-v11-test-3-fair",
+    "family": "p0-listening-v11-test-3-fair",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "tags": [
+      "微语篇信息填空",
+      "数量",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "12",
+      "twelve"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The school fair has twelve tables outside.",
+      "The book club is using the first one.",
+      "It plans to sell old magazines."
+    ],
+    "fields": [
+      {
+        "label": "室外桌子数",
+        "category": "数量",
+        "answers": [
+          "12",
+          "twelve"
+        ],
+        "explanation": "原文说 twelve，该空只填数量。"
+      },
+      {
+        "label": "读书社卖的东西",
+        "category": "物品",
+        "answers": [
+          "old magazines"
+        ],
+        "explanation": "原文里的目标信息是 old magazines。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The school fair has twelve tables outside. The book club is using the first one. It plans to sell old magazines."
+  },
+  {
+    "id": "p0-listening-v11-contrast-3-fair",
+    "family": "p0-listening-v11-contrast-3-fair",
+    "track": "listening",
+    "stage": 3,
+    "mode": "contrast",
+    "tags": [
+      "微语篇信息填空",
+      "数量",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "9",
+      "nine"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The spring market has nine stalls in the hall.",
+      "The garden club is using the nearest one.",
+      "Its members are selling small plants."
+    ],
+    "fields": [
+      {
+        "label": "大厅里的摊位数",
+        "category": "数量",
+        "answers": [
+          "9",
+          "nine"
+        ],
+        "explanation": "原文说 nine，该空只填数量。"
+      },
+      {
+        "label": "园艺社卖的东西",
+        "category": "物品",
+        "answers": [
+          "small plants"
+        ],
+        "explanation": "原文里的目标信息是 small plants。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The spring market has nine stalls in the hall. The garden club is using the nearest one. Its members are selling small plants.",
+    "contrastFor": "p0-listening-v11-test-3-fair"
+  },
+  {
+    "id": "p0-listening-v11-test-3-neighbors",
+    "family": "p0-listening-v11-test-3-neighbors",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "tags": [
+      "微语篇信息填空",
+      "人物",
+      "地点"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Nina"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Nina is moving some chairs for the neighborhood show.",
+      "She will put them under the big tree.",
+      "They are for older visitors."
+    ],
+    "fields": [
+      {
+        "label": "搬椅子的人",
+        "category": "人物",
+        "answers": [
+          "Nina"
+        ],
+        "explanation": "原文里的目标信息是 Nina。按表格只填写这一项。"
+      },
+      {
+        "label": "椅子放置地点",
+        "category": "地点",
+        "answers": [
+          "under the big tree",
+          "under the tree",
+          "big tree"
+        ],
+        "explanation": "原文里的目标信息是 under the big tree。按表格只填写这一项。"
+      }
+    ],
+    "audio": "Nina is moving some chairs for the neighborhood show. She will put them under the big tree. They are for older visitors."
+  },
+  {
+    "id": "p0-listening-v11-contrast-3-neighbors",
+    "family": "p0-listening-v11-contrast-3-neighbors",
+    "track": "listening",
+    "stage": 3,
+    "mode": "contrast",
+    "tags": [
+      "微语篇信息填空",
+      "人物",
+      "地点"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Paul"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Paul is putting up a few signs for the football match.",
+      "He will place them beside the side gate.",
+      "They will show visitors where to sit."
+    ],
+    "fields": [
+      {
+        "label": "放标牌的人",
+        "category": "人物",
+        "answers": [
+          "Paul"
+        ],
+        "explanation": "原文里的目标信息是 Paul。按表格只填写这一项。"
+      },
+      {
+        "label": "标牌放置地点",
+        "category": "地点",
+        "answers": [
+          "beside the side gate",
+          "by the side gate",
+          "side gate"
+        ],
+        "explanation": "原文里的目标信息是 beside the side gate。按表格只填写这一项。"
+      }
+    ],
+    "audio": "Paul is putting up a few signs for the football match. He will place them beside the side gate. They will show visitors where to sit.",
+    "contrastFor": "p0-listening-v11-test-3-neighbors"
+  },
+  {
+    "id": "p0-listening-v11-train-4-painting",
+    "family": "p0-listening-v11-train-4-painting",
+    "track": "listening",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "短篇信息填空",
+      "时间",
+      "数量",
+      "衣物"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "2:20"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Our class will visit the art room on Tuesday.",
+      "We meet outside the art room at twenty past two.",
+      "You don't need to bring paper because the school has some.",
+      "Bring two brushes and wear an old shirt."
+    ],
+    "fields": [
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "2:20"
+        ],
+        "time": true,
+        "explanation": "原文说 twenty past two。把这个时间写进空格即可。"
+      },
+      {
+        "label": "要带的画笔数",
+        "category": "数量",
+        "answers": [
+          "2",
+          "two"
+        ],
+        "explanation": "原文说 two，该空只填数量。"
+      },
+      {
+        "label": "要穿的衣服",
+        "category": "衣物",
+        "answers": [
+          "old shirt"
+        ],
+        "explanation": "原文里的目标信息是 old shirt。按表格只填写这一项。"
+      }
+    ],
+    "audio": "Our class will visit the art room on Tuesday. We meet outside the art room at twenty past two. You don't need to bring paper because the school has some. Bring two brushes and wear an old shirt."
+  },
+  {
+    "id": "p0-listening-v11-train-4-kite",
+    "family": "p0-listening-v11-train-4-kite",
+    "track": "listening",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "短篇信息填空",
+      "时间",
+      "人物",
+      "食物"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "9:45"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The kite group will take the bus to the coast.",
+      "Meet at the front gate at a quarter to ten.",
+      "Mark will hand out the kites when we get there.",
+      "Bring a sandwich, and we'll eat on the beach."
+    ],
+    "fields": [
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "9:45"
+        ],
+        "time": true,
+        "explanation": "原文说 a quarter to ten。把这个时间写进空格即可。"
+      },
+      {
+        "label": "发风筝的人",
+        "category": "人物",
+        "answers": [
+          "Mark"
+        ],
+        "explanation": "原文里的目标信息是 Mark。按表格只填写这一项。"
+      },
+      {
+        "label": "自己要带的食品",
+        "category": "食物",
+        "answers": [
+          "sandwich",
+          "a sandwich"
+        ],
+        "explanation": "原文里的目标信息是 sandwich。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The kite group will take the bus to the coast. Meet at the front gate at a quarter to ten. Mark will hand out the kites when we get there. Bring a sandwich, and we'll eat on the beach."
+  },
+  {
+    "id": "p0-listening-v11-test-4-museum",
+    "family": "p0-listening-v11-test-4-museum",
+    "track": "listening",
+    "stage": 4,
+    "mode": "test",
+    "tags": [
+      "短篇信息填空",
+      "时间",
+      "地点",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "1:15"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The history group will visit a small museum on Tuesday.",
+      "We leave school at a quarter past one.",
+      "The guide will meet us in the main hall.",
+      "You can take notes, so remember to bring a pencil."
+    ],
+    "fields": [
+      {
+        "label": "离校时间",
+        "category": "时间",
+        "answers": [
+          "1:15"
+        ],
+        "time": true,
+        "explanation": "原文说 a quarter past one。把这个时间写进空格即可。"
+      },
+      {
+        "label": "与导游会合的地点",
+        "category": "地点",
+        "answers": [
+          "main hall"
+        ],
+        "explanation": "原文里的目标信息是 main hall。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的文具",
+        "category": "物品",
+        "answers": [
+          "pencil",
+          "a pencil"
+        ],
+        "explanation": "原文里的目标信息是 pencil。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The history group will visit a small museum on Tuesday. We leave school at a quarter past one. The guide will meet us in the main hall. You can take notes, so remember to bring a pencil."
+  },
+  {
+    "id": "p0-listening-v11-contrast-4-museum",
+    "family": "p0-listening-v11-contrast-4-museum",
+    "track": "listening",
+    "stage": 4,
+    "mode": "contrast",
+    "tags": [
+      "短篇信息填空",
+      "时间",
+      "地点",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "2:30"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The science group will visit a glass factory on Friday.",
+      "We leave school at half past two.",
+      "A worker will meet us at the main entrance.",
+      "There is nowhere to buy drinks, so bring a bottle of water."
+    ],
+    "fields": [
+      {
+        "label": "离校时间",
+        "category": "时间",
+        "answers": [
+          "2:30"
+        ],
+        "time": true,
+        "explanation": "原文说 half past two。把这个时间写进空格即可。"
+      },
+      {
+        "label": "与工作人员会合的地点",
+        "category": "地点",
+        "answers": [
+          "main entrance"
+        ],
+        "explanation": "原文里的目标信息是 main entrance。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的饮品",
+        "category": "物品",
+        "answers": [
+          "bottle of water",
+          "a bottle of water",
+          "water"
+        ],
+        "explanation": "原文里的目标信息是 bottle of water。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The science group will visit a glass factory on Friday. We leave school at half past two. A worker will meet us at the main entrance. There is nowhere to buy drinks, so bring a bottle of water.",
+    "contrastFor": "p0-listening-v11-test-4-museum"
+  },
+  {
+    "id": "p0-listening-v11-test-4-yard",
+    "family": "p0-listening-v11-test-4-yard",
+    "track": "listening",
+    "stage": 4,
+    "mode": "test",
+    "tags": [
+      "短篇信息填空",
+      "时间",
+      "人物",
+      "食物"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "10:40"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "We will clean the yard behind the train station.",
+      "Meet at ten forty outside the ticket office.",
+      "Tony will give everyone a pair of gloves.",
+      "After the work, we will rest and have some apple juice.",
+      "You can leave when you finish your drink."
+    ],
+    "fields": [
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "10:40"
+        ],
+        "time": true,
+        "explanation": "原文说 ten forty。把这个时间写进空格即可。"
+      },
+      {
+        "label": "发手套的人",
+        "category": "人物",
+        "answers": [
+          "Tony"
+        ],
+        "explanation": "原文里的目标信息是 Tony。按表格只填写这一项。"
+      },
+      {
+        "label": "活动后喝的饮品",
+        "category": "食物",
+        "answers": [
+          "apple juice"
+        ],
+        "explanation": "原文里的目标信息是 apple juice。按表格只填写这一项。"
+      }
+    ],
+    "audio": "We will clean the yard behind the train station. Meet at ten forty outside the ticket office. Tony will give everyone a pair of gloves. After the work, we will rest and have some apple juice. You can leave when you finish your drink."
+  },
+  {
+    "id": "p0-listening-v11-contrast-4-yard",
+    "family": "p0-listening-v11-contrast-4-yard",
+    "track": "listening",
+    "stage": 4,
+    "mode": "contrast",
+    "tags": [
+      "短篇信息填空",
+      "时间",
+      "人物",
+      "食物"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "9:20"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "We will tidy the garden next to the sports center.",
+      "Meet at nine twenty outside the front door.",
+      "Ben will give everyone a small bag for rubbish.",
+      "After the work, we will sit together and drink orange juice.",
+      "Then we will take the bus home."
+    ],
+    "fields": [
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "9:20"
+        ],
+        "time": true,
+        "explanation": "原文说 nine twenty。把这个时间写进空格即可。"
+      },
+      {
+        "label": "发袋子的人",
+        "category": "人物",
+        "answers": [
+          "Ben"
+        ],
+        "explanation": "原文里的目标信息是 Ben。按表格只填写这一项。"
+      },
+      {
+        "label": "活动后喝的饮品",
+        "category": "食物",
+        "answers": [
+          "orange juice"
+        ],
+        "explanation": "原文里的目标信息是 orange juice。按表格只填写这一项。"
+      }
+    ],
+    "audio": "We will tidy the garden next to the sports center. Meet at nine twenty outside the front door. Ben will give everyone a small bag for rubbish. After the work, we will sit together and drink orange juice. Then we will take the bus home.",
+    "contrastFor": "p0-listening-v11-test-4-yard"
+  },
+  {
+    "id": "p0-listening-v11-train-5-pond",
+    "family": "p0-listening-v11-train-5-pond",
+    "track": "listening",
+    "stage": 5,
+    "mode": "train",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Thursday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Our class will help clean the duck pond on Thursday.",
+      "The volunteers should arrive at twenty past nine.",
+      "Please meet beside the wooden bridge.",
+      "Bring a pair of gloves, and there will be bags for the litter.",
+      "Your first job is to pick up empty bottles before we clear the path.",
+      "When the work is done, we'll have lunch at school."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Thursday"
+        ],
+        "explanation": "原文里的目标信息是 Thursday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "9:20"
+        ],
+        "time": true,
+        "explanation": "原文说 twenty past nine。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "wooden bridge",
+          "beside the wooden bridge"
+        ],
+        "explanation": "原文里的目标信息是 wooden bridge。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "gloves",
+          "a pair of gloves"
+        ],
+        "explanation": "原文里的目标信息是 gloves。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "pick up empty bottles",
+          "pick up bottles"
+        ],
+        "explanation": "原文里的目标信息是 pick up empty bottles。按表格只填写这一项。"
+      }
+    ],
+    "audio": "Our class will help clean the duck pond on Thursday. The volunteers should arrive at twenty past nine. Please meet beside the wooden bridge. Bring a pair of gloves, and there will be bags for the litter. Your first job is to pick up empty bottles before we clear the path. When the work is done, we'll have lunch at school."
+  },
+  {
+    "id": "p0-listening-v11-train-5-postcards",
+    "family": "p0-listening-v11-train-5-postcards",
+    "track": "listening",
+    "stage": 5,
+    "mode": "train",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Monday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Our postcard workshop is on Monday this week.",
+      "Everyone should meet at ten past three.",
+      "Wait by the front desk before we go into the club room.",
+      "Bring a pencil; paper and colored pens will be ready.",
+      "We will start by drawing a picture of the town.",
+      "Next, you can write a short message to a friend."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Monday"
+        ],
+        "explanation": "原文里的目标信息是 Monday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "3:10"
+        ],
+        "time": true,
+        "explanation": "原文说 ten past three。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "front desk",
+          "by the front desk"
+        ],
+        "explanation": "原文里的目标信息是 front desk。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "pencil",
+          "a pencil"
+        ],
+        "explanation": "原文里的目标信息是 pencil。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "draw a picture of the town",
+          "draw the town",
+          "draw a town picture"
+        ],
+        "explanation": "原文里的目标信息是 draw a picture of the town。按表格只填写这一项。"
+      }
+    ],
+    "audio": "Our postcard workshop is on Monday this week. Everyone should meet at ten past three. Wait by the front desk before we go into the club room. Bring a pencil; paper and colored pens will be ready. We will start by drawing a picture of the town. Next, you can write a short message to a friend."
+  },
+  {
+    "id": "p0-listening-v11-train-5-sports",
+    "family": "p0-listening-v11-train-5-sports",
+    "track": "listening",
+    "stage": 5,
+    "mode": "train",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Saturday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "There is a sports club open day this Saturday.",
+      "Please get there at a quarter past eight.",
+      "Wait by the west gate, where our coach will find you.",
+      "Bring a towel; the club will provide balls.",
+      "Before any games, everyone will run around the field.",
+      "After that, new members can try three different games."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Saturday"
+        ],
+        "explanation": "原文里的目标信息是 Saturday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "8:15"
+        ],
+        "time": true,
+        "explanation": "原文说 a quarter past eight。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "west gate",
+          "by the west gate"
+        ],
+        "explanation": "原文里的目标信息是 west gate。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "towel",
+          "a towel"
+        ],
+        "explanation": "原文里的目标信息是 towel。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "run around the field"
+        ],
+        "explanation": "原文里的目标信息是 run around the field。按表格只填写这一项。"
+      }
+    ],
+    "audio": "There is a sports club open day this Saturday. Please get there at a quarter past eight. Wait by the west gate, where our coach will find you. Bring a towel; the club will provide balls. Before any games, everyone will run around the field. After that, new members can try three different games."
+  },
+  {
+    "id": "p0-listening-v11-test-5-chess",
+    "family": "p0-listening-v11-test-5-chess",
+    "track": "listening",
+    "stage": 5,
+    "mode": "test",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Wednesday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The chess club is holding its first open day on Wednesday.",
+      "All new members should arrive at half past three.",
+      "Wait by the side door to the hall.",
+      "Please bring a notebook, but leave your chess set at home.",
+      "Your first task is to write down your name.",
+      "Then you can choose a partner for a short game."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Wednesday"
+        ],
+        "explanation": "原文里的目标信息是 Wednesday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "3:30"
+        ],
+        "time": true,
+        "explanation": "原文说 half past three。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "side door",
+          "by the side door"
+        ],
+        "explanation": "原文里的目标信息是 side door。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "notebook",
+          "a notebook"
+        ],
+        "explanation": "原文里的目标信息是 notebook。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "write down your name",
+          "write your name"
+        ],
+        "explanation": "原文里的目标信息是 write down your name。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The chess club is holding its first open day on Wednesday. All new members should arrive at half past three. Wait by the side door to the hall. Please bring a notebook, but leave your chess set at home. Your first task is to write down your name. Then you can choose a partner for a short game."
+  },
+  {
+    "id": "p0-listening-v11-contrast-5-chess",
+    "family": "p0-listening-v11-contrast-5-chess",
+    "track": "listening",
+    "stage": 5,
+    "mode": "contrast",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Tuesday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The camera club is running a workshop on Tuesday.",
+      "Please get there at twenty past four.",
+      "Meet near the main entrance to the center.",
+      "Bring a camera, but there is no need to bring a computer.",
+      "At the start, everyone will take a picture of the garden.",
+      "Then you can show the picture to your group."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Tuesday"
+        ],
+        "explanation": "原文里的目标信息是 Tuesday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "4:20"
+        ],
+        "time": true,
+        "explanation": "原文说 twenty past four。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "main entrance",
+          "near the main entrance"
+        ],
+        "explanation": "原文里的目标信息是 main entrance。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "camera",
+          "a camera"
+        ],
+        "explanation": "原文里的目标信息是 camera。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "take a picture of the garden",
+          "take a photo of the garden",
+          "photograph the garden"
+        ],
+        "explanation": "原文里的目标信息是 take a picture of the garden。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The camera club is running a workshop on Tuesday. Please get there at twenty past four. Meet near the main entrance to the center. Bring a camera, but there is no need to bring a computer. At the start, everyone will take a picture of the garden. Then you can show the picture to your group.",
+    "contrastFor": "p0-listening-v11-test-5-chess"
+  },
+  {
+    "id": "p0-listening-v11-test-5-flowers",
+    "family": "p0-listening-v11-test-5-flowers",
+    "track": "listening",
+    "stage": 5,
+    "mode": "test",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Sunday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The flower show will take place on Sunday this year.",
+      "Helpers need to arrive at a quarter to ten.",
+      "Meet outside the school office before we go in together.",
+      "Bring a small brush to clean the flower pots.",
+      "At the beginning, please put labels on the pots.",
+      "The doors will open to visitors after we finish."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Sunday"
+        ],
+        "explanation": "原文里的目标信息是 Sunday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "9:45"
+        ],
+        "time": true,
+        "explanation": "原文说 a quarter to ten。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "school office",
+          "outside the school office"
+        ],
+        "explanation": "原文里的目标信息是 school office。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "small brush",
+          "brush",
+          "a small brush"
+        ],
+        "explanation": "原文里的目标信息是 small brush。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "put labels on the pots",
+          "label the pots"
+        ],
+        "explanation": "原文里的目标信息是 put labels on the pots。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The flower show will take place on Sunday this year. Helpers need to arrive at a quarter to ten. Meet outside the school office before we go in together. Bring a small brush to clean the flower pots. At the beginning, please put labels on the pots. The doors will open to visitors after we finish."
+  },
+  {
+    "id": "p0-listening-v11-contrast-5-flowers",
+    "family": "p0-listening-v11-contrast-5-flowers",
+    "track": "listening",
+    "stage": 5,
+    "mode": "contrast",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Friday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The toy sale will take place on Friday this month.",
+      "Helpers should turn up at ten to eleven.",
+      "Wait near the front steps before we open the hall.",
+      "Bring a cloth for cleaning the tables.",
+      "We will begin by putting price tags on the toys.",
+      "After that, customers will be allowed inside."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Friday"
+        ],
+        "explanation": "原文里的目标信息是 Friday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "10:50"
+        ],
+        "time": true,
+        "explanation": "原文说 ten to eleven。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "front steps",
+          "near the front steps"
+        ],
+        "explanation": "原文里的目标信息是 front steps。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "cloth",
+          "a cloth"
+        ],
+        "explanation": "原文里的目标信息是 cloth。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "put price tags on the toys",
+          "price the toys"
+        ],
+        "explanation": "原文里的目标信息是 put price tags on the toys。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The toy sale will take place on Friday this month. Helpers should turn up at ten to eleven. Wait near the front steps before we open the hall. Bring a cloth for cleaning the tables. We will begin by putting price tags on the toys. After that, customers will be allowed inside.",
+    "contrastFor": "p0-listening-v11-test-5-flowers"
+  },
+  {
+    "id": "p0-listening-v11-test-5-trail",
+    "family": "p0-listening-v11-test-5-trail",
+    "track": "listening",
+    "stage": 5,
+    "mode": "test",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Thursday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The walking club will take a trip to Hill Park on Thursday.",
+      "We will leave at twenty to eight in the morning.",
+      "Please meet next to the bus shelter at the school.",
+      "Bring a small map, even if you know the park.",
+      "On arrival, we will check the route together.",
+      "After the walk, you can look around the park shop."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Thursday"
+        ],
+        "explanation": "原文里的目标信息是 Thursday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "7:40",
+          "7:40 am"
+        ],
+        "time": true,
+        "explanation": "原文说 twenty to eight。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "bus shelter",
+          "next to the bus shelter"
+        ],
+        "explanation": "原文里的目标信息是 bus shelter。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "small map",
+          "map",
+          "a small map"
+        ],
+        "explanation": "原文里的目标信息是 small map。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "check the route",
+          "check the route together"
+        ],
+        "explanation": "原文里的目标信息是 check the route。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The walking club will take a trip to Hill Park on Thursday. We will leave at twenty to eight in the morning. Please meet next to the bus shelter at the school. Bring a small map, even if you know the park. On arrival, we will check the route together. After the walk, you can look around the park shop."
+  },
+  {
+    "id": "p0-listening-v11-contrast-5-trail",
+    "family": "p0-listening-v11-contrast-5-trail",
+    "track": "listening",
+    "stage": 5,
+    "mode": "contrast",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Monday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The running team will practice at Lake Park on Monday.",
+      "We will set off at a quarter to nine in the morning.",
+      "Wait next to the bicycle racks at the school.",
+      "Bring a water bottle because the shop there is closed.",
+      "When we get there, the first thing is to warm up.",
+      "After practice, parents can pick you up at the park."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Monday"
+        ],
+        "explanation": "原文里的目标信息是 Monday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "8:45",
+          "8:45 am"
+        ],
+        "time": true,
+        "explanation": "原文说 a quarter to nine。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "bicycle racks",
+          "next to the bicycle racks",
+          "bike racks"
+        ],
+        "explanation": "原文里的目标信息是 bicycle racks。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "water bottle",
+          "a water bottle"
+        ],
+        "explanation": "原文里的目标信息是 water bottle。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "warm up",
+          "do a warm-up",
+          "do a warm up"
+        ],
+        "explanation": "原文里的目标信息是 warm up。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The running team will practice at Lake Park on Monday. We will set off at a quarter to nine in the morning. Wait next to the bicycle racks at the school. Bring a water bottle because the shop there is closed. When we get there, the first thing is to warm up. After practice, parents can pick you up at the park.",
+    "contrastFor": "p0-listening-v11-test-5-trail"
+  },
+  {
+    "id": "p0-listening-v11-test-5-wood",
+    "family": "p0-listening-v11-test-5-wood",
+    "track": "listening",
+    "stage": 5,
+    "mode": "test",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Friday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Our woodwork class will take place on Friday.",
+      "Please be there at ten past three.",
+      "Wait outside the design lab until your teacher arrives.",
+      "Bring a ruler; you can use the school's pencils.",
+      "We will begin by measuring the pieces of wood.",
+      "Then we will use the pieces to make small shelves."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Friday"
+        ],
+        "explanation": "原文里的目标信息是 Friday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "3:10"
+        ],
+        "time": true,
+        "explanation": "原文说 ten past three。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "design lab",
+          "outside the design lab"
+        ],
+        "explanation": "原文里的目标信息是 design lab。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "ruler",
+          "a ruler"
+        ],
+        "explanation": "原文里的目标信息是 ruler。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "measure the pieces of wood",
+          "measure the wood"
+        ],
+        "explanation": "原文里的目标信息是 measure the pieces of wood。按表格只填写这一项。"
+      }
+    ],
+    "audio": "Our woodwork class will take place on Friday. Please be there at ten past three. Wait outside the design lab until your teacher arrives. Bring a ruler; you can use the school's pencils. We will begin by measuring the pieces of wood. Then we will use the pieces to make small shelves."
+  },
+  {
+    "id": "p0-listening-v11-contrast-5-wood",
+    "family": "p0-listening-v11-contrast-5-wood",
+    "track": "listening",
+    "stage": 5,
+    "mode": "contrast",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Wednesday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The craft workshop will take place on Wednesday.",
+      "The session begins at twenty past two.",
+      "Wait outside the art studio until the teacher lets you in.",
+      "Bring a pair of scissors; the paper is ready.",
+      "We will start by cutting the paper into squares.",
+      "Then we will fold the squares to make boxes."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Wednesday"
+        ],
+        "explanation": "原文里的目标信息是 Wednesday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "2:20"
+        ],
+        "time": true,
+        "explanation": "原文说 twenty past two。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "art studio",
+          "outside the art studio"
+        ],
+        "explanation": "原文里的目标信息是 art studio。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "scissors",
+          "a pair of scissors"
+        ],
+        "explanation": "原文里的目标信息是 scissors。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "cut the paper into squares",
+          "cut paper into squares"
+        ],
+        "explanation": "原文里的目标信息是 cut the paper into squares。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The craft workshop will take place on Wednesday. The session begins at twenty past two. Wait outside the art studio until the teacher lets you in. Bring a pair of scissors; the paper is ready. We will start by cutting the paper into squares. Then we will fold the squares to make boxes.",
+    "contrastFor": "p0-listening-v11-test-5-wood"
+  },
+  {
+    "id": "p0-listening-v11-test-5-pavilion",
+    "family": "p0-listening-v11-test-5-pavilion",
+    "track": "listening",
+    "stage": 5,
+    "mode": "test",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Saturday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The youth music group will put on a short concert on Saturday.",
+      "Players should arrive at nine thirty in the morning.",
+      "Please meet inside the park pavilion, next to the visitor center.",
+      "Bring your music folder, but you won't need a stand.",
+      "As soon as you arrive, check your instrument.",
+      "We will practice together before the audience comes in."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Saturday"
+        ],
+        "explanation": "原文里的目标信息是 Saturday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "9:30",
+          "9:30 am"
+        ],
+        "time": true,
+        "explanation": "原文说 nine thirty。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "park pavilion",
+          "inside the park pavilion",
+          "pavilion"
+        ],
+        "explanation": "原文里的目标信息是 park pavilion。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "music folder",
+          "your music folder"
+        ],
+        "explanation": "原文里的目标信息是 music folder。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "check your instrument",
+          "check the instrument"
+        ],
+        "explanation": "原文里的目标信息是 check your instrument。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The youth music group will put on a short concert on Saturday. Players should arrive at nine thirty in the morning. Please meet inside the park pavilion, next to the visitor center. Bring your music folder, but you won't need a stand. As soon as you arrive, check your instrument. We will practice together before the audience comes in."
+  },
+  {
+    "id": "p0-listening-v11-contrast-5-pavilion",
+    "family": "p0-listening-v11-contrast-5-pavilion",
+    "track": "listening",
+    "stage": 5,
+    "mode": "contrast",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Sunday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The school theater group will hold a rehearsal on Sunday.",
+      "Everyone should arrive at ten twenty in the morning.",
+      "Please meet inside the small theater, across from the library.",
+      "Bring your script; the teacher will provide the props.",
+      "As soon as you arrive, read the first scene.",
+      "Later we will act it out in groups."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Sunday"
+        ],
+        "explanation": "原文里的目标信息是 Sunday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "10:20",
+          "10:20 am"
+        ],
+        "time": true,
+        "explanation": "原文说 ten twenty。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "small theater",
+          "inside the small theater",
+          "small theatre",
+          "inside the small theatre"
+        ],
+        "explanation": "原文里的目标信息是 small theater。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "script",
+          "your script"
+        ],
+        "explanation": "原文里的目标信息是 script。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "read the first scene"
+        ],
+        "explanation": "原文里的目标信息是 read the first scene。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The school theater group will hold a rehearsal on Sunday. Everyone should arrive at ten twenty in the morning. Please meet inside the small theater, across from the library. Bring your script; the teacher will provide the props. As soon as you arrive, read the first scene. Later we will act it out in groups.",
+    "contrastFor": "p0-listening-v11-test-5-pavilion"
+  },
+  {
+    "id": "p0-listening-v11-test-5-river",
+    "family": "p0-listening-v11-test-5-river",
+    "track": "listening",
+    "stage": 5,
+    "mode": "test",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Tuesday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The river club will count birds this Tuesday.",
+      "Meet at a quarter past seven before it gets busy.",
+      "We will wait beside the stone bridge.",
+      "Bring a pencil; the leader will hand out small notebooks.",
+      "First, listen for birds near the water without moving.",
+      "We will write down what we heard when we get back."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Tuesday"
+        ],
+        "explanation": "原文里的目标信息是 Tuesday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "7:15"
+        ],
+        "time": true,
+        "explanation": "原文说 a quarter past seven。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "stone bridge",
+          "beside the stone bridge"
+        ],
+        "explanation": "原文里的目标信息是 stone bridge。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "pencil",
+          "a pencil"
+        ],
+        "explanation": "原文里的目标信息是 pencil。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "listen for birds",
+          "listen for birds near the water"
+        ],
+        "explanation": "原文里的目标信息是 listen for birds。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The river club will count birds this Tuesday. Meet at a quarter past seven before it gets busy. We will wait beside the stone bridge. Bring a pencil; the leader will hand out small notebooks. First, listen for birds near the water without moving. We will write down what we heard when we get back."
+  },
+  {
+    "id": "p0-listening-v11-contrast-5-river",
+    "family": "p0-listening-v11-contrast-5-river",
+    "track": "listening",
+    "stage": 5,
+    "mode": "contrast",
+    "tags": [
+      "完整短文五空",
+      "星期",
+      "时间",
+      "地点",
+      "物品",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "Friday"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The nature club will look for animal tracks this Friday.",
+      "Get there at twenty past seven while the ground is still damp.",
+      "Wait beside the wooden sign near the car park.",
+      "Bring a camera; the leader will hand out maps.",
+      "First, look for tracks near the stream without stepping in the mud.",
+      "We will talk about what we saw when we return."
+    ],
+    "fields": [
+      {
+        "label": "活动星期",
+        "category": "星期",
+        "answers": [
+          "Friday"
+        ],
+        "explanation": "原文里的目标信息是 Friday。按表格只填写这一项。"
+      },
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "7:20"
+        ],
+        "time": true,
+        "explanation": "原文说 twenty past seven。把这个时间写进空格即可。"
+      },
+      {
+        "label": "集合地点",
+        "category": "地点",
+        "answers": [
+          "wooden sign",
+          "beside the wooden sign"
+        ],
+        "explanation": "原文里的目标信息是 wooden sign。按表格只填写这一项。"
+      },
+      {
+        "label": "要带的物品",
+        "category": "物品",
+        "answers": [
+          "camera",
+          "a camera"
+        ],
+        "explanation": "原文里的目标信息是 camera。按表格只填写这一项。"
+      },
+      {
+        "label": "活动的第一项任务",
+        "category": "行动",
+        "answers": [
+          "look for tracks",
+          "look for tracks near the stream",
+          "look for animal tracks"
+        ],
+        "explanation": "原文里的目标信息是 look for tracks。按表格只填写这一项。"
+      }
+    ],
+    "audio": "The nature club will look for animal tracks this Friday. Get there at twenty past seven while the ground is still damp. Wait beside the wooden sign near the car park. Bring a camera; the leader will hand out maps. First, look for tracks near the stream without stepping in the mud. We will talk about what we saw when we return.",
+    "contrastFor": "p0-listening-v11-test-5-river"
+  },
+  {
+    "id": "p0-listening-v11-train-4-bakery",
+    "family": "p0-listening-v11-train-4-bakery",
+    "track": "listening",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "短篇信息填空",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "8:20"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "Our class will visit a bakery next week.",
+      "Meet the teacher at twenty past eight.",
+      "You'll see how bread is made.",
+      "Bring a notebook for any ideas you'd like to remember."
+    ],
+    "fields": [
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "8:20"
+        ],
+        "time": true,
+        "explanation": "twenty past eight 表示 8:20。"
+      },
+      {
+        "label": "要带的东西",
+        "category": "物品",
+        "answers": [
+          "notebook",
+          "a notebook"
+        ],
+        "explanation": "通知最后说要带 notebook 来记录想法。"
+      }
+    ],
+    "audio": "Our class will visit a bakery next week. Meet the teacher at twenty past eight. You'll see how bread is made. Bring a notebook for any ideas you'd like to remember.",
+    "step": "length"
+  },
+  {
+    "id": "p0-listening-v11-train-4-transit",
+    "family": "p0-listening-v11-train-4-transit",
+    "track": "listening",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "短篇信息填空",
+      "地点",
+      "人物"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "bus stop",
+      "the bus stop",
+      "bus stop outside the school",
+      "the bus stop outside the school"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The youth club will visit the city library.",
+      "We will wait at the bus stop outside the school.",
+      "The journey takes about half an hour.",
+      "A guide named Helen will show us around the library."
+    ],
+    "fields": [
+      {
+        "label": "等车地点",
+        "category": "地点",
+        "answers": [
+          "bus stop",
+          "the bus stop",
+          "bus stop outside the school",
+          "the bus stop outside the school"
+        ],
+        "explanation": "原文说在学校外的 bus stop 等车。"
+      },
+      {
+        "label": "导游的名字",
+        "category": "人物",
+        "answers": [
+          "Helen"
+        ],
+        "explanation": "a guide named Helen 给出了姓名。"
+      }
+    ],
+    "audio": "The youth club will visit the city library. We will wait at the bus stop outside the school. The journey takes about half an hour. A guide named Helen will show us around the library.",
+    "step": "length"
+  },
+  {
+    "id": "p0-listening-v11-train-4-radio",
+    "family": "p0-listening-v11-train-4-radio",
+    "track": "listening",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "短篇信息填空",
+      "时间",
+      "地点",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "4:15"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "The school radio team is looking for new volunteers.",
+      "There will be a short meeting on Thursday.",
+      "Please arrive at a quarter past four.",
+      "The office will be closed, so go straight to the recording room.",
+      "Don't bring any sound equipment; we already have everything.",
+      "Bring a pencil case so you can take a few notes."
+    ],
+    "fields": [
+      {
+        "label": "集合时间",
+        "category": "时间",
+        "answers": [
+          "4:15"
+        ],
+        "time": true,
+        "explanation": "a quarter past four 表示 4:15。"
+      },
+      {
+        "label": "开会地点",
+        "category": "地点",
+        "answers": [
+          "recording room",
+          "the recording room"
+        ],
+        "explanation": "办公室关闭，原文要求直接去 recording room。"
+      },
+      {
+        "label": "要带的东西",
+        "category": "物品",
+        "answers": [
+          "pencil case",
+          "a pencil case"
+        ],
+        "explanation": "最后一句要求带 pencil case。"
+      }
+    ],
+    "audio": "The school radio team is looking for new volunteers. There will be a short meeting on Thursday. Please arrive at a quarter past four. The office will be closed, so go straight to the recording room. Don't bring any sound equipment; we already have everything. Bring a pencil case so you can take a few notes.",
+    "step": "fullLength"
+  },
+  {
+    "id": "p0-listening-v11-train-4-toy-drive",
+    "family": "p0-listening-v11-train-4-toy-drive",
+    "track": "listening",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "短篇信息填空",
+      "数量",
+      "人物",
+      "行动"
+    ],
+    "prompt": "听录音，按顺序填写表格。每空只写所问的信息。时间可写成 8:30 这样的格式。",
+    "answers": [
+      "2",
+      "two"
+    ],
+    "explanation": "听力订正时回到每一空对应的句子，检查是否听到目标信息，以及是否只写了所问的内容。",
+    "sentences": [
+      "We're collecting toys for a children's center.",
+      "There will be two collection boxes near the entrance all week.",
+      "Put only clean toys in the boxes.",
+      "On Friday, Mia will take the toys to the center.",
+      "Please tell her if a toy has any tiny parts.",
+      "Before the van leaves, the team will take a photo."
+    ],
+    "fields": [
+      {
+        "label": "回收箱数量",
+        "category": "数量",
+        "answers": [
+          "2",
+          "two"
+        ],
+        "explanation": "two collection boxes 是两个回收箱。"
+      },
+      {
+        "label": "周五送玩具的人",
+        "category": "人物",
+        "answers": [
+          "Mia"
+        ],
+        "explanation": "Mia will take the toys to the center 说明由 Mia 负责。"
+      },
+      {
+        "label": "货车出发前要做的事",
+        "category": "行动",
+        "answers": [
+          "take a photo",
+          "take a photograph",
+          "take a picture"
+        ],
+        "explanation": "最后一句说货车出发前，团队会拍照。"
+      }
+    ],
+    "audio": "We're collecting toys for a children's center. There will be two collection boxes near the entrance all week. Put only clean toys in the boxes. On Friday, Mia will take the toys to the center. Please tell her if a toy has any tiny parts. Before the van leaves, the team will take a photo.",
+    "step": "fullLength"
   }
 ]

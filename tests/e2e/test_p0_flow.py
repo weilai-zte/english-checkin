@@ -1,6 +1,8 @@
 """Browser regression for P0. Each test runs on an isolated static origin/context."""
 import json
+import re
 from datetime import datetime, timezone
+from pathlib import Path
 
 from playwright.sync_api import expect
 
@@ -50,12 +52,30 @@ def choose_wrong(page, item):
     return "wrong answer"
 
 
+def finish_foundation(page, *, refresh=False):
+    page.locator("#p0-start-foundation").click()
+    expect(page.get_by_text("基础掌握 · 词汇", exact=False)).to_be_visible()
+    title = page.locator(".top-bar .title")
+    remaining = int(re.search(r"/\s*(\d+)", title.inner_text()).group(1))
+    for index in range(remaining):
+        page.locator("#reveal-btn").click()
+        page.locator("#next-btn").click()
+        if refresh and index == 0 and remaining > 1:
+            current = title.inner_text()
+            page.reload()
+            expect(title).to_have_text(current)
+    expect(page.locator("#p0-foundation-section")).to_be_visible()
+
+
 def test_daily_mobile_refresh_wrong_answers_and_legacy_progress(isolated_page, static_site):
     page = isolated_page
-    enter(page, static_site)
+    enter(page, static_site, previous={"p0": {"settings": {"starts": {"listening": 0}}}})
     page.get_by_role("link", name="🚀 开始今日打卡 →").click()
-    expect(page.get_by_text("预计 25 分钟", exact=False)).to_be_visible()
-    page.locator("#p0-start").click()
+    expect(page.locator("#p0-weak-section")).to_be_visible()
+    expect(page.locator("#p0-foundation-section")).to_be_visible()
+    expect(page.locator("main")).not_to_contain_text("原有打卡入口")
+    page.locator("#p0-start-weak").click()
+    expect(page.locator("#p0-answer")).to_be_visible()
     session = progress(page)["p0"]["sessions"]["2026-12-14:daily"]
     assert [block["key"] for block in session["blocks"]] == ["forms", "logic", "open", "listening", "review"]
     entries = [entry for block in session["blocks"] for entry in block["entries"]]
@@ -85,6 +105,11 @@ def test_daily_mobile_refresh_wrong_answers_and_legacy_progress(isolated_page, s
             page.locator('#p0-answer input[name=answer]').fill(item["answers"][0])
         page.get_by_role("button", name="确认复盘并继续").click()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    expect(page.locator("#p0-finish")).to_have_count(0)
+    assert len(progress(page)["checkins"]) == 1
+    page.evaluate("location.hash = '#/p0'")
+    finish_foundation(page, refresh=True)
+    page.locator("#p0-start-weak").click()
     page.locator("#p0-finish").click()
     expect(page.locator("#p0-finish-status")).to_contain_text("今日已完成打卡")
     saved = progress(page)
@@ -92,6 +117,7 @@ def test_daily_mobile_refresh_wrong_answers_and_legacy_progress(isolated_page, s
     assert saved["vocab_mastered"] == PROGRESS["vocab_mastered"]
     assert saved["wrong_words"] == PROGRESS["wrong_words"]
     assert saved["checkins"][-1]["score"] == f"0/{len(entries)}"
+    assert saved["checkins"][-1]["types"] == ["vocab", "p0"]
     assert saved["streak"] == 2
     attempts = saved["p0"]["attempts"]
     assert [attempt["first"]["answer"] for attempt in attempts] == first_answers
@@ -115,7 +141,8 @@ def test_english_voice_failure_keeps_audio_hidden_and_draft(isolated_page, stati
     }});
     """
     enter(page, static_site, "p0/listening", speech=speech,
-          previous={"p0": {"settings": {"audio": {"preReadSeconds": 0}}}})
+          previous={"p0": {"settings": {"starts": {"listening": 0},
+                                        "audio": {"preReadSeconds": 0}}}})
     page.locator("#p0-start").click()
     session = progress(page)["p0"]["sessions"]["2026-12-14:listening"]
     item_id = session["blocks"][0]["entries"][0]["itemId"]
@@ -175,3 +202,125 @@ def test_delayed_validation_has_no_evidence_coaching_or_answers_before_submit(is
     page.get_by_role("button", name="提交并继续").click()
     expect(page.locator(".p0")).not_to_contain_text(items[0]["explanation"])
     assert progress(page)["p0"]["attempts"][-1]["practice"] == "transfer"
+
+
+def test_listening_weekly_five_blanks_hides_transcript_and_records_conditions(isolated_page, static_site):
+    page = isolated_page
+    enter(page, static_site, "p0/listening-weekly", day=19,
+          previous={"p0": {"settings": {"audio": {"preReadSeconds": 0, "rate": 1.2, "testPlays": 2}}}})
+    page.locator("#p0-start").click()
+    session = progress(page)["p0"]["sessions"]["2026-12-19:listening-weekly"]
+    item_id = session["blocks"][0]["entries"][0]["itemId"]
+    item = page.evaluate("(id) => P0Bank.find(item => item.id === id)", item_id)
+    assert item["mode"] == "test" and item["stage"] == 5
+    expect(page.locator("#p0-listening-table")).to_be_visible()
+    blanks = page.locator("input[name=field-answer]")
+    expect(blanks).to_have_count(5)
+    expect(page.locator("[data-p0-segment]")).to_have_count(0)
+    expect(page.locator("main")).not_to_contain_text(item["sentences"][0])
+    page.locator("#p0-play").click()
+    expect(page.locator("#p0-audio-count")).to_contain_text("完整播放 1 次")
+    page.locator("#p0-play").click()
+    expect(page.locator("#p0-audio-count")).to_contain_text("完整播放 2 次")
+    expect(page.locator("#p0-play")).to_be_disabled()
+    blanks.first.fill(item["fields"][0]["answers"][0])
+    page.reload()
+    expect(blanks.first).to_have_value(item["fields"][0]["answers"][0])
+    expect(page.locator("main")).not_to_contain_text(item["sentences"][0])
+    page.locator("#p0-answer button[type=submit]").click()
+    expect(page.get_by_role("heading", name="练习完成")).to_be_visible()
+    record = progress(page)["p0"]["attempts"][-1]
+    assert record["firstGrade"]["listening"]["strict"] == 1
+    assert record["firstGrade"]["listening"]["blanks"] == 4
+    assert record["first"]["playback"]["full"] == 2
+    assert record["first"]["playback"]["rate"] == 1
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_no_english_audio_on_daily_can_check_in_without_scoring(isolated_page, static_site):
+    page = isolated_page
+    unavailable = """
+    Object.defineProperty(window, 'speechSynthesis', {value: {
+      getVoices: () => [], cancel() {}
+    }});
+    """
+    enter(page, static_site, "p0", speech=unavailable, previous={"p0": {"settings": {
+        "minutes": {"forms": 0, "logic": 0, "combined": 0, "listening": 5, "review": 0},
+        "audio": {"preReadSeconds": 0},
+    }}})
+    finish_foundation(page)
+    page.locator("#p0-start-weak").click()
+    expect(page.locator("#p0-play")).to_be_visible()
+    session = progress(page)["p0"]["sessions"]["2026-12-14:daily"]
+    planned = sum(len(block["entries"]) for block in session["blocks"])
+    assert planned > 0
+    page.locator("#p0-play").click()
+    expect(page.locator("#p0-audio-status")).to_contain_text("没有可用的英语语音")
+    page.locator("#p0-audio-defer").click()
+    page.locator("#p0-finish").click()
+    saved = progress(page)
+    assert saved["checkins"][-1]["first_accuracy"] == {"correct": 0, "total": 0}
+    assert saved["checkins"][-1]["skipped_audio"] == planned
+    assert not saved["p0"].get("attempts")
+
+
+def test_listening_contrast_locks_written_before_text_and_keeps_oral_local(isolated_page, static_site):
+    page = isolated_page
+    weekly = {
+        "id": "old-weekly", "track": "listening", "stage": 5,
+        "mode": "test", "practice": "weekly", "date": "2026-12-12",
+        "startedAt": "2026-12-12T09:00:00Z", "finishedAt": "2026-12-12T09:01:00Z",
+        "first": {"condition": "whole", "fieldAnswers": ["", "", "", "", ""]},
+        "firstGrade": {"correct": False}, "finalGrade": {"correct": False},
+    }
+    items = json.loads((Path(__file__).resolve().parents[2] /
+                        "data" / "p0_bank.json").read_text())
+    test = next(item for item in items if item["track"] == "listening"
+                and item["mode"] == "test" and item["stage"] == 5)
+    weekly.update(itemId=test["id"], family=test["family"])
+    enter(page, static_site, "p0/contrast", previous={"p0": {
+        "settings": {"audio": {"preReadSeconds": 0}}, "attempts": [weekly],
+    }})
+    page.locator("#p0-start").click()
+    session = progress(page)["p0"]["sessions"]["2026-12-14:contrast"]
+    item_id = session["blocks"][0]["entries"][0]["itemId"]
+    item = next(row for row in items if row["id"] == item_id)
+    assert item["mode"] == "contrast" and item["contrastFor"] == test["id"]
+    assert item["family"] != test["family"]
+    expect(page.locator("main")).not_to_contain_text(item["sentences"][0])
+    page.locator("input[name=oral-answer]").first.fill("local oral observation")
+    for count, button in enumerate(page.locator("[data-p0-segment]").all(), 1):
+        button.click()
+        expect(page.locator("#p0-audio-count")).to_contain_text(f"逐句 {count} 次")
+    page.get_by_role("button", name="进入书面填写").click()
+    expect(page.locator("main")).not_to_contain_text(item["sentences"][0])
+    page.locator("input[name=field-answer]").first.fill("written before text")
+    page.get_by_role("button", name="锁定书面答案").click()
+    expect(page.locator("#p0-listening-transcript")).to_contain_text(item["sentences"][0])
+    page.locator("input[name=field-answer]").first.fill(item["fields"][0]["answers"][0])
+    page.get_by_role("button", name="提交文本对照").click()
+    stored = progress(page)
+    record = stored["p0"]["attempts"][-1]
+    assert record["practice"] == "contrast"
+    assert record["first"]["fieldAnswers"][0] == "written before text"
+    assert record["first"]["oralFields"][0] == "recorded"
+    assert record["finalGrade"]["conditions"]["text"]["strict"] == 1
+    assert "local oral observation" not in json.dumps(stored)
+    assert page.evaluate("Object.keys(localStorage).some(key => key.startsWith('ck_p0_oral_v1:') "
+                         "&& localStorage.getItem(key).includes('local oral observation'))")
+
+
+def test_unified_entry_resumes_existing_plan_and_preserves_makeup(isolated_page, static_site):
+    page = isolated_page
+    plan = {"date": "2026-12-14", "target_date": "2026-12-14", "queue": ["vocab", "translate-en"],
+            "completed": [], "created_at": "2026-12-14T07:00:00Z"}
+    enter(page, static_site, "p0", previous={"daily_checkin_plan": plan})
+    page.evaluate("""localStorage.setItem('ck_checkin_draft_v1', JSON.stringify({
+        date: '2026-12-14', route: 'vocab', idx: 1, answers: []
+    }))""")
+    page.get_by_role("button", name="继续待完成的打卡").click()
+    expect(page.locator(".top-bar .title")).to_contain_text("词汇 2 /")
+    assert progress(page)["daily_checkin_plan"] == plan
+    page.evaluate("location.hash = '#/checkin-config/2026-12-12'")
+    expect(page.locator("#checkin-date")).to_have_value("2026-12-12")
+    expect(page.locator("#checkin-start")).to_contain_text("开始补打卡")
