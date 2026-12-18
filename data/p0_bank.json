@@ -5268,5 +5268,7487 @@
       }
     ],
     "audio": "The model plane club is meeting on Friday. Please come to the school workshop at a quarter to three. Bring a pair of scissors to cut the card."
+  },
+  {
+    "id": "p0-exp-forms-train-0-8",
+    "family": "p0-exp-forms-train-0-8",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "The science club held an interesting ____ (discuss) about clean energy.",
+    "answers": [
+      "discussion"
+    ],
+    "explanation": "an 后接单数可数名词。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-8",
+    "family": "p0-exp-forms-test-0-8",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "Our teacher asked us to write three ____ (describe) of local birds.",
+    "answers": [
+      "descriptions"
+    ],
+    "explanation": "three 后接名词复数。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-9",
+    "family": "p0-exp-forms-train-0-9",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "We were ____ (surprise) to see snow in April.",
+    "answers": [
+      "surprised"
+    ],
+    "explanation": "表示人的感受用 surprised。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-9",
+    "family": "p0-exp-forms-test-0-9",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "副词"
+    ],
+    "prompt": "The radio plays music very ____ (soft).",
+    "answers": [
+      "softly"
+    ],
+    "explanation": "修饰动词 plays 用副词。",
+    "pos": "副词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-10",
+    "family": "p0-exp-forms-train-0-10",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "My grandfather told us about his ____ (child).",
+    "answers": [
+      "childhood"
+    ],
+    "explanation": "his 后接名词，表示童年。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-10",
+    "family": "p0-exp-forms-test-0-10",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "The path became ____ (danger) after the heavy rain.",
+    "answers": [
+      "dangerous"
+    ],
+    "explanation": "became 后接形容词作表语。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-11",
+    "family": "p0-exp-forms-train-0-11",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "副词"
+    ],
+    "prompt": "Please drive more ____ (careful) near the school.",
+    "answers": [
+      "carefully"
+    ],
+    "explanation": "修饰 drive 用副词。",
+    "pos": "副词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-11",
+    "family": "p0-exp-forms-test-0-11",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "The two ____ (visit) came from different villages.",
+    "answers": [
+      "visitors"
+    ],
+    "explanation": "two 后接复数，指来访者。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-12",
+    "family": "p0-exp-forms-train-0-12",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "The new bridge is much ____ (wide) than the old one.",
+    "answers": [
+      "wider"
+    ],
+    "explanation": "than 表比较级。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-12",
+    "family": "p0-exp-forms-test-0-12",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "She made a quick ____ (decide) before the bus left.",
+    "answers": [
+      "decision"
+    ],
+    "explanation": "a 后接单数名词。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-13",
+    "family": "p0-exp-forms-train-0-13",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "副词"
+    ],
+    "prompt": "The workers finished the repairs ____ (success).",
+    "answers": [
+      "successfully"
+    ],
+    "explanation": "修饰 finished 用副词。",
+    "pos": "副词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-13",
+    "family": "p0-exp-forms-test-0-13",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "The children looked ____ (happy) after finding their dog.",
+    "answers": [
+      "happy"
+    ],
+    "explanation": "looked 后用形容词描述心情。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-14",
+    "family": "p0-exp-forms-train-0-14",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "His ____ (ill) kept him away from school for a week.",
+    "answers": [
+      "illness"
+    ],
+    "explanation": "his 后用名词指疾病。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-14",
+    "family": "p0-exp-forms-test-0-14",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "The leaves turn ____ (yellow) in autumn.",
+    "answers": [
+      "yellow"
+    ],
+    "explanation": "turn 后接颜色形容词。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-15",
+    "family": "p0-exp-forms-train-0-15",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "This is the ____ (high) mountain in our county.",
+    "answers": [
+      "highest"
+    ],
+    "explanation": "the 与范围内最高用最高级。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-15",
+    "family": "p0-exp-forms-test-0-15",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "The museum offers free ____ (educate) programs for students.",
+    "answers": [
+      "educational"
+    ],
+    "explanation": "修饰 programs 用形容词。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-16",
+    "family": "p0-exp-forms-train-0-16",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "We should protect our ____ (nature) environment.",
+    "answers": [
+      "natural"
+    ],
+    "explanation": "修饰 environment 用形容词。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-16",
+    "family": "p0-exp-forms-test-0-16",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "副词"
+    ],
+    "prompt": "The guide spoke ____ (clear) so everyone understood him.",
+    "answers": [
+      "clearly"
+    ],
+    "explanation": "修饰 spoke 用副词。",
+    "pos": "副词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-17",
+    "family": "p0-exp-forms-train-0-17",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "My sister has a large ____ (collect) of old postcards.",
+    "answers": [
+      "collection"
+    ],
+    "explanation": "a large 后接名词。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-17",
+    "family": "p0-exp-forms-test-0-17",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "The two friends made different ____ (choose) for lunch.",
+    "answers": [
+      "choices"
+    ],
+    "explanation": "different 后复数名词。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-18",
+    "family": "p0-exp-forms-train-0-18",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "The lake is ____ (peace) early in the morning.",
+    "answers": [
+      "peaceful"
+    ],
+    "explanation": "is 后形容词作表语。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-18",
+    "family": "p0-exp-forms-test-0-18",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "It was an ____ (usual) sight to see a fox in town.",
+    "answers": [
+      "unusual"
+    ],
+    "explanation": "根据语境和 an 判断 unusual。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-19",
+    "family": "p0-exp-forms-train-0-19",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "副词"
+    ],
+    "prompt": "The boy answered the question ____ (correct).",
+    "answers": [
+      "correctly"
+    ],
+    "explanation": "修饰 answered 用副词。",
+    "pos": "副词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-19",
+    "family": "p0-exp-forms-test-0-19",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "The ____ (invent) of the telephone changed communication.",
+    "answers": [
+      "invention"
+    ],
+    "explanation": "the 后接发明这一名词。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-20",
+    "family": "p0-exp-forms-train-0-20",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "There are several ____ (library) near our neighborhood.",
+    "answers": [
+      "libraries"
+    ],
+    "explanation": "several 后用复数，y 变 ies。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-20",
+    "family": "p0-exp-forms-test-0-20",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "She is the ____ (young) member of the band.",
+    "answers": [
+      "youngest"
+    ],
+    "explanation": "在群体中最年轻，最高级。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-21",
+    "family": "p0-exp-forms-train-0-21",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "The classroom needs better ____ (light).",
+    "answers": [
+      "lighting"
+    ],
+    "explanation": "指照明，用 lighting。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-21",
+    "family": "p0-exp-forms-test-0-21",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "Our team's ____ (strong) is that everyone helps one another.",
+    "answers": [
+      "strength"
+    ],
+    "explanation": "名词形式表示优势。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-22",
+    "family": "p0-exp-forms-train-0-22",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "The garden looks ____ (beauty) in spring.",
+    "answers": [
+      "beautiful"
+    ],
+    "explanation": "looks 后用形容词。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-22",
+    "family": "p0-exp-forms-test-0-22",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "The soup is too ____ (salt) for me.",
+    "answers": [
+      "salty"
+    ],
+    "explanation": "too 后用形容词。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-23",
+    "family": "p0-exp-forms-train-0-23",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "The report explains the ____ (different) between the two plans.",
+    "answers": [
+      "difference"
+    ],
+    "explanation": "the 后名词。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-23",
+    "family": "p0-exp-forms-test-0-23",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "The station was ____ (crowd) on Friday evening.",
+    "answers": [
+      "crowded"
+    ],
+    "explanation": "was 后描述车站拥挤。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-24",
+    "family": "p0-exp-forms-train-0-24",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "Both of the ____ (child) enjoyed the puppet show.",
+    "answers": [
+      "children"
+    ],
+    "explanation": "both 要求复数，child 不规则。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-24",
+    "family": "p0-exp-forms-test-0-24",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "I was ____ (luck) to catch the last train.",
+    "answers": [
+      "lucky"
+    ],
+    "explanation": "was 后作表语。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-25",
+    "family": "p0-exp-forms-train-0-25",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "We need more ____ (inform) before making a plan.",
+    "answers": [
+      "information"
+    ],
+    "explanation": "information 为不可数名词。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-25",
+    "family": "p0-exp-forms-test-0-25",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "副词"
+    ],
+    "prompt": "The painter mixed the colors ____ (slow).",
+    "answers": [
+      "slowly"
+    ],
+    "explanation": "修饰 mixed。",
+    "pos": "副词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-26",
+    "family": "p0-exp-forms-train-0-26",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "The shop's ____ (manage) offered to replace the broken lamp.",
+    "answers": [
+      "manager"
+    ],
+    "explanation": "指人，manager。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-26",
+    "family": "p0-exp-forms-test-0-26",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "Their ____ (arrive) was delayed by thick fog.",
+    "answers": [
+      "arrival"
+    ],
+    "explanation": "their 后指到达。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-27",
+    "family": "p0-exp-forms-train-0-27",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "Please keep the glass bottles ____ (separate).",
+    "answers": [
+      "separate"
+    ],
+    "explanation": "keep + 宾语 + 形容词。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-27",
+    "family": "p0-exp-forms-test-0-27",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "This puzzle is ____ (easy) than yesterday's.",
+    "answers": [
+      "easier"
+    ],
+    "explanation": "than 提示比较级。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-28",
+    "family": "p0-exp-forms-train-0-28",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "副词"
+    ],
+    "prompt": "The train moved ____ (quiet) through the countryside.",
+    "answers": [
+      "quietly"
+    ],
+    "explanation": "修饰 moved。",
+    "pos": "副词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-28",
+    "family": "p0-exp-forms-test-0-28",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "The team celebrated its ____ (win) after the match.",
+    "answers": [
+      "win"
+    ],
+    "explanation": "its 后接名词，win 可作胜利。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-29",
+    "family": "p0-exp-forms-train-0-29",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "The family enjoyed the ____ (warm) of the small house.",
+    "answers": [
+      "warmth"
+    ],
+    "explanation": "the 后用名词表示温暖。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-29",
+    "family": "p0-exp-forms-test-0-29",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "The young ____ (science) explained how rain forms.",
+    "answers": [
+      "scientist"
+    ],
+    "explanation": "指科学家。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-30",
+    "family": "p0-exp-forms-train-0-30",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "The new pupils were ____ (friend) to one another.",
+    "answers": [
+      "friendly"
+    ],
+    "explanation": "were 后用形容词。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-30",
+    "family": "p0-exp-forms-test-0-30",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "The bread smells ____ (wonder).",
+    "answers": [
+      "wonderful"
+    ],
+    "explanation": "smells 后接形容词。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-31",
+    "family": "p0-exp-forms-train-0-31",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "My father's ____ (busy) season is summer.",
+    "answers": [
+      "busiest"
+    ],
+    "explanation": "一年中最忙，最高级。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-31",
+    "family": "p0-exp-forms-test-0-31",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "副词"
+    ],
+    "prompt": "The rabbit escaped ____ (quick) into the bushes.",
+    "answers": [
+      "quickly"
+    ],
+    "explanation": "修饰 escaped。",
+    "pos": "副词"
+  },
+  {
+    "id": "p0-exp-forms-train-0-32",
+    "family": "p0-exp-forms-train-0-32",
+    "track": "forms",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "词族",
+      "名词"
+    ],
+    "prompt": "The ____ (own) of the bookstore knows many customers.",
+    "answers": [
+      "owner"
+    ],
+    "explanation": "指店主。",
+    "pos": "名词"
+  },
+  {
+    "id": "p0-exp-forms-test-0-32",
+    "family": "p0-exp-forms-test-0-32",
+    "track": "forms",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "词族",
+      "形容词"
+    ],
+    "prompt": "We need a ____ (detail) map of the hiking route.",
+    "answers": [
+      "detailed"
+    ],
+    "explanation": "修饰 map。",
+    "pos": "形容词"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-4",
+    "family": "p0-exp-cloze-train-0-4",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The exhibition had already closed when we arrived. We decided to return the ____ morning.",
+    "answers": [
+      "next"
+    ],
+    "options": [
+      "same",
+      "last",
+      "next",
+      "early"
+    ],
+    "explanation": "展览已经闭馆，决定次日再来。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-4",
+    "family": "p0-exp-cloze-test-0-4",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "Leo forgot his lunch, so I ____ my sandwiches with him.",
+    "answers": [
+      "shared"
+    ],
+    "options": [
+      "shared",
+      "sold",
+      "dropped",
+      "hid"
+    ],
+    "explanation": "午饭忘带，所以分享食物。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-5",
+    "family": "p0-exp-cloze-train-0-5",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "A tiny plant appeared after a week. We watered it daily and watched it ____ taller.",
+    "answers": [
+      "grow"
+    ],
+    "options": [
+      "cut",
+      "stay",
+      "grow",
+      "fall"
+    ],
+    "explanation": "植物持续生长。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-5",
+    "family": "p0-exp-cloze-test-0-5",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The train was full, but an elderly passenger needed a seat. Mia ____ hers to him.",
+    "answers": [
+      "offered"
+    ],
+    "options": [
+      "bought",
+      "lost",
+      "offered",
+      "painted"
+    ],
+    "explanation": "主动让座。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-6",
+    "family": "p0-exp-cloze-train-0-6",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "We heard thunder and saw dark clouds. We ____ the outdoor game and went inside.",
+    "answers": [
+      "stopped"
+    ],
+    "options": [
+      "won",
+      "started",
+      "planned",
+      "stopped"
+    ],
+    "explanation": "雷雨来临，所以停止户外活动。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-6",
+    "family": "p0-exp-cloze-test-0-6",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The library was still open. I borrowed a book ____ returning home.",
+    "answers": [
+      "before"
+    ],
+    "options": [
+      "since",
+      "before",
+      "without",
+      "until"
+    ],
+    "explanation": "回家之前借书。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-7",
+    "family": "p0-exp-cloze-train-0-7",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "Dad missed the bus. ____ he walked to the office.",
+    "answers": [
+      "Instead"
+    ],
+    "options": [
+      "Instead",
+      "Almost",
+      "Finally",
+      "Often"
+    ],
+    "explanation": "错过公共汽车，改为步行。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-7",
+    "family": "p0-exp-cloze-test-0-7",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The glass broke into many pieces. I picked them up very ____ to avoid cuts.",
+    "answers": [
+      "carefully"
+    ],
+    "options": [
+      "loudly",
+      "quickly",
+      "easily",
+      "carefully"
+    ],
+    "explanation": "为避免割伤，小心清理。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-8",
+    "family": "p0-exp-cloze-train-0-8",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The cat hid under the bed when the visitors arrived. It didn't come ____ until they left.",
+    "answers": [
+      "out"
+    ],
+    "options": [
+      "out",
+      "down",
+      "back",
+      "up"
+    ],
+    "explanation": "躲藏后出来。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-8",
+    "family": "p0-exp-cloze-test-0-8",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The farmer covered the fruit trees to ____ them from the cold.",
+    "answers": [
+      "protect"
+    ],
+    "options": [
+      "remove",
+      "protect",
+      "borrow",
+      "carry"
+    ],
+    "explanation": "保护免遭寒冷。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-9",
+    "family": "p0-exp-cloze-train-0-9",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "Our group had little time, so we ____ the work among four members.",
+    "answers": [
+      "divided"
+    ],
+    "options": [
+      "refused",
+      "divided",
+      "forgot",
+      "wasted"
+    ],
+    "explanation": "分工以节约时间。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-9",
+    "family": "p0-exp-cloze-test-0-9",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "Nina's first model failed. She examined it and tried ____ with a stronger base.",
+    "answers": [
+      "again"
+    ],
+    "options": [
+      "alone",
+      "again",
+      "away",
+      "already"
+    ],
+    "explanation": "修改底座后再次尝试。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-10",
+    "family": "p0-exp-cloze-train-0-10",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "My younger brother couldn't reach the shelf. I ____ the box down for him.",
+    "answers": [
+      "took"
+    ],
+    "options": [
+      "held",
+      "took",
+      "threw",
+      "put"
+    ],
+    "explanation": "把箱子取下来。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-10",
+    "family": "p0-exp-cloze-test-0-10",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "Everyone liked the video, ____ it was only one minute long.",
+    "answers": [
+      "although"
+    ],
+    "options": [
+      "if",
+      "although",
+      "unless",
+      "because"
+    ],
+    "explanation": "时间短但受欢迎，表示让步。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-11",
+    "family": "p0-exp-cloze-train-0-11",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The hikers ran out of water, ____ they stopped at a village to refill their bottles.",
+    "answers": [
+      "so"
+    ],
+    "options": [
+      "so",
+      "or",
+      "but",
+      "yet"
+    ],
+    "explanation": "没水导致停车补充。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-11",
+    "family": "p0-exp-cloze-test-0-11",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The student was shy at first. ____ she became comfortable speaking to the group.",
+    "answers": [
+      "Gradually"
+    ],
+    "options": [
+      "Exactly",
+      "Immediately",
+      "Suddenly",
+      "Gradually"
+    ],
+    "explanation": "逐渐适应。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-12",
+    "family": "p0-exp-cloze-train-0-12",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "I couldn't find the answer in the text. The teacher advised me to read it more ____ .",
+    "answers": [
+      "closely"
+    ],
+    "options": [
+      "quietly",
+      "brightly",
+      "kindly",
+      "closely"
+    ],
+    "explanation": "仔细阅读文本。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-12",
+    "family": "p0-exp-cloze-test-0-12",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "To reduce waste, the class decided to ____ the old posters as notebook covers.",
+    "answers": [
+      "reuse"
+    ],
+    "options": [
+      "hide",
+      "reuse",
+      "break",
+      "throw"
+    ],
+    "explanation": "重新利用海报。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-13",
+    "family": "p0-exp-cloze-train-0-13",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The dog barked at a stranger, but soon became ____ when its owner returned.",
+    "answers": [
+      "calm"
+    ],
+    "options": [
+      "lost",
+      "angry",
+      "calm",
+      "hungry"
+    ],
+    "explanation": "主人回来后恢复平静。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-13",
+    "family": "p0-exp-cloze-test-0-13",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "We wrapped the cup in paper ____ it wouldn't break during the move.",
+    "answers": [
+      "so that"
+    ],
+    "options": [
+      "although",
+      "so that",
+      "even if",
+      "as if"
+    ],
+    "explanation": "包装目的是防止破损。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-14",
+    "family": "p0-exp-cloze-train-0-14",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The river was too deep to cross on foot. We looked for a nearby ____ .",
+    "answers": [
+      "bridge"
+    ],
+    "options": [
+      "hill",
+      "forest",
+      "bridge",
+      "field"
+    ],
+    "explanation": "需要桥渡河。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-14",
+    "family": "p0-exp-cloze-test-0-14",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "Please turn ____ the lights when you leave the room.",
+    "answers": [
+      "off"
+    ],
+    "options": [
+      "off",
+      "over",
+      "into",
+      "up"
+    ],
+    "explanation": "离开时关灯。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-15",
+    "family": "p0-exp-cloze-train-0-15",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The boy practiced every evening and ____ improved his performance.",
+    "answers": [
+      "gradually"
+    ],
+    "options": [
+      "seldom",
+      "hardly",
+      "gradually",
+      "never"
+    ],
+    "explanation": "持续练习，逐步进步。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-15",
+    "family": "p0-exp-cloze-test-0-15",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "I wanted to buy the red scarf, ____ the shop had sold it.",
+    "answers": [
+      "but"
+    ],
+    "options": [
+      "because",
+      "but",
+      "so",
+      "and"
+    ],
+    "explanation": "想买但已售出。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-16",
+    "family": "p0-exp-cloze-train-0-16",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "We waited for the school bus, but it was late. We called the driver to ____ what had happened.",
+    "answers": [
+      "find out"
+    ],
+    "options": [
+      "look after",
+      "give up",
+      "find out",
+      "turn on"
+    ],
+    "explanation": "询问以了解原因。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-16",
+    "family": "p0-exp-cloze-test-0-16",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The children collected leaves of different shapes and ____ them in pairs.",
+    "answers": [
+      "matched"
+    ],
+    "options": [
+      "wore",
+      "lost",
+      "burned",
+      "matched"
+    ],
+    "explanation": "按形状配对。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-17",
+    "family": "p0-exp-cloze-train-0-17",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The hall was dark. I used my phone's light to ____ the way.",
+    "answers": [
+      "find"
+    ],
+    "options": [
+      "find",
+      "lose",
+      "close",
+      "change"
+    ],
+    "explanation": "借光找到路。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-17",
+    "family": "p0-exp-cloze-test-0-17",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "A volunteer noticed a little bird on the floor and ____ it to a safe place.",
+    "answers": [
+      "moved"
+    ],
+    "options": [
+      "dropped",
+      "moved",
+      "followed",
+      "pushed"
+    ],
+    "explanation": "移动到安全地点。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-18",
+    "family": "p0-exp-cloze-train-0-18",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The picnic was cancelled because of heavy rain. Some students felt ____ .",
+    "answers": [
+      "disappointed"
+    ],
+    "options": [
+      "proud",
+      "disappointed",
+      "relaxed",
+      "delighted"
+    ],
+    "explanation": "因取消而失望。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-18",
+    "family": "p0-exp-cloze-test-0-18",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The new machine saved us time, and we finished the job ____ than usual.",
+    "answers": [
+      "earlier"
+    ],
+    "options": [
+      "later",
+      "earlier",
+      "lower",
+      "slower"
+    ],
+    "explanation": "节省时间意味着更早结束。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-19",
+    "family": "p0-exp-cloze-train-0-19",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The river became cleaner after people stopped throwing ____ into it.",
+    "answers": [
+      "rubbish"
+    ],
+    "options": [
+      "sand",
+      "stones",
+      "rubbish",
+      "water"
+    ],
+    "explanation": "减少垃圾污染。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-19",
+    "family": "p0-exp-cloze-test-0-19",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The boy found a wallet and took it to the office to ____ its owner.",
+    "answers": [
+      "find"
+    ],
+    "options": [
+      "avoid",
+      "find",
+      "teach",
+      "thank"
+    ],
+    "explanation": "寻找失主。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-20",
+    "family": "p0-exp-cloze-train-0-20",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The little girl couldn't lift the box ____ it was too heavy.",
+    "answers": [
+      "because"
+    ],
+    "options": [
+      "because",
+      "while",
+      "unless",
+      "although"
+    ],
+    "explanation": "解释原因。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-20",
+    "family": "p0-exp-cloze-test-0-20",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "We had no map. ____ , a local farmer showed us the way.",
+    "answers": [
+      "Luckily"
+    ],
+    "options": [
+      "Usually",
+      "Sadly",
+      "Suddenly",
+      "Luckily"
+    ],
+    "explanation": "有人帮助解决困难。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-21",
+    "family": "p0-exp-cloze-train-0-21",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The room was so ____ that nobody could hear the speaker.",
+    "answers": [
+      "noisy"
+    ],
+    "options": [
+      "noisy",
+      "quiet",
+      "clean",
+      "empty"
+    ],
+    "explanation": "太吵导致听不见。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-21",
+    "family": "p0-exp-cloze-test-0-21",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The team lost its first match. They promised not to ____ working hard.",
+    "answers": [
+      "stop"
+    ],
+    "options": [
+      "keep",
+      "enjoy",
+      "begin",
+      "stop"
+    ],
+    "explanation": "不因失败停止努力。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-22",
+    "family": "p0-exp-cloze-train-0-22",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The letter had no address, so the postman could not ____ it.",
+    "answers": [
+      "deliver"
+    ],
+    "options": [
+      "deliver",
+      "write",
+      "open",
+      "read"
+    ],
+    "explanation": "地址缺失，无法投递。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-22",
+    "family": "p0-exp-cloze-test-0-22",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "Mum put my wet shoes near the window so they could ____ .",
+    "answers": [
+      "dry"
+    ],
+    "options": [
+      "dry",
+      "freeze",
+      "grow",
+      "shine"
+    ],
+    "explanation": "湿鞋需要晾干。"
+  },
+  {
+    "id": "p0-exp-cloze-train-0-23",
+    "family": "p0-exp-cloze-train-0-23",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "Tom left home early to ____ the busy traffic.",
+    "answers": [
+      "avoid"
+    ],
+    "options": [
+      "see",
+      "cause",
+      "avoid",
+      "join"
+    ],
+    "explanation": "提前出发避开拥堵。"
+  },
+  {
+    "id": "p0-exp-cloze-test-0-23",
+    "family": "p0-exp-cloze-test-0-23",
+    "track": "cloze",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "完形"
+    ],
+    "prompt": "选择最符合语境的一项。",
+    "passage": "The children whispered in the hospital to avoid ____ the patients.",
+    "answers": [
+      "disturbing"
+    ],
+    "options": [
+      "helping",
+      "visiting",
+      "disturbing",
+      "meeting"
+    ],
+    "explanation": "轻声说话避免打扰。"
+  },
+  {
+    "id": "p0-exp-open-train-0-4",
+    "family": "p0-exp-open-train-0-4",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "写出引导 proud 后内容从句的单词。",
+    "passage": "The volunteer was proud ____ the team had cleaned the whole beach.",
+    "answers": [
+      "that"
+    ],
+    "explanation": "从句结构完整，that 引导内容从句。"
+  },
+  {
+    "id": "p0-exp-open-test-0-4",
+    "family": "p0-exp-open-test-0-4",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "We left early ____ we wanted to avoid the crowd.",
+    "answers": [
+      "because",
+      "as",
+      "since"
+    ],
+    "explanation": "后句解释先离开的原因。"
+  },
+  {
+    "id": "p0-exp-open-train-0-5",
+    "family": "p0-exp-open-train-0-5",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The flowers grew well ____ the soil was watered every day.",
+    "answers": [
+      "because",
+      "as",
+      "since"
+    ],
+    "explanation": "后文解释长得好的原因。"
+  },
+  {
+    "id": "p0-exp-open-test-0-5",
+    "family": "p0-exp-open-test-0-5",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "I know the girl ____ won the school chess competition.",
+    "answers": [
+      "who",
+      "that"
+    ],
+    "explanation": "指人并在关系从句中作主语。"
+  },
+  {
+    "id": "p0-exp-open-train-0-6",
+    "family": "p0-exp-open-train-0-6",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "This is the bike ____ belongs to my cousin.",
+    "answers": [
+      "that",
+      "which"
+    ],
+    "explanation": "指物且作关系从句主语。"
+  },
+  {
+    "id": "p0-exp-open-test-0-6",
+    "family": "p0-exp-open-test-0-6",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "填写表示进入抽屉内部的介词。",
+    "passage": "Please put the key ____ the drawer, not on the table.",
+    "answers": [
+      "in",
+      "into",
+      "inside"
+    ],
+    "explanation": "抽屉内部用 in。"
+  },
+  {
+    "id": "p0-exp-open-train-0-7",
+    "family": "p0-exp-open-train-0-7",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "He has lived in this town ____ 2020.",
+    "answers": [
+      "since"
+    ],
+    "explanation": "完成时加起始时间。"
+  },
+  {
+    "id": "p0-exp-open-test-0-7",
+    "family": "p0-exp-open-test-0-7",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The bus will arrive ____ ten minutes.",
+    "answers": [
+      "in"
+    ],
+    "explanation": "表示从现在起十分钟后。"
+  },
+  {
+    "id": "p0-exp-open-train-0-8",
+    "family": "p0-exp-open-train-0-8",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "She is good ____ explaining difficult ideas.",
+    "answers": [
+      "at"
+    ],
+    "explanation": "be good at 固定搭配。"
+  },
+  {
+    "id": "p0-exp-open-test-0-8",
+    "family": "p0-exp-open-test-0-8",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The cup is made ____ glass.",
+    "answers": [
+      "of"
+    ],
+    "explanation": "看得出的材料用 made of。"
+  },
+  {
+    "id": "p0-exp-open-train-0-9",
+    "family": "p0-exp-open-train-0-9",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "Could you look ____ my cat while I am away?",
+    "answers": [
+      "after"
+    ],
+    "explanation": "look after 表照顾。"
+  },
+  {
+    "id": "p0-exp-open-test-0-9",
+    "family": "p0-exp-open-test-0-9",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The long bridge connects the island ____ the mainland.",
+    "answers": [
+      "to",
+      "with"
+    ],
+    "explanation": "connect A to/with B。"
+  },
+  {
+    "id": "p0-exp-open-train-0-10",
+    "family": "p0-exp-open-train-0-10",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "He was tired, ____ he continued walking.",
+    "answers": [
+      "but",
+      "yet"
+    ],
+    "explanation": "疲惫却继续，转折。"
+  },
+  {
+    "id": "p0-exp-open-test-0-10",
+    "family": "p0-exp-open-test-0-10",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The box was too large ____ fit into the bag.",
+    "answers": [
+      "to"
+    ],
+    "explanation": "too ... to 结构。"
+  },
+  {
+    "id": "p0-exp-open-train-0-11",
+    "family": "p0-exp-open-train-0-11",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The story was so funny ____ everyone laughed.",
+    "answers": [
+      "that"
+    ],
+    "explanation": "so ... that 引导结果。"
+  },
+  {
+    "id": "p0-exp-open-test-0-11",
+    "family": "p0-exp-open-test-0-11",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The teacher asked ____ we were ready for the quiz.",
+    "answers": [
+      "whether",
+      "if"
+    ],
+    "explanation": "一般疑问意义，用 whether 或 if。"
+  },
+  {
+    "id": "p0-exp-open-train-0-12",
+    "family": "p0-exp-open-train-0-12",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "用介词表示这件外套不适合冬季穿。",
+    "passage": "The coat is not warm enough ____ winter.",
+    "answers": [
+      "for"
+    ],
+    "explanation": "表示适合某季节，用 for。"
+  },
+  {
+    "id": "p0-exp-open-test-0-12",
+    "family": "p0-exp-open-test-0-12",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "She came home ____ foot because her bike was broken.",
+    "answers": [
+      "on"
+    ],
+    "explanation": "on foot 固定搭配。"
+  },
+  {
+    "id": "p0-exp-open-train-0-13",
+    "family": "p0-exp-open-train-0-13",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "填写表示从去年夏天至今的单词。",
+    "passage": "We have not seen each other ____ last summer.",
+    "answers": [
+      "since"
+    ],
+    "explanation": "last summer 是起始时间。"
+  },
+  {
+    "id": "p0-exp-open-test-0-13",
+    "family": "p0-exp-open-test-0-13",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "They went to the station ____ the morning.",
+    "answers": [
+      "in"
+    ],
+    "explanation": "in the morning。"
+  },
+  {
+    "id": "p0-exp-open-train-0-14",
+    "family": "p0-exp-open-train-0-14",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The school is open from Monday ____ Friday.",
+    "answers": [
+      "to",
+      "through",
+      "until",
+      "till"
+    ],
+    "explanation": "from A to B。"
+  },
+  {
+    "id": "p0-exp-open-test-0-14",
+    "family": "p0-exp-open-test-0-14",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "I borrowed the book ____ the city library.",
+    "answers": [
+      "from"
+    ],
+    "explanation": "borrow ... from。"
+  },
+  {
+    "id": "p0-exp-open-train-0-15",
+    "family": "p0-exp-open-train-0-15",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "I am interested ____ learning about space.",
+    "answers": [
+      "in"
+    ],
+    "explanation": "be interested in。"
+  },
+  {
+    "id": "p0-exp-open-test-0-15",
+    "family": "p0-exp-open-test-0-15",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The teacher was pleased ____ our progress.",
+    "answers": [
+      "with",
+      "about",
+      "by",
+      "at"
+    ],
+    "explanation": "be pleased with。"
+  },
+  {
+    "id": "p0-exp-open-train-0-16",
+    "family": "p0-exp-open-train-0-16",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "He could not decide ____ to take the train or the bus.",
+    "answers": [
+      "whether"
+    ],
+    "explanation": "whether ... or。"
+  },
+  {
+    "id": "p0-exp-open-test-0-16",
+    "family": "p0-exp-open-test-0-16",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "We waited ____ the rain stopped.",
+    "answers": [
+      "until",
+      "till"
+    ],
+    "explanation": "等到雨停。"
+  },
+  {
+    "id": "p0-exp-open-train-0-17",
+    "family": "p0-exp-open-train-0-17",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The children ran outside as soon ____ the bell rang.",
+    "answers": [
+      "as"
+    ],
+    "explanation": "as soon as。"
+  },
+  {
+    "id": "p0-exp-open-test-0-17",
+    "family": "p0-exp-open-test-0-17",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The new bag is lighter ____ my old one.",
+    "answers": [
+      "than"
+    ],
+    "explanation": "比较级后用 than。"
+  },
+  {
+    "id": "p0-exp-open-train-0-18",
+    "family": "p0-exp-open-train-0-18",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "This is the first time I ____ visited a science museum.",
+    "answers": [
+      "have"
+    ],
+    "explanation": "This is the first time 后用现在完成时。"
+  },
+  {
+    "id": "p0-exp-open-test-0-18",
+    "family": "p0-exp-open-test-0-18",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "She spends an hour ____ her homework every evening.",
+    "answers": [
+      "on"
+    ],
+    "explanation": "spend time on sth。"
+  },
+  {
+    "id": "p0-exp-open-train-0-19",
+    "family": "p0-exp-open-train-0-19",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "填写表示在村庄内部这一地点的介词。",
+    "passage": "He was born ____ a small village near the river.",
+    "answers": [
+      "in"
+    ],
+    "explanation": "出生地点用 in。"
+  },
+  {
+    "id": "p0-exp-open-test-0-19",
+    "family": "p0-exp-open-test-0-19",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "Please listen ____ the instructions carefully.",
+    "answers": [
+      "to"
+    ],
+    "explanation": "listen to 固定搭配。"
+  },
+  {
+    "id": "p0-exp-open-train-0-20",
+    "family": "p0-exp-open-train-0-20",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "There is a picture ____ the wall.",
+    "answers": [
+      "on"
+    ],
+    "explanation": "图挂在墙面。"
+  },
+  {
+    "id": "p0-exp-open-test-0-20",
+    "family": "p0-exp-open-test-0-20",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "I am looking forward ____ the school trip.",
+    "answers": [
+      "to"
+    ],
+    "explanation": "look forward to。"
+  },
+  {
+    "id": "p0-exp-open-train-0-21",
+    "family": "p0-exp-open-train-0-21",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The train was late ____ of the snow.",
+    "answers": [
+      "because"
+    ],
+    "explanation": "because of 接名词。"
+  },
+  {
+    "id": "p0-exp-open-test-0-21",
+    "family": "p0-exp-open-test-0-21",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "He is afraid ____ heights.",
+    "answers": [
+      "of"
+    ],
+    "explanation": "be afraid of。"
+  },
+  {
+    "id": "p0-exp-open-train-0-22",
+    "family": "p0-exp-open-train-0-22",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "填写一个表示谈话主题的介词。",
+    "passage": "The children talked ____ their favorite books.",
+    "answers": [
+      "about"
+    ],
+    "explanation": "talk about 表谈论。"
+  },
+  {
+    "id": "p0-exp-open-test-0-22",
+    "family": "p0-exp-open-test-0-22",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The movie starts ____ half past six.",
+    "answers": [
+      "at"
+    ],
+    "explanation": "具体钟点用 at。"
+  },
+  {
+    "id": "p0-exp-open-train-0-23",
+    "family": "p0-exp-open-train-0-23",
+    "track": "open",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "The library closes ____ Sundays.",
+    "answers": [
+      "on"
+    ],
+    "explanation": "星期用 on。"
+  },
+  {
+    "id": "p0-exp-open-test-0-23",
+    "family": "p0-exp-open-test-0-23",
+    "track": "open",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "开放式语篇填空"
+    ],
+    "prompt": "根据句意写出一个恰当的单词。",
+    "passage": "We are different ____ each other in many ways.",
+    "answers": [
+      "from"
+    ],
+    "explanation": "different from。"
+  },
+  {
+    "id": "p0-exp-discourse-train-0-4",
+    "family": "p0-exp-discourse-train-0-4",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "At the bus stop, Lily saw a phone on the bench. ____ A few minutes later, the owner arrived and thanked her.",
+    "answers": [
+      "She took it to the nearby information desk."
+    ],
+    "options": [
+      "She bought a ticket for the train.",
+      "She took it to the nearby information desk.",
+      "She sat down to eat her lunch."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。She took it to the nearby information desk."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-4",
+    "family": "p0-exp-discourse-test-0-4",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The children planted tomatoes in May. ____ By August, they were able to make salad with the fruit.",
+    "answers": [
+      "They watered the plants regularly."
+    ],
+    "options": [
+      "They ordered tomatoes online.",
+      "They watered the plants regularly.",
+      "They wrote postcards to their grandparents."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。They watered the plants regularly."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-5",
+    "family": "p0-exp-discourse-train-0-5",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The football match was about to start when heavy rain began. ____ Everyone moved to the school gym.",
+    "answers": [
+      "The coach cancelled the outdoor game."
+    ],
+    "options": [
+      "The sun came out immediately.",
+      "The players put on their sunglasses.",
+      "The coach cancelled the outdoor game."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。The coach cancelled the outdoor game."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-5",
+    "family": "p0-exp-discourse-test-0-5",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "Tom could not solve the maths problem at home. ____ After listening to her explanation, he finished it.",
+    "answers": [
+      "He asked his sister for help."
+    ],
+    "options": [
+      "He asked his sister for help.",
+      "He took a shower.",
+      "He gave his sister a football."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。He asked his sister for help."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-6",
+    "family": "p0-exp-discourse-train-0-6",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The museum was crowded on Sunday. ____ They could look at the paintings quietly on the second floor.",
+    "answers": [
+      "The family went upstairs to a less busy room."
+    ],
+    "options": [
+      "The family rushed to a crowded concert.",
+      "The family went upstairs to a less busy room.",
+      "The family stayed beside the noisy entrance."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。The family went upstairs to a less busy room."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-6",
+    "family": "p0-exp-discourse-test-0-6",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "Mia wanted to make her room brighter. ____ The walls looked much fresher the next day.",
+    "answers": [
+      "She painted them a light blue."
+    ],
+    "options": [
+      "She put away her schoolbooks.",
+      "She painted them a light blue.",
+      "She closed all the windows."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。She painted them a light blue."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-7",
+    "family": "p0-exp-discourse-train-0-7",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The science teacher put some ice in a glass. ____ Soon, water collected inside the glass.",
+    "answers": [
+      "She left it in a warm room."
+    ],
+    "options": [
+      "She left it in a warm room.",
+      "She put it back in the freezer.",
+      "She filled the glass with hot soup."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。She left it in a warm room."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-7",
+    "family": "p0-exp-discourse-test-0-7",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "Ben was late for the meeting. ____ When he arrived, the others were already discussing the plan.",
+    "answers": [
+      "He hurried to the classroom."
+    ],
+    "options": [
+      "He slept for another hour.",
+      "He hurried to the classroom.",
+      "He started a new meeting at home."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。He hurried to the classroom."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-8",
+    "family": "p0-exp-discourse-train-0-8",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The little bird could not fly. ____ After a week, it was strong enough to leave the box.",
+    "answers": [
+      "A volunteer gave it food and water."
+    ],
+    "options": [
+      "The gardener sold some flowers.",
+      "A volunteer gave it food and water.",
+      "The children opened all the gates."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。A volunteer gave it food and water."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-8",
+    "family": "p0-exp-discourse-test-0-8",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "Emma needed a poster for the school concert. ____ She printed it and hung it in the hall.",
+    "answers": [
+      "She designed one on her computer."
+    ],
+    "options": [
+      "She designed one on her computer.",
+      "She listened to the concert recording.",
+      "She bought a new umbrella."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。She designed one on her computer."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-9",
+    "family": "p0-exp-discourse-train-0-9",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The family was preparing dinner when the lights went out. ____ They were able to finish eating together.",
+    "answers": [
+      "They lit two candles on the table."
+    ],
+    "options": [
+      "They decided to take the train.",
+      "They opened a new shop.",
+      "They lit two candles on the table."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。They lit two candles on the table."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-9",
+    "family": "p0-exp-discourse-test-0-9",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "Nina noticed that her bicycle tire was flat. ____ She rode home safely after the repair.",
+    "answers": [
+      "She walked it to a repair shop."
+    ],
+    "options": [
+      "She bought a book from the library.",
+      "She walked it to a repair shop.",
+      "She watched TV at home."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。She walked it to a repair shop."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-10",
+    "family": "p0-exp-discourse-train-0-10",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The school wanted to save paper. ____ Within a month, fewer new sheets were needed.",
+    "answers": [
+      "Students began using both sides of each sheet."
+    ],
+    "options": [
+      "Students asked for new notebooks daily.",
+      "Students began using both sides of each sheet.",
+      "Students printed every email twice."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。Students began using both sides of each sheet."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-10",
+    "family": "p0-exp-discourse-test-0-10",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "A loud sound frightened the kitten. ____ It stayed there until everything was quiet.",
+    "answers": [
+      "The kitten ran under the sofa."
+    ],
+    "options": [
+      "The kitten ate a large fish.",
+      "The kitten ran under the sofa.",
+      "The kitten slept on the garden wall."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。The kitten ran under the sofa."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-11",
+    "family": "p0-exp-discourse-train-0-11",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "Our class needed money for a community project. ____ The money helped us buy tools and seeds.",
+    "answers": [
+      "We organized a small cake sale."
+    ],
+    "options": [
+      "We organized a small cake sale.",
+      "We threw away our notebooks.",
+      "We moved the desks outside."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。We organized a small cake sale."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-11",
+    "family": "p0-exp-discourse-test-0-11",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The bus driver noticed that a child was alone at the final stop. ____ The child's parents soon came to collect him.",
+    "answers": [
+      "He called the transport office for help."
+    ],
+    "options": [
+      "He called the transport office for help.",
+      "He started a new bridge project.",
+      "He switched off the bus radio."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。He called the transport office for help."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-12",
+    "family": "p0-exp-discourse-train-0-12",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "Amy received a parcel with a damaged cup. ____ The seller sent her a replacement.",
+    "answers": [
+      "She contacted the shop and explained the problem."
+    ],
+    "options": [
+      "She contacted the shop and explained the problem.",
+      "She filled the broken cup with water.",
+      "She bought a cup for her brother."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。She contacted the shop and explained the problem."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-12",
+    "family": "p0-exp-discourse-test-0-12",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The hiking path split into two directions. ____ They reached the waterfall without getting lost.",
+    "answers": [
+      "The group checked the sign before continuing."
+    ],
+    "options": [
+      "The group left all their water behind.",
+      "The group checked the sign before continuing.",
+      "The group closed their eyes and walked."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。The group checked the sign before continuing."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-13",
+    "family": "p0-exp-discourse-train-0-13",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "Sara was asked to interview her grandfather. ____ She used his stories in a report about village life.",
+    "answers": [
+      "She recorded their conversation."
+    ],
+    "options": [
+      "She painted the kitchen door.",
+      "She recorded their conversation.",
+      "She practiced swimming in the pool."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。She recorded their conversation."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-13",
+    "family": "p0-exp-discourse-test-0-13",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The kitchen tap was dripping all night. ____ The dripping stopped immediately afterward.",
+    "answers": [
+      "Dad replaced a worn part."
+    ],
+    "options": [
+      "Dad bought some apples.",
+      "Dad replaced a worn part.",
+      "Dad opened the bedroom window."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。Dad replaced a worn part."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-14",
+    "family": "p0-exp-discourse-train-0-14",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The stadium was far from the town center. ____ They arrived ten minutes before the match.",
+    "answers": [
+      "The friends caught a bus there."
+    ],
+    "options": [
+      "The friends stayed in the library.",
+      "The friends watched the match on television at home.",
+      "The friends caught a bus there."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。The friends caught a bus there."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-14",
+    "family": "p0-exp-discourse-test-0-14",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The school reading club found an empty room. ____ It soon became a comfortable place for reading.",
+    "answers": [
+      "Members brought chairs and shelves."
+    ],
+    "options": [
+      "Members closed the school gates.",
+      "Members washed their bikes.",
+      "Members brought chairs and shelves."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。Members brought chairs and shelves."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-15",
+    "family": "p0-exp-discourse-train-0-15",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "Jill wanted to learn a song for the show. ____ By Friday she could sing it from memory.",
+    "answers": [
+      "She practiced it each evening."
+    ],
+    "options": [
+      "She forgot the date of the show.",
+      "She practiced it each evening.",
+      "She turned off the radio and never listened."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。She practiced it each evening."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-15",
+    "family": "p0-exp-discourse-test-0-15",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The classroom clock had stopped. ____ The clock showed the right time again.",
+    "answers": [
+      "The teacher put in a new battery."
+    ],
+    "options": [
+      "The teacher painted the clock blue.",
+      "The teacher put in a new battery.",
+      "The teacher put a book on the desk."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。The teacher put in a new battery."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-16",
+    "family": "p0-exp-discourse-train-0-16",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "There were too many books to carry at once. ____ They moved them all in three trips.",
+    "answers": [
+      "The students divided the books into smaller groups."
+    ],
+    "options": [
+      "The students threw all the books away.",
+      "The students locked the library door.",
+      "The students divided the books into smaller groups."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。The students divided the books into smaller groups."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-16",
+    "family": "p0-exp-discourse-test-0-16",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The park gate was locked when we arrived. ____ We found another entrance and enjoyed the walk.",
+    "answers": [
+      "We checked the map of the park."
+    ],
+    "options": [
+      "We walked into a supermarket.",
+      "We threw our map away.",
+      "We checked the map of the park."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。We checked the map of the park."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-17",
+    "family": "p0-exp-discourse-train-0-17",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "A storm damaged several trees in the village. ____ The road was open again by evening.",
+    "answers": [
+      "Workers cleared fallen branches."
+    ],
+    "options": [
+      "Workers cleared fallen branches.",
+      "Farmers painted their barns.",
+      "Children put new posters on the walls."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。Workers cleared fallen branches."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-17",
+    "family": "p0-exp-discourse-test-0-17",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The class had only ten minutes to finish the task. ____ Each person knew exactly what to do.",
+    "answers": [
+      "The leader assigned jobs to everyone."
+    ],
+    "options": [
+      "The leader asked everyone to leave.",
+      "The leader assigned jobs to everyone.",
+      "The leader hid all the instructions."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。The leader assigned jobs to everyone."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-18",
+    "family": "p0-exp-discourse-train-0-18",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "Sophie could not hear her partner over the noise. ____ They were able to finish their conversation.",
+    "answers": [
+      "They moved to a quieter corner."
+    ],
+    "options": [
+      "They moved to a quieter corner.",
+      "They turned the music up.",
+      "They shouted from opposite rooms."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。They moved to a quieter corner."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-18",
+    "family": "p0-exp-discourse-test-0-18",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "Mark wanted to send his friend a photograph. ____ His friend received it a few seconds later.",
+    "answers": [
+      "He attached it to a message and pressed send."
+    ],
+    "options": [
+      "He attached it to a message and pressed send.",
+      "He deleted every message.",
+      "He locked the photo in a drawer."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。He attached it to a message and pressed send."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-19",
+    "family": "p0-exp-discourse-train-0-19",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The visitors did not understand the local signs. ____ They found the correct train platform.",
+    "answers": [
+      "A station worker showed them where to go."
+    ],
+    "options": [
+      "They bought a new kettle.",
+      "They ignored every sign and stayed outside.",
+      "A station worker showed them where to go."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。A station worker showed them where to go."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-19",
+    "family": "p0-exp-discourse-test-0-19",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The teacher asked everyone to bring an object from home. ____ Students used the objects to explain their family traditions.",
+    "answers": [
+      "They placed the objects on their desks."
+    ],
+    "options": [
+      "They hid their objects at home.",
+      "They left the classroom empty.",
+      "They placed the objects on their desks."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。They placed the objects on their desks."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-20",
+    "family": "p0-exp-discourse-train-0-20",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The dog was missing for two hours. ____ A neighbor called the number on the notice that afternoon.",
+    "answers": [
+      "The family put up a notice with its photo."
+    ],
+    "options": [
+      "The family bought a new bicycle.",
+      "The family put up a notice with its photo.",
+      "The family turned off all their phones."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。The family put up a notice with its photo."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-20",
+    "family": "p0-exp-discourse-test-0-20",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The concert tickets were sold out. ____ We enjoyed the music from our living room.",
+    "answers": [
+      "We watched a live stream of the performance."
+    ],
+    "options": [
+      "We walked around the stadium all night.",
+      "We watched a live stream of the performance.",
+      "We bought the last ticket at the door."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。We watched a live stream of the performance."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-21",
+    "family": "p0-exp-discourse-train-0-21",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "A small tree was leaning after the storm. ____ It stood straight again and continued to grow.",
+    "answers": [
+      "A gardener tied it to a strong pole."
+    ],
+    "options": [
+      "A gardener tied it to a strong pole.",
+      "A gardener cut it down completely.",
+      "A gardener planted a flower indoors."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。A gardener tied it to a strong pole."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-21",
+    "family": "p0-exp-discourse-test-0-21",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The film had no subtitles and I did not know some words. ____ I understood the main story by the end.",
+    "answers": [
+      "I paid attention to the characters' actions."
+    ],
+    "options": [
+      "I left the cinema before the film began.",
+      "I paid attention to the characters' actions.",
+      "I turned the screen off."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。I paid attention to the characters' actions."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-22",
+    "family": "p0-exp-discourse-train-0-22",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The road to Grandpa's house was blocked. ____ We reached the house through a small country lane.",
+    "answers": [
+      "Mum followed a different route."
+    ],
+    "options": [
+      "Mum waited in the same traffic all day.",
+      "Mum parked and went home.",
+      "Mum followed a different route."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。Mum followed a different route."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-22",
+    "family": "p0-exp-discourse-test-0-22",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The music room had only one guitar. ____ By the end of the lesson, everyone had played it.",
+    "answers": [
+      "The pupils took turns using it."
+    ],
+    "options": [
+      "The pupils took turns using it.",
+      "The pupils hid it from their teacher.",
+      "The pupils left it untouched."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。The pupils took turns using it."
+  },
+  {
+    "id": "p0-exp-discourse-train-0-23",
+    "family": "p0-exp-discourse-train-0-23",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The village had a shortage of clean water. ____ The families could use safe drinking water again.",
+    "answers": [
+      "Workers repaired the broken water pipe."
+    ],
+    "options": [
+      "Workers repaired the broken water pipe.",
+      "The shop stopped selling bottles.",
+      "Residents painted the water tank green."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。Workers repaired the broken water pipe."
+  },
+  {
+    "id": "p0-exp-discourse-test-0-23",
+    "family": "p0-exp-discourse-test-0-23",
+    "track": "discourse",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "篇章衔接"
+    ],
+    "prompt": "选出最适合填入段落的一句。",
+    "passage": "The students were asked to compare two news reports. ____ They noticed that the writers gave different reasons for the same event.",
+    "answers": [
+      "They read both reports carefully."
+    ],
+    "options": [
+      "They copied only the titles without reading.",
+      "They ignored the second report completely.",
+      "They read both reports carefully."
+    ],
+    "explanation": "正确句连接空前出现的问题或事件与空后的结果。They read both reports carefully."
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-4",
+    "family": "p0-exp-wordbank-train-0-4",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 suggest / return / swim / old 中选词，必要时变形。",
+    "passage": "The meeting ended with two clear ____ for reducing waste.",
+    "answers": [
+      "suggestions"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 suggestions。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-4",
+    "family": "p0-exp-wordbank-test-0-4",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 patient / noise / fear / large 中选词，必要时变形。",
+    "passage": "The photographer waited ____ for the bird to land.",
+    "answers": [
+      "patiently"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 patiently。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-5",
+    "family": "p0-exp-wordbank-train-0-5",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 decide / arrive / dry / fast 中选词，必要时变形。",
+    "passage": "We finally reached a ____ about where to camp.",
+    "answers": [
+      "decision"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 decision。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-5",
+    "family": "p0-exp-wordbank-test-0-5",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 art / warm / slow / dark 中选词，必要时变形。",
+    "passage": "Three young ____ volunteered at the museum.",
+    "answers": [
+      "artists"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 artists。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-6",
+    "family": "p0-exp-wordbank-train-0-6",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 dangerous / enjoy / tall / hand 中选词，必要时变形。",
+    "passage": "The sign warned us about the ____ of swimming in the river.",
+    "answers": [
+      "danger"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 danger。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-6",
+    "family": "p0-exp-wordbank-test-0-6",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 clear / blue / happy / wood 中选词，必要时变形。",
+    "passage": "Sam explained the rules so ____ that everyone understood.",
+    "answers": [
+      "clearly"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 clearly。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-7",
+    "family": "p0-exp-wordbank-train-0-7",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 cost / read / song / rest 中选词，必要时变形。",
+    "passage": "The storm damaged several houses, and the repair work was very ____ .",
+    "answers": [
+      "costly"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 costly。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-7",
+    "family": "p0-exp-wordbank-test-0-7",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 create / sleep / quick / milk 中选词，必要时变形。",
+    "passage": "The club offered a prize for the most ____ idea.",
+    "answers": [
+      "creative"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 creative。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-8",
+    "family": "p0-exp-wordbank-train-0-8",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 different / sharp / take / soft 中选词，必要时变形。",
+    "passage": "There were many ____ between the old and new maps.",
+    "answers": [
+      "differences"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 differences。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-8",
+    "family": "p0-exp-wordbank-test-0-8",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 heavy / green / light / kind 中选词，必要时变形。",
+    "passage": "The runner breathed ____ after finishing the long race.",
+    "answers": [
+      "heavily"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 heavily。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-9",
+    "family": "p0-exp-wordbank-train-0-9",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 work / open / ice / slow 中选词，必要时变形。",
+    "passage": "The villagers thanked the ____ who repaired their well.",
+    "answers": [
+      "workers"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 workers。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-9",
+    "family": "p0-exp-wordbank-test-0-9",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 silent / tall / cook / move 中选词，必要时变形。",
+    "passage": "The children listened to the story in complete ____ .",
+    "answers": [
+      "silence"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 silence。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-10",
+    "family": "p0-exp-wordbank-train-0-10",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 explain / run / warm / visit 中选词，必要时变形。",
+    "passage": "The book gives a clear ____ of how clouds form.",
+    "answers": [
+      "explanation"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 explanation。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-10",
+    "family": "p0-exp-wordbank-test-0-10",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 sing / safe / wrong / clean 中选词，必要时变形。",
+    "passage": "Our school is holding a ____ competition next month.",
+    "answers": [
+      "singing"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 singing。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-11",
+    "family": "p0-exp-wordbank-train-0-11",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 disappoint / wood / wait / bright 中选词，必要时变形。",
+    "passage": "The players felt ____ after losing the final game.",
+    "answers": [
+      "disappointed"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 disappointed。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-11",
+    "family": "p0-exp-wordbank-test-0-11",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 solve / move / smell / red 中选词，必要时变形。",
+    "passage": "There are several ____ to this problem.",
+    "answers": [
+      "solutions"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 solutions。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-12",
+    "family": "p0-exp-wordbank-train-0-12",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 history / cold / quickly / climb 中选词，必要时变形。",
+    "passage": "The guide described the village's ____ to the visitors.",
+    "answers": [
+      "history"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 history。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-12",
+    "family": "p0-exp-wordbank-test-0-12",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 gentle / large / rich / swim 中选词，必要时变形。",
+    "passage": "The nurse spoke ____ to the frightened child.",
+    "answers": [
+      "gently"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 gently。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-13",
+    "family": "p0-exp-wordbank-train-0-13",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 construct / wide / dark / walk 中选词，必要时变形。",
+    "passage": "The ____ of the new railway took three years.",
+    "answers": [
+      "construction"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 construction。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-13",
+    "family": "p0-exp-wordbank-test-0-13",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 dark / book / smile / noise 中选词，必要时变形。",
+    "passage": "The sky grew ____ as a storm approached.",
+    "answers": [
+      "darker"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 darker。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-14",
+    "family": "p0-exp-wordbank-train-0-14",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 perform / cold / rain / blue 中选词，必要时变形。",
+    "passage": "The team worked together to improve their ____ .",
+    "answers": [
+      "performance"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 performance。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-14",
+    "family": "p0-exp-wordbank-test-0-14",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 button / wide / sleep / soft 中选词，必要时变形。",
+    "passage": "My sister bought two ____ for her winter coat.",
+    "answers": [
+      "buttons"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 buttons。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-15",
+    "family": "p0-exp-wordbank-train-0-15",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 clean / dry / moon / sing 中选词，必要时变形。",
+    "passage": "The river became ____ after the factory closed.",
+    "answers": [
+      "cleaner"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 cleaner。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-15",
+    "family": "p0-exp-wordbank-test-0-15",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 amaze / travel / ready / cold 中选词，必要时变形。",
+    "passage": "We were ____ by the magician's last trick.",
+    "answers": [
+      "amazed"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 amazed。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-16",
+    "family": "p0-exp-wordbank-train-0-16",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 proper / green / loud / write 中选词，必要时变形。",
+    "passage": "Please make sure the door is closed ____ .",
+    "answers": [
+      "properly"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 properly。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-16",
+    "family": "p0-exp-wordbank-test-0-16",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 quality / stop / hear / young 中选词，必要时变形。",
+    "passage": "The farmers were pleased with the ____ of this year's crops.",
+    "answers": [
+      "quality"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 quality。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-17",
+    "family": "p0-exp-wordbank-train-0-17",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 bake / sweet / large / read 中选词，必要时变形。",
+    "passage": "There is a small ____ near the station where you can buy bread.",
+    "answers": [
+      "bakery"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 bakery。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-17",
+    "family": "p0-exp-wordbank-test-0-17",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 question / light / call / swim 中选词，必要时变形。",
+    "passage": "The children asked many ____ about the animals.",
+    "answers": [
+      "questions"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 questions。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-18",
+    "family": "p0-exp-wordbank-train-0-18",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 fair / learn / hand / large 中选词，必要时变形。",
+    "passage": "The two teams competed ____ and shook hands afterward.",
+    "answers": [
+      "fairly"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 fairly。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-18",
+    "family": "p0-exp-wordbank-test-0-18",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 slow / sky / drink / noise 中选词，必要时变形。",
+    "passage": "The horse moved ____ through the narrow gate.",
+    "answers": [
+      "slowly"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 slowly。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-19",
+    "family": "p0-exp-wordbank-train-0-19",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 comfort / assist / moon / drive 中选词，必要时变形。",
+    "passage": "Her new shoes were so ____ that she wore them every day.",
+    "answers": [
+      "comfortable"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 comfortable。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-19",
+    "family": "p0-exp-wordbank-test-0-19",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 vary / sharp / long / walk 中选词，必要时变形。",
+    "passage": "We saw a ____ of wild flowers along the path.",
+    "answers": [
+      "variety"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 variety。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-20",
+    "family": "p0-exp-wordbank-train-0-20",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 success / sleepy / water / turn 中选词，必要时变形。",
+    "passage": "The students gave a ____ presentation about ocean life.",
+    "answers": [
+      "successful"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 successful。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-20",
+    "family": "p0-exp-wordbank-test-0-20",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 wallet / speak / tall / green 中选词，必要时变形。",
+    "passage": "Dad checked his ____ before paying at the shop.",
+    "answers": [
+      "wallet"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 wallet。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-21",
+    "family": "p0-exp-wordbank-train-0-21",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 quick / desk / moon / read 中选词，必要时变形。",
+    "passage": "The ice melted ____ in the warm afternoon sun.",
+    "answers": [
+      "quickly"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 quickly。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-21",
+    "family": "p0-exp-wordbank-test-0-21",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 light / cook / cold / wait 中选词，必要时变形。",
+    "passage": "The new camera is smaller and ____ than the old one.",
+    "answers": [
+      "lighter"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 lighter。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-22",
+    "family": "p0-exp-wordbank-train-0-22",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 announce / happy / winter / walk 中选词，必要时变形。",
+    "passage": "The manager made an ____ about the shop's opening hours.",
+    "answers": [
+      "announcement"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 announcement。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-22",
+    "family": "p0-exp-wordbank-test-0-22",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 beauty / wash / tall / listen 中选词，必要时变形。",
+    "passage": "The classroom was ____ decorated for the festival.",
+    "answers": [
+      "beautifully"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 beautifully。"
+  },
+  {
+    "id": "p0-exp-wordbank-train-0-23",
+    "family": "p0-exp-wordbank-train-0-23",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 excite / borrow / wood / snow 中选词，必要时变形。",
+    "passage": "The children were ____ to hear that the trip would go ahead.",
+    "answers": [
+      "excited"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 excited。"
+  },
+  {
+    "id": "p0-exp-wordbank-test-0-23",
+    "family": "p0-exp-wordbank-test-0-23",
+    "track": "wordbank",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "选词变形"
+    ],
+    "prompt": "从词库 shell / loud / stop / rain 中选词，必要时变形。",
+    "passage": "We found two small ____ on the lake's quiet shore.",
+    "answers": [
+      "shells"
+    ],
+    "explanation": "结合空格所在的句法位置和语境，正确形式为 shells。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-5",
+    "family": "p0-exp-evidence-train-0-5",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "艺术社周几活动？写英文星期。",
+    "passage": "The art club meets on Tuesdays from four to five. On Fridays, the same room is used by the chess club.",
+    "answers": [
+      "Tuesday"
+    ],
+    "evidence": [
+      "The art club meets on Tuesdays",
+      "the chess club uses room on Fridays"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 Tuesday。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-5",
+    "family": "p0-exp-evidence-test-0-5",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "明天校车几点出发？",
+    "passage": "The school bus usually leaves at 7:15. Tomorrow it will leave ten minutes earlier because of a road repair.",
+    "answers": [
+      "7:05"
+    ],
+    "evidence": [
+      "usually leaves at 7:15",
+      "tomorrow leaves ten minutes earlier"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 7:05。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-6",
+    "family": "p0-exp-evidence-train-0-6",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "篮中还剩多少个苹果？",
+    "passage": "Megan put three red apples in the basket. Her brother added five green apples. Their mother took out two of the red ones.",
+    "answers": [
+      "6"
+    ],
+    "evidence": [
+      "three red apples and five green apples",
+      "mother took out two"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 6。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-6",
+    "family": "p0-exp-evidence-test-0-6",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "普通读者可以借几本书？",
+    "passage": "A library card allows readers to borrow four books for two weeks. A teacher's card allows six books.",
+    "answers": [
+      "4"
+    ],
+    "evidence": [
+      "library card allows four books",
+      "teacher's card allows six"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 4。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-7",
+    "family": "p0-exp-evidence-train-0-7",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "他们午饭后看了什么？用英文简答。",
+    "passage": "In the morning, the group visited the railway museum. After lunch they watched a film about early trains.",
+    "answers": [
+      "a film",
+      "film"
+    ],
+    "evidence": [
+      "visited railway museum in morning",
+      "watched a film after lunch"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 a film。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-7",
+    "family": "p0-exp-evidence-test-0-7",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "一张儿童票多少钱？只填数字。",
+    "passage": "The ticket for adults costs 20 yuan. Children pay half the adult price.",
+    "answers": [
+      "10"
+    ],
+    "evidence": [
+      "Adults pay 20 yuan",
+      "Children pay half"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 10。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-8",
+    "family": "p0-exp-evidence-train-0-8",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "Ben 送给 Anna 什么？",
+    "passage": "Ben bought a blue notebook and a black pen. He gave the notebook to his friend Anna.",
+    "answers": [
+      "a notebook",
+      "a blue notebook",
+      "notebook"
+    ],
+    "evidence": [
+      "bought a blue notebook and a black pen",
+      "gave notebook to Anna"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 a notebook。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-8",
+    "family": "p0-exp-evidence-test-0-8",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "周日体育馆是否开放？英文 yes/no。",
+    "passage": "The sports hall is closed on Sunday. It opens at eight on Monday morning.",
+    "answers": [
+      "no"
+    ],
+    "evidence": [
+      "closed on Sunday",
+      "opens Monday"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 no。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-9",
+    "family": "p0-exp-evidence-train-0-9",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "Lucy 错过巴士的原因是什么？",
+    "passage": "Lucy missed the bus because she had left her schoolbag at home. Her father drove her to school afterward.",
+    "answers": [
+      "she left her schoolbag at home",
+      "left her schoolbag at home"
+    ],
+    "evidence": [
+      "left her schoolbag at home",
+      "father drove her to school"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 she left her schoolbag at home。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-9",
+    "family": "p0-exp-evidence-test-0-9",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "Tom 花了多少钱？只填数字。",
+    "passage": "The bakery sells bread for 6 yuan and milk for 8 yuan. Tom paid for two loaves of bread.",
+    "answers": [
+      "12"
+    ],
+    "evidence": [
+      "bread costs 6 yuan",
+      "paid for two loaves"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 12。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-10",
+    "family": "p0-exp-evidence-train-0-10",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "第二班车几点到？",
+    "passage": "The first train arrives at 9:40. The second is fifteen minutes later.",
+    "answers": [
+      "9:55"
+    ],
+    "evidence": [
+      "first arrives at 9:40",
+      "second fifteen minutes later"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 9:55。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-10",
+    "family": "p0-exp-evidence-test-0-10",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "他们在哪里吃午餐？",
+    "passage": "The visitors first walked to the lake. Then they climbed the hill, where they ate lunch.",
+    "answers": [
+      "on the hill",
+      "the hill",
+      "hill"
+    ],
+    "evidence": [
+      "walked to lake first",
+      "climbed hill and ate lunch"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 on the hill。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-11",
+    "family": "p0-exp-evidence-train-0-11",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "周一之前学生在哪里运动？",
+    "passage": "The school field needs new grass. Until Monday, students may play only in the gym.",
+    "answers": [
+      "in the gym",
+      "the gym",
+      "gym"
+    ],
+    "evidence": [
+      "field needs new grass",
+      "play only in the gym"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 in the gym。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-11",
+    "family": "p0-exp-evidence-test-0-11",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "哪家带来了水？",
+    "passage": "Three families brought food for the picnic: the Wang family brought fruit, the Li family brought water and the Chen family brought bread.",
+    "answers": [
+      "Li",
+      "the Li family",
+      "Li family"
+    ],
+    "evidence": [
+      "Wang brought fruit",
+      "Li brought water",
+      "Chen brought bread"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 Li。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-12",
+    "family": "p0-exp-evidence-train-0-12",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "谁打的电话？",
+    "passage": "Ella was reading when the phone rang. It was her brother calling from the airport.",
+    "answers": [
+      "her brother",
+      "brother"
+    ],
+    "evidence": [
+      "Ella was reading",
+      "her brother called"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 her brother。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-12",
+    "family": "p0-exp-evidence-test-0-12",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "场上后来有几个人？",
+    "passage": "There were nine players on the field. Two left because of an injury and one substitute joined.",
+    "answers": [
+      "8"
+    ],
+    "evidence": [
+      "nine players",
+      "two left and one joined"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 8。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-13",
+    "family": "p0-exp-evidence-train-0-13",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "书展改到了周几？",
+    "passage": "The poster announces that the book fair will be held on Thursday, not on Wednesday as originally planned.",
+    "answers": [
+      "Thursday"
+    ],
+    "evidence": [
+      "book fair Thursday",
+      "originally Wednesday"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 Thursday。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-13",
+    "family": "p0-exp-evidence-test-0-13",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "乘公共汽车要多久？只填数字。",
+    "passage": "A train ride takes twenty-five minutes. The bus takes ten minutes longer.",
+    "answers": [
+      "35"
+    ],
+    "evidence": [
+      "train takes 25 minutes",
+      "bus ten minutes longer"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 35。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-14",
+    "family": "p0-exp-evidence-train-0-14",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "现在要从哪个门进去？",
+    "passage": "The north door is locked, but the south door is open until 6 p.m.",
+    "answers": [
+      "south",
+      "the south door",
+      "south door"
+    ],
+    "evidence": [
+      "north door locked",
+      "south door open"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 south。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-14",
+    "family": "p0-exp-evidence-test-0-14",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "Alice 几点醒？",
+    "passage": "Alice set her alarm for 6:30. She woke up ten minutes before it rang.",
+    "answers": [
+      "6:20"
+    ],
+    "evidence": [
+      "alarm set 6:30",
+      "woke ten minutes earlier"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 6:20。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-15",
+    "family": "p0-exp-evidence-train-0-15",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "下周将剩几名成员？",
+    "passage": "The club has twenty girls and fifteen boys. Five of the members are leaving next week.",
+    "answers": [
+      "30"
+    ],
+    "evidence": [
+      "twenty girls and fifteen boys",
+      "five leaving"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 30。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-15",
+    "family": "p0-exp-evidence-test-0-15",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "他们选择哪条路？",
+    "passage": "The guide said the small path takes forty minutes and the wide road takes an hour. We chose the small path.",
+    "answers": [
+      "the small path",
+      "small path"
+    ],
+    "evidence": [
+      "small path takes forty minutes",
+      "we chose the small path"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 the small path。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-16",
+    "family": "p0-exp-evidence-train-0-16",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "冬季泳池几点开放？",
+    "passage": "The community pool opens at noon in winter and at nine in summer.",
+    "answers": [
+      "noon",
+      "12:00"
+    ],
+    "evidence": [
+      "opens at noon in winter",
+      "at nine in summer"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 noon。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-16",
+    "family": "p0-exp-evidence-test-0-16",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "星期五使用了几箱花？",
+    "passage": "The city garden received six boxes of flowers and seven boxes of trees. All the flower boxes were used on Friday.",
+    "answers": [
+      "6"
+    ],
+    "evidence": [
+      "six boxes of flowers",
+      "all flower boxes used Friday"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 6。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-17",
+    "family": "p0-exp-evidence-train-0-17",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "朋友给了 Robert 什么？",
+    "passage": "Robert forgot his umbrella. A friend gave him a raincoat on the way home.",
+    "answers": [
+      "a raincoat",
+      "raincoat"
+    ],
+    "evidence": [
+      "forgot umbrella",
+      "friend gave a raincoat"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 a raincoat。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-17",
+    "family": "p0-exp-evidence-test-0-17",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "学生最后在哪里？",
+    "passage": "The class planned to visit a farm on Saturday, but the bus broke down. They stayed at school and made models instead.",
+    "answers": [
+      "at school",
+      "school"
+    ],
+    "evidence": [
+      "bus broke down",
+      "they stayed at school"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 at school。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-18",
+    "family": "p0-exp-evidence-train-0-18",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "Laura 买了多少个鸡蛋？",
+    "passage": "The shop sells eggs in boxes of six. Laura purchased three boxes.",
+    "answers": [
+      "18"
+    ],
+    "evidence": [
+      "boxes of six",
+      "purchased three boxes"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 18。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-18",
+    "family": "p0-exp-evidence-test-0-18",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "Greg 在开会前去哪里寄信？",
+    "passage": "On the way to the office, Greg stopped at the post office to send a letter. He bought fruit after the meeting.",
+    "answers": [
+      "the post office",
+      "post office"
+    ],
+    "evidence": [
+      "stopped at post office",
+      "bought fruit after meeting"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 the post office。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-19",
+    "family": "p0-exp-evidence-train-0-19",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "有多少名学生参加考试？",
+    "passage": "A small class has sixteen students. On Tuesday, three students were absent and the others took a test.",
+    "answers": [
+      "13"
+    ],
+    "evidence": [
+      "sixteen students",
+      "three absent"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 13。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-19",
+    "family": "p0-exp-evidence-test-0-19",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "下午比赛穿何种颜色？",
+    "passage": "The coach asked the team to wear white shirts for the morning game and green shirts for the afternoon game.",
+    "answers": [
+      "green"
+    ],
+    "evidence": [
+      "white for morning",
+      "green for afternoon"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 green。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-20",
+    "family": "p0-exp-evidence-train-0-20",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "巴士现在停在哪里？",
+    "passage": "The bus route changed last week. It now stops outside the hospital instead of the bank.",
+    "answers": [
+      "the hospital",
+      "hospital"
+    ],
+    "evidence": [
+      "now stops outside hospital",
+      "formerly outside bank"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 the hospital。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-20",
+    "family": "p0-exp-evidence-test-0-20",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "上周有几天下雨？",
+    "passage": "The village received rain on three days last week: Monday, Wednesday and Saturday.",
+    "answers": [
+      "3"
+    ],
+    "evidence": [
+      "rain on Monday Wednesday Saturday"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 3。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-21",
+    "family": "p0-exp-evidence-train-0-21",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "Lily 花了多少钱？",
+    "passage": "One notebook costs 5 yuan. A pack of three costs 12 yuan. Lily bought one pack.",
+    "answers": [
+      "12"
+    ],
+    "evidence": [
+      "one notebook costs 5 yuan",
+      "pack of three costs 12 yuan",
+      "she bought one pack"
+    ],
+    "required": [
+      1,
+      2
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 12。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-21",
+    "family": "p0-exp-evidence-test-0-21",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "八月的游泳课几点开始？",
+    "passage": "In July, the swimming class starts at 10:00. In August, it begins half an hour earlier.",
+    "answers": [
+      "9:30"
+    ],
+    "evidence": [
+      "July class at 10:00",
+      "August half an hour earlier"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 9:30。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-22",
+    "family": "p0-exp-evidence-train-0-22",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "模型放在哪里？",
+    "passage": "The boy kept his science model in a cupboard until the exhibition. His drawings were kept in a bag.",
+    "answers": [
+      "a cupboard",
+      "cupboard"
+    ],
+    "evidence": [
+      "model in cupboard",
+      "drawings in bag"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 a cupboard。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-22",
+    "family": "p0-exp-evidence-test-0-22",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "剩多少张椅子？",
+    "passage": "There are forty chairs in the hall. The school lent ten chairs to another class and added six new chairs afterward.",
+    "answers": [
+      "36"
+    ],
+    "evidence": [
+      "forty chairs",
+      "lent ten",
+      "added six"
+    ],
+    "required": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 36。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-23",
+    "family": "p0-exp-evidence-train-0-23",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "周几恢复营业？",
+    "passage": "The cafe was closed for three days, from Tuesday through Thursday. It reopened the following morning.",
+    "answers": [
+      "Friday"
+    ],
+    "evidence": [
+      "closed Tuesday through Thursday",
+      "reopened following morning"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 Friday。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-23",
+    "family": "p0-exp-evidence-test-0-23",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "共有几名家庭成员参加旅行？",
+    "passage": "The family bought four adult tickets and two child tickets for a trip. Only two of the adults visited the museum.",
+    "answers": [
+      "6"
+    ],
+    "evidence": [
+      "four adult and two child tickets",
+      "only two adults visited museum"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 6。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-24",
+    "family": "p0-exp-evidence-train-0-24",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "新渡轮从几号码头出发？",
+    "passage": "The new ferry departs from Pier 2. The old ferry still leaves from Pier 5.",
+    "answers": [
+      "2"
+    ],
+    "evidence": [
+      "new ferry from Pier 2",
+      "old ferry from Pier 5"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 2。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-24",
+    "family": "p0-exp-evidence-test-0-24",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "有多少个项目？",
+    "passage": "The teacher gave one project to each group. There were five groups, each with four pupils.",
+    "answers": [
+      "5"
+    ],
+    "evidence": [
+      "one project to each group",
+      "five groups, four pupils each"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 5。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-25",
+    "family": "p0-exp-evidence-train-0-25",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "一共收集了多少瓶子？",
+    "passage": "The class collected 18 plastic bottles in the morning and 12 in the afternoon. They reused five bottles for planting.",
+    "answers": [
+      "30"
+    ],
+    "evidence": [
+      "18 morning and 12 afternoon",
+      "reused five for planting"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 30。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-25",
+    "family": "p0-exp-evidence-test-0-25",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "日常课程周几结束？",
+    "passage": "The school was open on Saturday for a concert, but ordinary lessons ended on Friday.",
+    "answers": [
+      "Friday"
+    ],
+    "evidence": [
+      "Saturday concert",
+      "ordinary lessons ended Friday"
+    ],
+    "required": [
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 Friday。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-26",
+    "family": "p0-exp-evidence-train-0-26",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "还可以上几个人？",
+    "passage": "A boat can safely take eight people. Four adults and three children are already on it.",
+    "answers": [
+      "1"
+    ],
+    "evidence": [
+      "boat takes eight",
+      "four adults and three children onboard"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 1。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-26",
+    "family": "p0-exp-evidence-test-0-26",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "Mina 应该乘哪班公交？",
+    "passage": "The first bus stops at the zoo. The second goes straight to the museum. Mina needs to visit the zoo.",
+    "answers": [
+      "first",
+      "the first",
+      "the first bus"
+    ],
+    "evidence": [
+      "first bus stops at zoo",
+      "Mina needs zoo"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 first。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-27",
+    "family": "p0-exp-evidence-train-0-27",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "总共跑了多少公里？",
+    "passage": "The runner covered three kilometers before resting. After the rest she ran another two kilometers.",
+    "answers": [
+      "5"
+    ],
+    "evidence": [
+      "three kilometers before rest",
+      "another two afterward"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 5。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-27",
+    "family": "p0-exp-evidence-test-0-27",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "画画需要什么文具？",
+    "passage": "The teacher asked us to bring a pencil for the drawing and a ruler only for the next lesson.",
+    "answers": [
+      "pencil",
+      "a pencil"
+    ],
+    "evidence": [
+      "pencil for drawing",
+      "ruler next lesson"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 pencil。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-28",
+    "family": "p0-exp-evidence-train-0-28",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "有几间房目前可用？",
+    "passage": "The hotel has twenty rooms on each of its two floors. Five rooms on the first floor are being repaired.",
+    "answers": [
+      "35"
+    ],
+    "evidence": [
+      "twenty rooms on each of two floors",
+      "five being repaired"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 35。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-28",
+    "family": "p0-exp-evidence-test-0-28",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "清理工作几点结束？",
+    "passage": "The science fair ended at five. The cleanup lasted twenty minutes after it ended.",
+    "answers": [
+      "5:20"
+    ],
+    "evidence": [
+      "ended at five",
+      "cleanup twenty minutes afterward"
+    ],
+    "required": [
+      0,
+      1
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 5:20。"
+  },
+  {
+    "id": "p0-exp-evidence-train-0-29",
+    "family": "p0-exp-evidence-train-0-29",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "小队实际练习了几天？",
+    "passage": "The team practiced on Monday and Tuesday. Wednesday's practice was cancelled because of rain.",
+    "answers": [
+      "2"
+    ],
+    "evidence": [
+      "practiced Monday and Tuesday",
+      "Wednesday cancelled"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 2。"
+  },
+  {
+    "id": "p0-exp-evidence-test-0-29",
+    "family": "p0-exp-evidence-test-0-29",
+    "track": "evidence",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "证据定位"
+    ],
+    "prompt": "Rose 从哪个门进？",
+    "passage": "The ticket clerk told Rose to enter by the gate on the left. Visitors leaving the park use the right gate.",
+    "answers": [
+      "left",
+      "the left gate",
+      "left gate"
+    ],
+    "evidence": [
+      "enter by left gate",
+      "leaving use right gate"
+    ],
+    "required": [
+      0
+    ],
+    "explanation": "根据题干限定的对象、时间或条件，选中相关信息并得出 left。"
+  },
+  {
+    "id": "p0-exp-logic-train-0-31",
+    "family": "p0-exp-logic-train-0-31",
+    "track": "logic",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "转折"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "大家都想参加春游，但小雨因为受伤只能留在学校。",
+    "answers": [
+      "转折"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是转折关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-0-31",
+    "family": "p0-exp-logic-test-0-31",
+    "track": "logic",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "因果"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "雪越下越大，学校因此提前放学。",
+    "answers": [
+      "因果"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是因果关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-0-32",
+    "family": "p0-exp-logic-train-0-32",
+    "track": "logic",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "我们先检查安全带，然后才让车子发动。",
+    "answers": [
+      "时间"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是时间关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-0-32",
+    "family": "p0-exp-logic-test-0-32",
+    "track": "logic",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "条件"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "只有提交这张申请表，才能借用摄影器材。",
+    "answers": [
+      "条件"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是条件关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-0-33",
+    "family": "p0-exp-logic-train-0-33",
+    "track": "logic",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "递进"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "志愿者不仅清理了沙滩，还给游客介绍了保护海洋的方法。",
+    "answers": [
+      "递进"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是递进关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-0-33",
+    "family": "p0-exp-logic-test-0-33",
+    "track": "logic",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "让步"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "虽然没有足够的工具，大家还是修好了围栏。",
+    "answers": [
+      "让步"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是让步关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-0-34",
+    "family": "p0-exp-logic-train-0-34",
+    "track": "logic",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "转折"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "店里原本卖的是红色雨衣，今天却换成了蓝色。",
+    "answers": [
+      "转折"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是转折关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-0-34",
+    "family": "p0-exp-logic-test-0-34",
+    "track": "logic",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "因果"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "由于电池用完了，遥控器无法使用。",
+    "answers": [
+      "因果"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是因果关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-0-35",
+    "family": "p0-exp-logic-train-0-35",
+    "track": "logic",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "等公交停稳之后，大家才依次下车。",
+    "answers": [
+      "时间"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是时间关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-0-35",
+    "family": "p0-exp-logic-test-0-35",
+    "track": "logic",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "条件"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "只要天气晴朗，我们周末就去观察鸟类。",
+    "answers": [
+      "条件"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是条件关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-0-36",
+    "family": "p0-exp-logic-train-0-36",
+    "track": "logic",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "递进"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "姐姐不但会弹吉他，而且会自己写歌。",
+    "answers": [
+      "递进"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是递进关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-0-36",
+    "family": "p0-exp-logic-test-0-36",
+    "track": "logic",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "让步"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "即使山路很陡，我们也坚持到了山顶。",
+    "answers": [
+      "让步"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是让步关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-2-37",
+    "family": "p0-exp-logic-train-2-37",
+    "track": "logic",
+    "stage": 2,
+    "mode": "train",
+    "tags": [
+      "转折"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "The lake looked shallow, but it was very deep.",
+    "answers": [
+      "转折"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是转折关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-2-37",
+    "family": "p0-exp-logic-test-2-37",
+    "track": "logic",
+    "stage": 2,
+    "mode": "test",
+    "tags": [
+      "因果"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "The stairs were wet, so the children used the lift.",
+    "answers": [
+      "因果"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是因果关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-2-38",
+    "family": "p0-exp-logic-train-2-38",
+    "track": "logic",
+    "stage": 2,
+    "mode": "train",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "After the film ended, the audience stood up.",
+    "answers": [
+      "时间"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是时间关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-2-38",
+    "family": "p0-exp-logic-test-2-38",
+    "track": "logic",
+    "stage": 2,
+    "mode": "test",
+    "tags": [
+      "条件"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "If you save the document, you can work on it tomorrow.",
+    "answers": [
+      "条件"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是条件关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-2-39",
+    "family": "p0-exp-logic-train-2-39",
+    "track": "logic",
+    "stage": 2,
+    "mode": "train",
+    "tags": [
+      "递进"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "He not only cleaned the floor but also washed the windows.",
+    "answers": [
+      "递进"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是递进关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-2-39",
+    "family": "p0-exp-logic-test-2-39",
+    "track": "logic",
+    "stage": 2,
+    "mode": "test",
+    "tags": [
+      "让步"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "Although the jacket was expensive, it was not very warm.",
+    "answers": [
+      "让步"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是让步关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-2-40",
+    "family": "p0-exp-logic-train-2-40",
+    "track": "logic",
+    "stage": 2,
+    "mode": "train",
+    "tags": [
+      "转折"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "The team trained hard, yet it lost the match.",
+    "answers": [
+      "转折"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是转折关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-2-40",
+    "family": "p0-exp-logic-test-2-40",
+    "track": "logic",
+    "stage": 2,
+    "mode": "test",
+    "tags": [
+      "因果"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "Because the shop was closed, we went to another one.",
+    "answers": [
+      "因果"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是因果关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-2-41",
+    "family": "p0-exp-logic-train-2-41",
+    "track": "logic",
+    "stage": 2,
+    "mode": "train",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "I waited until the lights changed.",
+    "answers": [
+      "时间"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是时间关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-2-41",
+    "family": "p0-exp-logic-test-2-41",
+    "track": "logic",
+    "stage": 2,
+    "mode": "test",
+    "tags": [
+      "条件"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "You may leave early provided that your work is complete.",
+    "answers": [
+      "条件"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是条件关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-2-42",
+    "family": "p0-exp-logic-train-2-42",
+    "track": "logic",
+    "stage": 2,
+    "mode": "train",
+    "tags": [
+      "递进"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "She speaks two languages; moreover, she is learning a third.",
+    "answers": [
+      "递进"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是递进关系。"
+  },
+  {
+    "id": "p0-exp-logic-test-2-42",
+    "family": "p0-exp-logic-test-2-42",
+    "track": "logic",
+    "stage": 2,
+    "mode": "test",
+    "tags": [
+      "让步"
+    ],
+    "prompt": "两个部分之间是什么关系？",
+    "passage": "Even though it was cold, they continued the walk.",
+    "answers": [
+      "让步"
+    ],
+    "options": [
+      "转折",
+      "因果",
+      "时间",
+      "条件",
+      "递进",
+      "让步"
+    ],
+    "explanation": "两部分表达的是让步关系。"
+  },
+  {
+    "id": "p0-exp-logic-train-1-43",
+    "family": "p0-exp-logic-train-1-43",
+    "track": "logic",
+    "stage": 1,
+    "mode": "train",
+    "tags": [
+      "转折"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "The bus was slow, but it was comfortable.",
+    "answers": [
+      "虽然公交车慢，但很舒适。"
+    ],
+    "options": [
+      "公交车既快又舒适。",
+      "公交车因为舒适所以较慢。",
+      "虽然公交车慢，但很舒适。"
+    ],
+    "explanation": "选择保留原句转折关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-test-1-43",
+    "family": "p0-exp-logic-test-1-43",
+    "track": "logic",
+    "stage": 1,
+    "mode": "test",
+    "tags": [
+      "因果"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "Since the river was frozen, we could not use the boat.",
+    "answers": [
+      "由于河面结冰，我们不能坐船。"
+    ],
+    "options": [
+      "我们为了坐船而让河流结冰。",
+      "即使河面结冰，我们也坐了船。",
+      "由于河面结冰，我们不能坐船。"
+    ],
+    "explanation": "选择保留原句因果关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-train-1-44",
+    "family": "p0-exp-logic-train-1-44",
+    "track": "logic",
+    "stage": 1,
+    "mode": "train",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "Before you open the box, check the name on it.",
+    "answers": [
+      "开箱前先检查箱上的名字。"
+    ],
+    "options": [
+      "开箱前先检查箱上的名字。",
+      "不必检查名字就可以开箱。",
+      "开箱后再检查名字。"
+    ],
+    "explanation": "选择保留原句时间关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-test-1-44",
+    "family": "p0-exp-logic-test-1-44",
+    "track": "logic",
+    "stage": 1,
+    "mode": "test",
+    "tags": [
+      "条件"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "We can have a picnic if the weather stays fine.",
+    "answers": [
+      "如果天气继续晴朗，我们可以野餐。"
+    ],
+    "options": [
+      "因为我们野餐所以天气变晴。",
+      "如果天气继续晴朗，我们可以野餐。",
+      "只有下雨才可以野餐。"
+    ],
+    "explanation": "选择保留原句条件关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-train-1-45",
+    "family": "p0-exp-logic-train-1-45",
+    "track": "logic",
+    "stage": 1,
+    "mode": "train",
+    "tags": [
+      "递进"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "He helped his father and also looked after his little brother.",
+    "answers": [
+      "他帮助父亲，还照顾了弟弟。"
+    ],
+    "options": [
+      "他只帮助父亲，没有照顾弟弟。",
+      "他照顾弟弟是为了让父亲休息。",
+      "他帮助父亲，还照顾了弟弟。"
+    ],
+    "explanation": "选择保留原句递进关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-test-1-45",
+    "family": "p0-exp-logic-test-1-45",
+    "track": "logic",
+    "stage": 1,
+    "mode": "test",
+    "tags": [
+      "让步"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "Although the road was long, we enjoyed the walk.",
+    "answers": [
+      "尽管路很远，我们还是喜欢这次步行。"
+    ],
+    "options": [
+      "尽管路很远，我们还是喜欢这次步行。",
+      "因为路很远，我们不喜欢这次步行。",
+      "路不远，所以我们喜欢步行。"
+    ],
+    "explanation": "选择保留原句让步关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-train-1-46",
+    "family": "p0-exp-logic-train-1-46",
+    "track": "logic",
+    "stage": 1,
+    "mode": "train",
+    "tags": [
+      "转折"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "The room was small, yet it had three large windows.",
+    "answers": [
+      "房间虽小，却有三扇大窗。"
+    ],
+    "options": [
+      "房间虽小，却有三扇大窗。",
+      "因为房间小所以没有窗。",
+      "房间很大，有三扇小窗。"
+    ],
+    "explanation": "选择保留原句转折关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-test-1-46",
+    "family": "p0-exp-logic-test-1-46",
+    "track": "logic",
+    "stage": 1,
+    "mode": "test",
+    "tags": [
+      "因果"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "The party ended early because the guests were tired.",
+    "answers": [
+      "客人累了，所以聚会提早结束。"
+    ],
+    "options": [
+      "客人虽然累了，聚会继续。",
+      "客人累了，所以聚会提早结束。",
+      "聚会结束后客人才累。"
+    ],
+    "explanation": "选择保留原句因果关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-train-1-47",
+    "family": "p0-exp-logic-train-1-47",
+    "track": "logic",
+    "stage": 1,
+    "mode": "train",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "As soon as the bell rang, the children left their seats.",
+    "answers": [
+      "铃一响孩子们就离开座位。"
+    ],
+    "options": [
+      "铃没响，孩子们一直坐着。",
+      "孩子们先离开，然后铃才响。",
+      "铃一响孩子们就离开座位。"
+    ],
+    "explanation": "选择保留原句时间关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-test-1-47",
+    "family": "p0-exp-logic-test-1-47",
+    "track": "logic",
+    "stage": 1,
+    "mode": "test",
+    "tags": [
+      "条件"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "Unless you return the key, we cannot lock the room.",
+    "answers": [
+      "如果你不归还钥匙，我们就无法锁门。"
+    ],
+    "options": [
+      "只要不归还钥匙，我们就能锁门。",
+      "如果你不归还钥匙，我们就无法锁门。",
+      "因为我们锁了门，所以你归还钥匙。"
+    ],
+    "explanation": "选择保留原句条件关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-train-1-48",
+    "family": "p0-exp-logic-train-1-48",
+    "track": "logic",
+    "stage": 1,
+    "mode": "train",
+    "tags": [
+      "递进"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "The museum offers tours as well as workshops.",
+    "answers": [
+      "博物馆既提供导览，也提供工作坊。"
+    ],
+    "options": [
+      "博物馆既提供导览，也提供工作坊。",
+      "博物馆只有导览，没有工作坊。",
+      "博物馆的工作坊替代了所有导览。"
+    ],
+    "explanation": "选择保留原句递进关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-test-1-48",
+    "family": "p0-exp-logic-test-1-48",
+    "track": "logic",
+    "stage": 1,
+    "mode": "test",
+    "tags": [
+      "让步"
+    ],
+    "prompt": "选出准确的中文句意。",
+    "passage": "Even if I am busy, I will call you tonight.",
+    "answers": [
+      "即使我很忙，今晚也会给你打电话。"
+    ],
+    "options": [
+      "只有不忙才打电话。",
+      "因为很忙，所以今晚不会打电话。",
+      "即使我很忙，今晚也会给你打电话。"
+    ],
+    "explanation": "选择保留原句让步关系的译文。"
+  },
+  {
+    "id": "p0-exp-logic-train-3-49",
+    "family": "p0-exp-logic-train-3-49",
+    "track": "logic",
+    "stage": 3,
+    "mode": "train",
+    "tags": [
+      "因果"
+    ],
+    "prompt": "填写明确表达因果的英语连接词。",
+    "passage": "The library was quiet, ____ I could concentrate on my work.",
+    "answers": [
+      "so"
+    ],
+    "explanation": "此处需表达因果关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-3-49",
+    "family": "p0-exp-logic-test-3-49",
+    "track": "logic",
+    "stage": 3,
+    "mode": "test",
+    "tags": [
+      "因果"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "I cannot lend you my ruler ____ I need it for class.",
+    "answers": [
+      "because",
+      "as",
+      "since"
+    ],
+    "explanation": "此处需表达因果关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-train-3-50",
+    "family": "p0-exp-logic-train-3-50",
+    "track": "logic",
+    "stage": 3,
+    "mode": "train",
+    "tags": [
+      "转折"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "The bag looked old, ____ it was still strong.",
+    "answers": [
+      "but",
+      "yet"
+    ],
+    "explanation": "此处需表达转折关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-3-50",
+    "family": "p0-exp-logic-test-3-50",
+    "track": "logic",
+    "stage": 3,
+    "mode": "test",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "We will begin the game ____ everyone is ready.",
+    "answers": [
+      "when",
+      "once",
+      "after"
+    ],
+    "explanation": "此处需表达时间关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-train-3-51",
+    "family": "p0-exp-logic-train-3-51",
+    "track": "logic",
+    "stage": 3,
+    "mode": "train",
+    "tags": [
+      "条件"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "Please call me ____ you need any help.",
+    "answers": [
+      "if",
+      "when"
+    ],
+    "explanation": "此处需表达条件关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-3-51",
+    "family": "p0-exp-logic-test-3-51",
+    "track": "logic",
+    "stage": 3,
+    "mode": "test",
+    "tags": [
+      "让步"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "____ the water was cold, the swimmer entered the pool.",
+    "answers": [
+      "although",
+      "though",
+      "even though"
+    ],
+    "explanation": "此处需表达让步关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-train-3-52",
+    "family": "p0-exp-logic-train-3-52",
+    "track": "logic",
+    "stage": 3,
+    "mode": "train",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "She waited at the gate ____ her mother arrived.",
+    "answers": [
+      "until",
+      "till"
+    ],
+    "explanation": "此处需表达时间关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-3-52",
+    "family": "p0-exp-logic-test-3-52",
+    "track": "logic",
+    "stage": 3,
+    "mode": "test",
+    "tags": [
+      "递进"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "He was not only a good runner ____ also a talented musician.",
+    "answers": [
+      "but"
+    ],
+    "explanation": "此处需表达递进关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-train-3-53",
+    "family": "p0-exp-logic-train-3-53",
+    "track": "logic",
+    "stage": 3,
+    "mode": "train",
+    "tags": [
+      "因果"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "The guide spoke slowly ____ the children could understand.",
+    "answers": [
+      "so that"
+    ],
+    "explanation": "此处需表达因果关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-3-53",
+    "family": "p0-exp-logic-test-3-53",
+    "track": "logic",
+    "stage": 3,
+    "mode": "test",
+    "tags": [
+      "条件"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "____ you follow this map, you will find the station.",
+    "answers": [
+      "if"
+    ],
+    "explanation": "此处需表达条件关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-train-3-54",
+    "family": "p0-exp-logic-train-3-54",
+    "track": "logic",
+    "stage": 3,
+    "mode": "train",
+    "tags": [
+      "转折"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "It was raining heavily, ____ the match went on.",
+    "answers": [
+      "but",
+      "yet"
+    ],
+    "explanation": "此处需表达转折关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-3-54",
+    "family": "p0-exp-logic-test-3-54",
+    "track": "logic",
+    "stage": 3,
+    "mode": "test",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "The lights were turned off ____ everyone left the room.",
+    "answers": [
+      "after",
+      "when",
+      "once"
+    ],
+    "explanation": "此处需表达时间关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-train-4-55",
+    "family": "p0-exp-logic-train-4-55",
+    "track": "logic",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "The children were tired after the long journey. They found a restaurant, ____ ate a hot meal. They were ready to continue an hour later.",
+    "answers": [
+      "and",
+      "then"
+    ],
+    "explanation": "此处需表达时间关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-4-55",
+    "family": "p0-exp-logic-test-4-55",
+    "track": "logic",
+    "stage": 4,
+    "mode": "test",
+    "tags": [
+      "转折"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "The first group had ten minutes to find the answer. They checked every clue, ____ they still could not solve the final puzzle. The teacher gave them a hint.",
+    "answers": [
+      "but",
+      "yet"
+    ],
+    "explanation": "此处需表达转折关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-train-4-56",
+    "family": "p0-exp-logic-train-4-56",
+    "track": "logic",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "因果"
+    ],
+    "prompt": "填写明确表达因果的英语连接词。",
+    "passage": "The classroom was very cold. The heater had stopped working, ____ the teacher moved the class to a warmer room. Students continued their work there.",
+    "answers": [
+      "so"
+    ],
+    "explanation": "此处需表达因果关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-4-56",
+    "family": "p0-exp-logic-test-4-56",
+    "track": "logic",
+    "stage": 4,
+    "mode": "test",
+    "tags": [
+      "让步"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "A new walking path opened this summer. ____ the hill was steep, many older people used the path because it had resting places.",
+    "answers": [
+      "although",
+      "though",
+      "even though"
+    ],
+    "explanation": "此处需表达让步关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-train-4-57",
+    "family": "p0-exp-logic-train-4-57",
+    "track": "logic",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "条件"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "There is a clear sign near the entrance. Visitors can enter ____ they show their tickets. Everyone must keep their ticket until they leave.",
+    "answers": [
+      "if",
+      "when",
+      "once"
+    ],
+    "explanation": "此处需表达条件关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-4-57",
+    "family": "p0-exp-logic-test-4-57",
+    "track": "logic",
+    "stage": 4,
+    "mode": "test",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "First, the children made a plan. ____ they collected the materials, they started building their model. It was ready by noon.",
+    "answers": [
+      "after",
+      "once",
+      "when"
+    ],
+    "explanation": "此处需表达时间关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-train-4-58",
+    "family": "p0-exp-logic-train-4-58",
+    "track": "logic",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "递进"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "The club organized a reading event. Students not only read stories ____ also performed short plays based on them. The event attracted many families.",
+    "answers": [
+      "but"
+    ],
+    "explanation": "此处需表达递进关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-4-58",
+    "family": "p0-exp-logic-test-4-58",
+    "track": "logic",
+    "stage": 4,
+    "mode": "test",
+    "tags": [
+      "让步"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "A local farmer invited the group to visit his farm. ____ it rained heavily, the visitors still learned a great deal about growing vegetables.",
+    "answers": [
+      "although",
+      "though",
+      "even though"
+    ],
+    "explanation": "此处需表达让步关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-train-4-59",
+    "family": "p0-exp-logic-train-4-59",
+    "track": "logic",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "因果"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "The old bus was no longer safe. The school bought a new one ____ students could travel safely. Parents welcomed the decision.",
+    "answers": [
+      "so that"
+    ],
+    "explanation": "此处需表达因果关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-4-59",
+    "family": "p0-exp-logic-test-4-59",
+    "track": "logic",
+    "stage": 4,
+    "mode": "test",
+    "tags": [
+      "转折"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "Jason wanted to buy a book for his sister. He looked in two shops, ____ neither shop had the book. Finally he ordered it online.",
+    "answers": [
+      "but",
+      "yet"
+    ],
+    "explanation": "此处需表达转折关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-train-4-60",
+    "family": "p0-exp-logic-train-4-60",
+    "track": "logic",
+    "stage": 4,
+    "mode": "train",
+    "tags": [
+      "条件"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "The village needs volunteers to plant trees. ____ you have some time this Saturday, you can join the team. Tools and gloves will be provided.",
+    "answers": [
+      "if"
+    ],
+    "explanation": "此处需表达条件关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-logic-test-4-60",
+    "family": "p0-exp-logic-test-4-60",
+    "track": "logic",
+    "stage": 4,
+    "mode": "test",
+    "tags": [
+      "时间"
+    ],
+    "prompt": "在横线上填入恰当的英语连接词或短语。",
+    "passage": "The children gathered for a science demonstration. They waited quietly ____ the teacher had finished setting up the equipment. Only then did they begin the experiment.",
+    "answers": [
+      "until",
+      "till"
+    ],
+    "explanation": "此处需表达时间关系，同时符合句法结构。"
+  },
+  {
+    "id": "p0-exp-listening-train-0-28",
+    "family": "p0-exp-listening-train-0-28",
+    "track": "listening",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "apple",
+    "answers": [
+      "apple"
+    ],
+    "explanation": "apple 表示苹果。"
+  },
+  {
+    "id": "p0-exp-listening-test-0-27",
+    "family": "p0-exp-listening-test-0-27",
+    "track": "listening",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "basket",
+    "answers": [
+      "basket"
+    ],
+    "explanation": "basket 表示篮子。"
+  },
+  {
+    "id": "p0-exp-listening-train-0-29",
+    "family": "p0-exp-listening-train-0-29",
+    "track": "listening",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "bridge",
+    "answers": [
+      "bridge"
+    ],
+    "explanation": "bridge 表示桥。"
+  },
+  {
+    "id": "p0-exp-listening-test-0-28",
+    "family": "p0-exp-listening-test-0-28",
+    "track": "listening",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "candle",
+    "answers": [
+      "candle"
+    ],
+    "explanation": "candle 表示蜡烛。"
+  },
+  {
+    "id": "p0-exp-listening-train-0-30",
+    "family": "p0-exp-listening-train-0-30",
+    "track": "listening",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "carpet",
+    "answers": [
+      "carpet"
+    ],
+    "explanation": "carpet 表示地毯。"
+  },
+  {
+    "id": "p0-exp-listening-test-0-29",
+    "family": "p0-exp-listening-test-0-29",
+    "track": "listening",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "forest",
+    "answers": [
+      "forest"
+    ],
+    "explanation": "forest 表示森林。"
+  },
+  {
+    "id": "p0-exp-listening-train-0-31",
+    "family": "p0-exp-listening-train-0-31",
+    "track": "listening",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "jacket",
+    "answers": [
+      "jacket"
+    ],
+    "explanation": "jacket 表示夹克。"
+  },
+  {
+    "id": "p0-exp-listening-test-0-30",
+    "family": "p0-exp-listening-test-0-30",
+    "track": "listening",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "pocket",
+    "answers": [
+      "pocket"
+    ],
+    "explanation": "pocket 表示口袋。"
+  },
+  {
+    "id": "p0-exp-listening-train-0-32",
+    "family": "p0-exp-listening-train-0-32",
+    "track": "listening",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "bottle",
+    "answers": [
+      "bottle"
+    ],
+    "explanation": "bottle 表示瓶子。"
+  },
+  {
+    "id": "p0-exp-listening-test-0-31",
+    "family": "p0-exp-listening-test-0-31",
+    "track": "listening",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "ticket",
+    "answers": [
+      "ticket"
+    ],
+    "explanation": "ticket 表示票。"
+  },
+  {
+    "id": "p0-exp-listening-train-0-33",
+    "family": "p0-exp-listening-train-0-33",
+    "track": "listening",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "station",
+    "answers": [
+      "station"
+    ],
+    "explanation": "station 表示车站。"
+  },
+  {
+    "id": "p0-exp-listening-test-0-32",
+    "family": "p0-exp-listening-test-0-32",
+    "track": "listening",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "village",
+    "answers": [
+      "village"
+    ],
+    "explanation": "village 表示村庄。"
+  },
+  {
+    "id": "p0-exp-listening-train-0-34",
+    "family": "p0-exp-listening-train-0-34",
+    "track": "listening",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "arrive",
+    "answers": [
+      "arrive"
+    ],
+    "explanation": "arrive 表示到达。"
+  },
+  {
+    "id": "p0-exp-listening-test-0-33",
+    "family": "p0-exp-listening-test-0-33",
+    "track": "listening",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "repair",
+    "answers": [
+      "repair"
+    ],
+    "explanation": "repair 表示修理。"
+  },
+  {
+    "id": "p0-exp-listening-train-0-35",
+    "family": "p0-exp-listening-train-0-35",
+    "track": "listening",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "weather",
+    "answers": [
+      "weather"
+    ],
+    "explanation": "weather 表示天气。"
+  },
+  {
+    "id": "p0-exp-listening-test-0-34",
+    "family": "p0-exp-listening-test-0-34",
+    "track": "listening",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "garden",
+    "answers": [
+      "garden"
+    ],
+    "explanation": "garden 表示花园。"
+  },
+  {
+    "id": "p0-exp-listening-train-0-36",
+    "family": "p0-exp-listening-train-0-36",
+    "track": "listening",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "market",
+    "answers": [
+      "market"
+    ],
+    "explanation": "market 表示市场。"
+  },
+  {
+    "id": "p0-exp-listening-test-0-35",
+    "family": "p0-exp-listening-test-0-35",
+    "track": "listening",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "window",
+    "answers": [
+      "window"
+    ],
+    "explanation": "window 表示窗户。"
+  },
+  {
+    "id": "p0-exp-listening-train-0-37",
+    "family": "p0-exp-listening-train-0-37",
+    "track": "listening",
+    "stage": 0,
+    "mode": "train",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "teacher",
+    "answers": [
+      "teacher"
+    ],
+    "explanation": "teacher 表示老师。"
+  },
+  {
+    "id": "p0-exp-listening-test-0-36",
+    "family": "p0-exp-listening-test-0-36",
+    "track": "listening",
+    "stage": 0,
+    "mode": "test",
+    "tags": [
+      "单词听写"
+    ],
+    "prompt": "听单词并写出拼写。",
+    "audio": "letter",
+    "answers": [
+      "letter"
+    ],
+    "explanation": "letter 表示信件。"
+  },
+  {
+    "id": "p0-exp-listening-train-1-38",
+    "family": "p0-exp-listening-train-1-38",
+    "track": "listening",
+    "stage": 1,
+    "mode": "train",
+    "tags": [
+      "句子选择"
+    ],
+    "prompt": "选择听到的句子所表达的意思。",
+    "audio": "Lucy left her keys on the kitchen table.",
+    "answers": [
+      "Lucy 把钥匙放在厨房桌上。"
+    ],
+    "options": [
+      "Lucy 把钱包放在厨房。",
+      "Lucy 把钥匙放在厨房桌上。",
+      "Lucy 把钥匙放在卧室。"
+    ],
+    "explanation": "听清人物、动作、地点和其他限定信息，正确意思为：Lucy 把钥匙放在厨房桌上。"
+  },
+  {
+    "id": "p0-exp-listening-test-1-37",
+    "family": "p0-exp-listening-test-1-37",
+    "track": "listening",
+    "stage": 1,
+    "mode": "test",
+    "tags": [
+      "句子选择"
+    ],
+    "prompt": "选择听到的句子所表达的意思。",
+    "audio": "The bus to the lake leaves at half past eight.",
+    "answers": [
+      "去湖边的巴士八点半出发。"
+    ],
+    "options": [
+      "去湖边的巴士九点半出发。",
+      "去湖边的巴士八点半出发。",
+      "去湖边的火车八点半出发。"
+    ],
+    "explanation": "听清人物、动作、地点和其他限定信息，正确意思为：去湖边的巴士八点半出发。"
+  },
+  {
+    "id": "p0-exp-listening-train-1-39",
+    "family": "p0-exp-listening-train-1-39",
+    "track": "listening",
+    "stage": 1,
+    "mode": "train",
+    "tags": [
+      "句子选择"
+    ],
+    "prompt": "选择听到的句子所表达的意思。",
+    "audio": "Jack's sister bought two oranges at the market.",
+    "answers": [
+      "Jack 的姐姐在市场买了两个橙子。"
+    ],
+    "options": [
+      "Jack 的姐姐在市场买了两个橙子。",
+      "Jack 的弟弟买了两个苹果。",
+      "Jack 的姐姐买了三个橙子。"
+    ],
+    "explanation": "听清人物、动作、地点和其他限定信息，正确意思为：Jack 的姐姐在市场买了两个橙子。"
+  },
+  {
+    "id": "p0-exp-listening-test-1-38",
+    "family": "p0-exp-listening-test-1-38",
+    "track": "listening",
+    "stage": 1,
+    "mode": "test",
+    "tags": [
+      "句子选择"
+    ],
+    "prompt": "选择听到的句子所表达的意思。",
+    "audio": "The swimming pool is closed on Tuesday.",
+    "answers": [
+      "游泳池周二关闭。"
+    ],
+    "options": [
+      "游泳池周四关闭。",
+      "图书馆周二关闭。",
+      "游泳池周二关闭。"
+    ],
+    "explanation": "听清人物、动作、地点和其他限定信息，正确意思为：游泳池周二关闭。"
+  },
+  {
+    "id": "p0-exp-listening-train-1-40",
+    "family": "p0-exp-listening-train-1-40",
+    "track": "listening",
+    "stage": 1,
+    "mode": "train",
+    "tags": [
+      "句子选择"
+    ],
+    "prompt": "选择听到的句子所表达的意思。",
+    "audio": "Our group will meet beside the library entrance.",
+    "answers": [
+      "我们小组在图书馆入口旁集合。"
+    ],
+    "options": [
+      "我们小组在体育馆门口集合。",
+      "我们小组在公园里集合。",
+      "我们小组在图书馆入口旁集合。"
+    ],
+    "explanation": "听清人物、动作、地点和其他限定信息，正确意思为：我们小组在图书馆入口旁集合。"
+  },
+  {
+    "id": "p0-exp-listening-test-1-39",
+    "family": "p0-exp-listening-test-1-39",
+    "track": "listening",
+    "stage": 1,
+    "mode": "test",
+    "tags": [
+      "句子选择"
+    ],
+    "prompt": "选择听到的句子所表达的意思。",
+    "audio": "The shop is offering a free cup with every bag of tea.",
+    "answers": [
+      "商店每卖一袋茶赠送一个杯子。"
+    ],
+    "options": [
+      "商店免费提供每袋茶。",
+      "商店每卖一杯茶赠送一袋糖。",
+      "商店每卖一袋茶赠送一个杯子。"
+    ],
+    "explanation": "听清人物、动作、地点和其他限定信息，正确意思为：商店每卖一袋茶赠送一个杯子。"
+  },
+  {
+    "id": "p0-exp-listening-train-1-41",
+    "family": "p0-exp-listening-train-1-41",
+    "track": "listening",
+    "stage": 1,
+    "mode": "train",
+    "tags": [
+      "句子选择"
+    ],
+    "prompt": "选择听到的句子所表达的意思。",
+    "audio": "Please bring a notebook instead of a textbook.",
+    "answers": [
+      "请带笔记本，不用带课本。"
+    ],
+    "options": [
+      "请同时带笔记本和课本。",
+      "请带笔记本，不用带课本。",
+      "请带课本，不用带笔记本。"
+    ],
+    "explanation": "听清人物、动作、地点和其他限定信息，正确意思为：请带笔记本，不用带课本。"
+  },
+  {
+    "id": "p0-exp-listening-test-1-40",
+    "family": "p0-exp-listening-test-1-40",
+    "track": "listening",
+    "stage": 1,
+    "mode": "test",
+    "tags": [
+      "句子选择"
+    ],
+    "prompt": "选择听到的句子所表达的意思。",
+    "audio": "The film finishes fifteen minutes before the last train.",
+    "answers": [
+      "电影在末班火车出发前十五分钟结束。"
+    ],
+    "options": [
+      "电影十五分钟后开始。",
+      "电影在末班火车出发后十五分钟结束。",
+      "电影在末班火车出发前十五分钟结束。"
+    ],
+    "explanation": "听清人物、动作、地点和其他限定信息，正确意思为：电影在末班火车出发前十五分钟结束。"
+  },
+  {
+    "id": "p0-exp-listening-train-1-42",
+    "family": "p0-exp-listening-train-1-42",
+    "track": "listening",
+    "stage": 1,
+    "mode": "train",
+    "tags": [
+      "句子选择"
+    ],
+    "prompt": "选择听到的句子所表达的意思。",
+    "audio": "The red bicycle belongs to my neighbor.",
+    "answers": [
+      "红色自行车是我邻居的。"
+    ],
+    "options": [
+      "蓝色自行车是我邻居的。",
+      "红色自行车是我的。",
+      "红色自行车是我邻居的。"
+    ],
+    "explanation": "听清人物、动作、地点和其他限定信息，正确意思为：红色自行车是我邻居的。"
+  },
+  {
+    "id": "p0-exp-listening-test-1-41",
+    "family": "p0-exp-listening-test-1-41",
+    "track": "listening",
+    "stage": 1,
+    "mode": "test",
+    "tags": [
+      "句子选择"
+    ],
+    "prompt": "选择听到的句子所表达的意思。",
+    "audio": "The farmer planted carrots behind the small greenhouse.",
+    "answers": [
+      "农民在小温室后面种了胡萝卜。"
+    ],
+    "options": [
+      "农民在大温室里种了胡萝卜。",
+      "农民在小温室前种了白菜。",
+      "农民在小温室后面种了胡萝卜。"
+    ],
+    "explanation": "听清人物、动作、地点和其他限定信息，正确意思为：农民在小温室后面种了胡萝卜。"
+  },
+  {
+    "id": "p0-exp-listening-micro-1",
+    "family": "p0-exp-listening-micro-1",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "listeningVariant": "L2-A",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Thursday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "The school choir will rehearse in the music room on Thursday.",
+      "Everyone should arrive at a quarter to four.",
+      "Remember to bring your music folder."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Thursday"
+        ],
+        "explanation": "第一句指出星期为 Thursday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "3:45",
+          "a quarter to four"
+        ],
+        "time": true,
+        "explanation": "a quarter to four 表示 3:45。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "music folder",
+          "a music folder"
+        ],
+        "explanation": "第三句要求带 music folder。"
+      }
+    ],
+    "audio": "The school choir will rehearse in the music room on Thursday. Everyone should arrive at a quarter to four. Remember to bring your music folder."
+  },
+  {
+    "id": "p0-exp-listening-micro-2",
+    "family": "p0-exp-listening-micro-2",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "listeningVariant": "L2-B",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Wednesday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "On Wednesday, the science club is building small boats.",
+      "Meet at the workshop at half past two.",
+      "Each student needs to bring a plastic bottle."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Wednesday"
+        ],
+        "explanation": "第一句指出星期为 Wednesday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "2:30",
+          "half past two"
+        ],
+        "time": true,
+        "explanation": "half past two 表示 2:30。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "plastic bottle",
+          "a plastic bottle"
+        ],
+        "explanation": "第三句要求带 plastic bottle。"
+      }
+    ],
+    "audio": "On Wednesday, the science club is building small boats. Meet at the workshop at half past two. Each student needs to bring a plastic bottle."
+  },
+  {
+    "id": "p0-exp-listening-micro-3",
+    "family": "p0-exp-listening-micro-3",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "listeningVariant": "L2-A",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Friday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "Our school will hold a shadow puppet show on Friday.",
+      "The performers should reach the hall by ten to five.",
+      "You must bring a flashlight for the last scene."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Friday"
+        ],
+        "explanation": "第一句指出星期为 Friday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "4:50",
+          "ten to five"
+        ],
+        "time": true,
+        "explanation": "ten to five 表示 4:50。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "flashlight",
+          "a flashlight"
+        ],
+        "explanation": "第三句要求带 flashlight。"
+      }
+    ],
+    "audio": "Our school will hold a shadow puppet show on Friday. The performers should reach the hall by ten to five. You must bring a flashlight for the last scene."
+  },
+  {
+    "id": "p0-exp-listening-micro-4",
+    "family": "p0-exp-listening-micro-4",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "listeningVariant": "L2-B",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Tuesday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "The cooking club is learning to make soup on Tuesday.",
+      "The lesson will start at five past four in the kitchen.",
+      "Please take a clean apron with you."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Tuesday"
+        ],
+        "explanation": "第一句指出星期为 Tuesday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "4:05",
+          "five past four"
+        ],
+        "time": true,
+        "explanation": "five past four 表示 4:05。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "apron",
+          "an apron"
+        ],
+        "explanation": "第三句要求带 apron。"
+      }
+    ],
+    "audio": "The cooking club is learning to make soup on Tuesday. The lesson will start at five past four in the kitchen. Please take a clean apron with you."
+  },
+  {
+    "id": "p0-exp-listening-micro-5",
+    "family": "p0-exp-listening-micro-5",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "listeningVariant": "L2-A",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Sunday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "We are organizing a birdwatching walk on Sunday.",
+      "The group will leave the visitor centre at seven forty.",
+      "You should bring a pair of binoculars."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Sunday"
+        ],
+        "explanation": "第一句指出星期为 Sunday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "7:40",
+          "seven forty"
+        ],
+        "time": true,
+        "explanation": "seven forty 表示 7:40。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "binoculars",
+          "a pair of binoculars"
+        ],
+        "explanation": "第三句要求带 binoculars。"
+      }
+    ],
+    "audio": "We are organizing a birdwatching walk on Sunday. The group will leave the visitor centre at seven forty. You should bring a pair of binoculars."
+  },
+  {
+    "id": "p0-exp-listening-micro-6",
+    "family": "p0-exp-listening-micro-6",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "listeningVariant": "L2-B",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Monday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "The film society will discuss a documentary on Monday.",
+      "We will gather in the library at twelve fifteen.",
+      "Please bring a pencil for the worksheet."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Monday"
+        ],
+        "explanation": "第一句指出星期为 Monday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "12:15",
+          "twelve fifteen"
+        ],
+        "time": true,
+        "explanation": "twelve fifteen 表示 12:15。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "pencil",
+          "a pencil"
+        ],
+        "explanation": "第三句要求带 pencil。"
+      }
+    ],
+    "audio": "The film society will discuss a documentary on Monday. We will gather in the library at twelve fifteen. Please bring a pencil for the worksheet."
+  },
+  {
+    "id": "p0-exp-listening-micro-7",
+    "family": "p0-exp-listening-micro-7",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "listeningVariant": "L2-A",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Saturday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "A pottery lesson is available on Saturday for ten pupils.",
+      "Come to the art studio at twenty-five past ten.",
+      "Bring a small towel to clean your hands."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Saturday"
+        ],
+        "explanation": "第一句指出星期为 Saturday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "10:25",
+          "twenty-five past ten"
+        ],
+        "time": true,
+        "explanation": "twenty-five past ten 表示 10:25。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "towel",
+          "a towel"
+        ],
+        "explanation": "第三句要求带 towel。"
+      }
+    ],
+    "audio": "A pottery lesson is available on Saturday for ten pupils. Come to the art studio at twenty-five past ten. Bring a small towel to clean your hands."
+  },
+  {
+    "id": "p0-exp-listening-micro-8",
+    "family": "p0-exp-listening-micro-8",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "listeningVariant": "L2-B",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Thursday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "The gardening group plans to plant herbs on Thursday.",
+      "Work will begin at a quarter past three next to the greenhouse.",
+      "Every member should bring a pair of gloves."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Thursday"
+        ],
+        "explanation": "第一句指出星期为 Thursday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "3:15",
+          "a quarter past three"
+        ],
+        "time": true,
+        "explanation": "a quarter past three 表示 3:15。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "gloves",
+          "a pair of gloves"
+        ],
+        "explanation": "第三句要求带 gloves。"
+      }
+    ],
+    "audio": "The gardening group plans to plant herbs on Thursday. Work will begin at a quarter past three next to the greenhouse. Every member should bring a pair of gloves."
+  },
+  {
+    "id": "p0-exp-listening-micro-9",
+    "family": "p0-exp-listening-micro-9",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "listeningVariant": "L2-A",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Wednesday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "The school photography trip is taking place on Wednesday.",
+      "We will leave from the main gate at eight thirty-five.",
+      "Please bring a camera to record the visit."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Wednesday"
+        ],
+        "explanation": "第一句指出星期为 Wednesday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "8:35",
+          "eight thirty-five"
+        ],
+        "time": true,
+        "explanation": "eight thirty-five 表示 8:35。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "camera",
+          "a camera"
+        ],
+        "explanation": "第三句要求带 camera。"
+      }
+    ],
+    "audio": "The school photography trip is taking place on Wednesday. We will leave from the main gate at eight thirty-five. Please bring a camera to record the visit."
+  },
+  {
+    "id": "p0-exp-listening-micro-10",
+    "family": "p0-exp-listening-micro-10",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "listeningVariant": "L2-B",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Friday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "There is a chess practice session on Friday.",
+      "Players should be in Room Eight by twenty to four.",
+      "Each player must bring a chess clock."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Friday"
+        ],
+        "explanation": "第一句指出星期为 Friday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "3:40",
+          "twenty to four"
+        ],
+        "time": true,
+        "explanation": "twenty to four 表示 3:40。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "chess clock",
+          "a chess clock"
+        ],
+        "explanation": "第三句要求带 chess clock。"
+      }
+    ],
+    "audio": "There is a chess practice session on Friday. Players should be in Room Eight by twenty to four. Each player must bring a chess clock."
+  },
+  {
+    "id": "p0-exp-listening-micro-11",
+    "family": "p0-exp-listening-micro-11",
+    "track": "listening",
+    "stage": 3,
+    "mode": "train",
+    "listeningVariant": "L2-A",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Monday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "The community centre will teach a first aid class on Monday.",
+      "The class begins at half past six in the evening.",
+      "Take a notebook to record the important steps."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Monday"
+        ],
+        "explanation": "第一句指出星期为 Monday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "6:30",
+          "half past six"
+        ],
+        "time": true,
+        "explanation": "half past six 表示 6:30。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "notebook",
+          "a notebook"
+        ],
+        "explanation": "第三句要求带 notebook。"
+      }
+    ],
+    "audio": "The community centre will teach a first aid class on Monday. The class begins at half past six in the evening. Take a notebook to record the important steps."
+  },
+  {
+    "id": "p0-exp-listening-micro-12",
+    "family": "p0-exp-listening-micro-12",
+    "track": "listening",
+    "stage": 3,
+    "mode": "test",
+    "listeningVariant": "L2-B",
+    "tags": [
+      "微语篇信息填空",
+      "星期",
+      "时间",
+      "物品"
+    ],
+    "prompt": "听录音，按顺序填表，每空只写所问的信息。",
+    "answers": [
+      "Tuesday"
+    ],
+    "explanation": "逐句核对星期、集合时间和所需物品。",
+    "sentences": [
+      "The school is arranging a cycling safety course on Tuesday.",
+      "It starts at ten past eleven beside the sports field.",
+      "Everyone should bring a helmet for the practice."
+    ],
+    "fields": [
+      {
+        "label": "Day",
+        "category": "星期",
+        "answers": [
+          "Tuesday"
+        ],
+        "explanation": "第一句指出星期为 Tuesday。"
+      },
+      {
+        "label": "Time",
+        "category": "时间",
+        "answers": [
+          "11:10",
+          "ten past eleven"
+        ],
+        "time": true,
+        "explanation": "ten past eleven 表示 11:10。"
+      },
+      {
+        "label": "Bring",
+        "category": "物品",
+        "answers": [
+          "helmet",
+          "a helmet"
+        ],
+        "explanation": "第三句要求带 helmet。"
+      }
+    ],
+    "audio": "The school is arranging a cycling safety course on Tuesday. It starts at ten past eleven beside the sports field. Everyone should bring a helmet for the practice."
   }
 ]
