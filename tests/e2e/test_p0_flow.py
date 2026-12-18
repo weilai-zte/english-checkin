@@ -68,9 +68,33 @@ def finish_foundation(page, *, refresh=False, started=False):
     expect(page.locator("#p0-foundation-section")).to_be_visible()
 
 
+def test_daily_answer_count_updates_when_specialty_is_selected(isolated_page, static_site):
+    page = isolated_page
+    enter(page, static_site, route="p0")
+    summary = page.locator("#p0-selected-answers")
+    expect(summary).to_have_text("每日目标 20 道 · 已选 20 道")
+    listening = page.locator('input[name=weak][value=listening]')
+    expect(listening).to_be_checked()
+    label = listening.locator("..").inner_text()
+    listening_units = int(re.search(r"(\d+) 道", label).group(1))
+    listening.uncheck()
+    expect(summary).to_have_text(f"每日目标 20 道 · 已选 {20 - listening_units} 道")
+    listening.check()
+    expect(summary).to_have_text("每日目标 20 道 · 已选 20 道")
+    page.locator('input[name=foundation][value=vocab]').uncheck()
+    expect(summary).to_have_text("每日目标 20 道 · 已选 20 道")
+
+
 def test_daily_mobile_refresh_wrong_answers_and_legacy_progress(isolated_page, static_site):
     page = isolated_page
     enter(page, static_site, previous={"p0": {"settings": {"starts": {"listening": 0}}}})
+    page.evaluate("""() => {
+      const render = window.P0UI.render;
+      window.P0UI.render = (app, api, params) => {
+        window.testRuntimeBank = api.bank;
+        return render(app, api, params);
+      };
+    }""")
     page.get_by_role("link", name="🚀 开始今日打卡 →").click()
     expect(page.locator("#p0-weak-section")).to_be_visible()
     expect(page.locator("#p0-foundation-section")).to_be_visible()
@@ -81,10 +105,12 @@ def test_daily_mobile_refresh_wrong_answers_and_legacy_progress(isolated_page, s
     page.locator("#p0-start-checkin").click()
     expect(page.locator("#p0-answer")).to_be_visible()
     session = progress(page)["p0"]["sessions"]["2026-12-14:daily"]
-    assert [block["key"] for block in session["blocks"]] == ["forms", "logic", "open", "listening"]
+    assert {"forms", "logic", "open", "listening"} <= {block["key"] for block in session["blocks"]}
     entries = [entry for block in session["blocks"] for entry in block["entries"]]
-    assert entries
-    bank = {item["id"]: item for item in page.evaluate("window.P0Bank")}
+    bank = {item["id"]: item for item in page.evaluate("window.testRuntimeBank")}
+    answer_count = sum(len(bank[entry["itemId"]].get("fields") or [None]) for entry in entries)
+    assert answer_count == 20
+    assert len({bank[entry["itemId"]]["family"] for entry in entries}) == len(entries)
     first_answers = []
     for index, entry in enumerate(entries):
         item = bank[entry["itemId"]]
@@ -105,8 +131,13 @@ def test_daily_mobile_refresh_wrong_answers_and_legacy_progress(isolated_page, s
         page.locator("#p0-explain").click()
         if item.get("pos"):
             page.locator("select[name=pos]").select_option(item["pos"])
+        for evidence_index in item.get("required", []):
+            page.locator(f'input[name=evidence][value="{evidence_index}"]').check()
         if not item.get("options"):
             page.locator('#p0-answer input[name=answer]').fill(item["answers"][0])
+        else:
+            options = page.locator('#p0-answer input[name=answer]').all()
+            next(option for option in options if option.input_value() == item["answers"][0]).check()
         page.get_by_role("button", name="确认复盘并继续").click()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     expect(page.locator("#p0-finish")).to_have_count(0)
@@ -119,7 +150,8 @@ def test_daily_mobile_refresh_wrong_answers_and_legacy_progress(isolated_page, s
     assert saved["checkins"][0] == PROGRESS["checkins"][0]
     assert saved["vocab_mastered"] == PROGRESS["vocab_mastered"]
     assert saved["wrong_words"] == PROGRESS["wrong_words"]
-    assert saved["checkins"][-1]["score"] == f"0/{len(entries)}"
+    assert saved["checkins"][-1]["score"] == f"0/{answer_count}"
+    assert saved["checkins"][-1]["first_accuracy"] == {"correct": 0, "total": answer_count}
     assert saved["checkins"][-1]["types"] == ["vocab", "p0"]
     assert saved["streak"] == 2
     attempts = saved["p0"]["attempts"]
@@ -170,7 +202,8 @@ def test_evidence_grades_source_and_answer_separately(isolated_page, static_site
     item_id = session["blocks"][0]["entries"][0]["itemId"]
     item = page.evaluate("(id) => P0Bank.find(row => row.id === id)", item_id)
     page.locator('#p0-answer input[name=answer]').fill(item["answers"][0])
-    page.locator(f'input[name=evidence][value="{item["required"][0]}"]').check()
+    for evidence_index in item["required"][:-1]:
+        page.locator(f'input[name=evidence][value="{evidence_index}"]').check()
     page.get_by_role("button", name="锁定首次答案").click()
     saved = progress(page)["p0"]["attempts"][0]
     assert saved["firstGrade"]["answerCorrect"]
@@ -350,7 +383,7 @@ def test_p1_baseline_and_manual_observation_are_separate(isolated_page, static_s
     enter(page, static_site, "p0")
     page.locator("#p0-start-checkin").click()
     session = progress(page)["p0"]["sessions"]["2026-12-14:daily"]
-    assert session["ruleVersion"] == "p1.1"
+    assert session["ruleVersion"] == "p1.2"
     listening = next(block for block in session["blocks"] if block["key"] == "listening")
     assert listening["mode"] == "test"
     assert listening["entries"][0]["itemId"].startswith("p0-listening-l2b-")

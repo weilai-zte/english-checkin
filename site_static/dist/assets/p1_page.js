@@ -1,7 +1,9 @@
 (function () {
   'use strict';
 
-  const version = 'p1.1';
+  const version = 'p1.2';
+  const dailyTarget = 20;
+  const answerUnits = item => item.fields?.length || 1;
   const ruleFields = [
     ['minFamilies', '稳定所需独立题族', 2, 10],
     ['minAnswers', '稳定所需有效答案', 5, 50],
@@ -69,7 +71,7 @@
     const donor = priority && scheduled.find(block =>
       block.mode === 'train' && block.key !== 'listening' && block.key !== priority.track &&
       !(preferences.locked || []).includes(block.key) && block.items.length >= 2);
-    return scheduled.map(block => {
+    const blocks = scheduled.map(block => {
       const locked = (preferences.locked || []).includes(block.key);
       const adaptive = !preferences.manual && !locked && block.mode === 'train' && block.items.length;
       let items = block.items;
@@ -87,6 +89,78 @@
         (block === donor && !transfer ? '替换一项练习，优先复查重复错误。' : items[0]?.p1?.reason) || (items.length ? '保留对应专项的日常训练或验证。' : '暂无符合条件的材料。'));
       return { ...block, items, reason, budget: block.minutes, ruleVersion: version };
     });
+    if (preferences.manual) return blocks;
+    return fillDailyTarget(blocks, bank, date, attempts, cfg, profiles, preferences);
+  }
+
+  function fillDailyTarget(blocks, bank, date, attempts, cfg, profiles, preferences) {
+    const p0 = window.P0Engine;
+    const p1 = window.P1Engine;
+    const occupied = new Set();
+    let total = 0;
+    // Preserve scheduled diagnostic and verification material ahead of training.
+    for (const block of [...blocks].sort((a, b) => Number(b.mode === 'test') - Number(a.mode === 'test'))) {
+      block.items = block.items.filter(item => {
+        if (occupied.has(item.family)) return false;
+        occupied.add(item.family);
+        total += answerUnits(item);
+        return true;
+      });
+    }
+
+    // Train only at the current stage; tests remain independently scheduled.
+    // Additional tracks can supply weak-skill practice while retaining weekly rotation.
+    const tracks = ['forms', 'logic', 'evidence', 'open', 'cloze', 'wordbank', 'discourse', 'listening'];
+    const candidates = new Map();
+    for (const track of tracks) {
+      const block = blocks.find(row => row.key === track);
+      const enabled = track === 'forms' || track === 'logic' || track === 'listening'
+        ? cfg.minutes[track] > 0 : cfg.minutes.combined > 0;
+      if (!enabled || preferences.locked?.includes(track) || block?.mode === 'test' ||
+          (track === 'listening' && block?.reason?.startsWith('先用同长度'))) continue;
+      candidates.set(track, p1.rerank(p0.trainingItems(bank, track, date, attempts, cfg, bank.length), profiles));
+    }
+
+    // Explicit test and review appointments have priority over ordinary practice.
+    // Non-manual legacy minute settings may otherwise schedule more than the new target.
+    while (total > dailyTarget) {
+      const donors = blocks.filter(block => block.mode === 'train' && !preferences.locked?.includes(block.key) &&
+        block.items.length > 1 && block.items.some(item => item.practice !== 'spot-check'))
+        .sort((a, b) => b.items.length - a.items.length);
+      if (!donors.length) break;
+      const donor = donors[0];
+      const index = donor.items.findLastIndex(item => item.practice !== 'spot-check');
+      const item = donor.items.splice(index, 1)[0];
+      total -= answerUnits(item);
+      occupied.delete(item.family);
+    }
+
+    while (total < dailyTarget) {
+      const choices = [...candidates].flatMap(([track, pool]) => {
+        const item = pool.find(row => !occupied.has(row.family) && answerUnits(row) <= dailyTarget - total);
+        if (!item) return [];
+        const block = blocks.find(row => row.key === track);
+        const assigned = block?.items.reduce((sum, row) => sum + answerUnits(row), 0) || 0;
+        // A weaker skill earns additional slots, balanced against existing coverage.
+        const weight = 1 + item.p1.priority;
+        return [{ track, item, block, score: weight / (1 + assigned) }];
+      }).sort((a, b) => b.score - a.score);
+      const next = choices[0];
+      if (!next) break;
+      let block = next.block;
+      if (!block) {
+        block = { key: next.track, mode: 'train', minutes: 0, budget: 0,
+          items: [], reason: next.item.p1.reason, ruleVersion: version };
+        blocks.push(block);
+      }
+      block.items.push(next.item);
+      occupied.add(next.item.family);
+      total += answerUnits(next.item);
+    }
+    return blocks.map(block => ({
+      ...block, answerUnits: block.items.reduce((sum, item) => sum + answerUnits(item), 0),
+      dailyTarget, plannedUnits: total,
+    }));
   }
 
   function render(app, api) {
@@ -117,10 +191,11 @@
       <ul>${(report.suggestions || []).map(row => '<li>' + esc(typeof row === 'string' ? row : (row.label ? row.label + ' · ' : '') + (row.next || '')) + '</li>').join('')}</ul></section>
       <details class="card"><summary>家长记录与规则</summary>
         <form id="p1-settings"><h2>计划规则</h2>
-          <label class="p0-field">每日分钟预算<input type="number" name="minutes" min="10" max="60" value="${preferences.minutes || 25}"></label>
+          <label class="p0-field">初始编排分钟预算<input type="number" name="minutes" min="10" max="60" value="${preferences.minutes || 25}"></label>
+          <p>自动编排每日目标为 20 道，听力按空数计。分钟预算用于初始分配，自动补题后实际用时可能不同；开启手动编排后按分钟预算和原有周轮换安排。</p>
           ${ruleFields.map(([key, label, min, max]) =>
             `<label class="p0-field">${label}<input type="number" name="${key}" min="${min}" max="${max}" value="${engine.config(preferences)[key]}"></label>`).join('')}
-          <label class="p0-choice"><input name="manual" type="checkbox" ${preferences.manual ? 'checked' : ''}>手动编排，保留周轮换</label>
+          <label class="p0-choice"><input name="manual" type="checkbox" ${preferences.manual ? 'checked' : ''}>手动编排，按分钟预算保留周轮换</label>
           ${[['logic','逻辑'],['forms','词形'],['evidence','多信息整合'],['listening','听力']].map(([key,label]) =>
             `<label class="p0-choice"><input name="locked" type="checkbox" value="${key}" ${preferences.locked?.includes(key) ? 'checked' : ''}>锁定${label}的选题顺序</label>`).join('')}
           <label class="p0-field">微语篇句数<input type="number" name="microSentences" min="2" max="6" value="${preferences.microSentences || 3}"></label>
@@ -182,5 +257,5 @@
     };
   }
 
-  window.P1Page = { plan, render };
+  window.P1Page = { plan, render, answerUnits, dailyTarget };
 })();

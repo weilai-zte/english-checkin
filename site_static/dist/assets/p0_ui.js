@@ -49,6 +49,10 @@
     const sessions = state.sessions || (state.sessions = {});
     const itemsById = new Map(api.bank.map(item => [item.id, item]));
     const attemptById = new Map(attempts.map(item => [item.id, item]));
+    const answerUnits = item => item ? (window.P1Page?.answerUnits?.(item) ?? (item.fields?.length || 1)) : 1;
+    const blockItems = block => block.items || block.entries.map(entry => itemsById.get(entry.itemId));
+    const countAnswers = items => items.reduce((sum, item) => sum + answerUnits(item), 0);
+    const countBlocks = blocks => countAnswers(blocks.flatMap(blockItems));
     const subnav = '<nav class="p0-nav" aria-label="打卡导航">' +
       '<a href="#/p0">今日任务</a><a href="#/p0/history">练习记录</a>' +
       '<a href="#/p0/profile">能力画像</a><a href="#/p0/settings">训练设置</a></nav>';
@@ -219,7 +223,8 @@
             '>' + stage + '</option>').join('') + '</select></label>';
       }
       page('训练设置', '<div class="card"><form id="p0-settings"><h1>训练设置</h1>' +
-        '<p>时间预算用于分配题量。已开始的任务保留原编排。</p><fieldset><legend>弱项时间预算（分钟）</legend>' +
+        '<p>自动编排以每天 20 道专项作答题为目标，结合学习表现与时间设置调整题型比例。' +
+        '手动编排按时间预算安排练习。已开始的任务保留原编排。</p><fieldset><legend>弱项时间预算（分钟）</legend>' +
         Object.entries(settings.minutes).map(([key, value]) =>
           numberField(key, labels[key] || '当天综合', value, 0, 60)).join('') +
         '</fieldset><fieldset><legend>训练起点</legend>' +
@@ -301,6 +306,7 @@
         ...(isDaily || isOverview ? { integrated: true, foundationTypes } : {}),
         blocks: blocks.map(block => ({
           key: block.key, minutes: block.minutes, mode: block.mode, reason: block.reason, budget: block.budget,
+          dailyTarget: block.dailyTarget,
           entries: block.items.map(item => ({ itemId: item.id, practice: item.practice, p1: item.p1 }))
         }))
       };
@@ -328,16 +334,20 @@
       const blocks = session ? session.blocks : prepareBlocks();
       const locked = Boolean(session || foundation.active || foundation.legacyPending || api.checkedIn);
       const picked = session?.foundationTypes ?? ['vocab'];
+      const target = blocks.find(block => block.dailyTarget)?.dailyTarget;
+      const totalLabel = count => (target ? '每日目标 ' + target + ' 道 · ' : '') + '已选 ' + count + ' 道';
       page('每日打卡', `<form id="p0-checkin-options">
         <header class="p0-daily-header"><h1>每日打卡</h1>
           <p>${api.checkedIn ? '今日已完成打卡。' : locked ? '已开始的任务可以接着做。' : '勾选今天要做的内容，专项练习优先。'}</p></header>
         <fieldset class="card p0-daily-weak" id="p0-weak-section">
           <legend>专项练习</legend>
+          <p id="p0-selected-answers" role="status">${totalLabel(countBlocks(blocks))}</p>
+          <p class="p0-count-note">听力按作答空数计入，基础掌握另计。</p>
           ${blocks.filter(block => block.minutes || (block.entries || block.items).length).map(block => {
-            const count = (block.entries || block.items).length;
+            const count = countAnswers(blockItems(block));
             return `<label class="p0-choice"><input type="checkbox" name="weak" value="${block.key}"
               ${count ? 'checked' : ''} ${locked || !count ? 'disabled' : ''}>
-              <span>${labels[block.key]} · ${count ? count + ' 项' : '暂无待做内容'}</span></label>`;
+              <span>${labels[block.key]} · ${count ? count + ' 道' : '暂无待做内容'}</span></label>`;
           }).join('')}
         </fieldset>
         <fieldset class="card" id="p0-foundation-section">
@@ -352,7 +362,15 @@
       const form = app.querySelector('#p0-checkin-options');
       const start = form.querySelector('#p0-start-checkin');
       if (!start) return;
-      const update = () => { start.disabled = !locked && !form.querySelector('input:checked'); };
+      const update = () => {
+        start.disabled = !locked && !form.querySelector('input:checked');
+        const selected = new Set([...form.querySelectorAll('input[name=weak]:checked')].map(input => input.value));
+        const chosen = blocks.filter(block => selected.has(block.key));
+        const assigned = new Set(chosen.filter(block => block.key !== 'review').flatMap(blockItems).map(item => item?.id));
+        const count = session ? countBlocks(chosen) : countAnswers(chosen.flatMap(block => block.key === 'review'
+          ? blockItems(block).filter(item => !assigned.has(item?.id)) : blockItems(block)));
+        form.querySelector('#p0-selected-answers').textContent = totalLabel(count);
+      };
       form.addEventListener('change', update);
       update();
       form.addEventListener('submit', event => {
@@ -382,7 +400,7 @@
         '<ul class="p0-plan">' + blocks.map(block =>
           '<li><strong>' + labels[block.key] + '</strong>' +
           (block.minutes ? ' · ' + block.minutes + ' 分钟' : '') +
-          ' · ' + (block.items.length ? block.items.length + ' 题' :
+          ' · ' + (block.items.length ? countAnswers(block.items) + ' 道' :
             block.key === 'light' ? '可选自主阅读' : '暂无可做题目') + '</li>').join('') + '</ul>' +
         (blocks.some(block => block.key === 'light' && block.minutes) ?
           '<p>周日可以自主阅读英语材料，或从错题复盘中挑题复习。</p>' : '') +
@@ -398,9 +416,12 @@
     }
 
     const queue = session.blocks.flatMap((block, blockIndex) => block.entries.map(entry => ({ block, blockIndex, entry })));
+    const queueAnswers = entries => entries.reduce((sum, { entry }) => sum + answerUnits(itemsById.get(entry.itemId)), 0);
     const current = queue[session.index];
     if (!current) {
       const completed = queue.map(({ entry }) => attemptById.get(entry.attemptId)).filter(attempt => attempt?.finalGrade);
+      const completedAnswers = queueAnswers(queue.filter(({ entry }) => attemptById.get(entry.attemptId)?.finalGrade));
+      const plannedAnswers = queueAnswers(queue);
       const skipped = queue.filter(({ entry }) => entry.deferred).length;
       const independent = completed.filter(attempt =>
         !attempt.firstGrade.listening || (attempt.first.condition === 'whole' && !attempt.first.playback?.extra));
@@ -411,7 +432,7 @@
       const nextBlocks = isDaily ? [] : prepareBlocks();
       const canRepeat = nextBlocks.some(block => block.items.length);
       page(isDaily ? '弱项练习结果' : '练习完成', '<div class="card"><h1>练习完成</h1>' +
-        '<p>已完成 ' + completed.length + '/' + queue.length + ' 项' +
+        '<p>已完成 ' + completedAnswers + '/' + plannedAnswers + ' 道' +
         (total ? ' · 独立作答严格正确 ' + correct + '/' + total + ' 空或题' : '') + '</p>' +
         (skipped ? '<p>音频不可用，暂缓 ' + skipped + ' 项听力，暂缓项不计分。</p>' : '') +
         '<ul class="p0-summary">' + recordsSummary(completed) + '</ul>' +
@@ -498,10 +519,13 @@
       });
     }
     if (item.fields?.length && item.sentences?.length) {
+      const firstAnswer = queueAnswers(queue.slice(0, session.index)) + 1;
+      const lastAnswer = firstAnswer + answerUnits(item) - 1;
+      const range = firstAnswer === lastAnswer ? firstAnswer : firstAnswer + '–' + lastAnswer;
       renderListening({ item, test, attempt, draft, advance, save: () => saveSession(session),
         renderAgain, page, api, app, escape, engine, listeningResults, stage: listeningStages[item.stage] + (listeningSteps[item.step] ?
           ' · ' + listeningSteps[item.step] : ''),
-        position: (session.index + 1) + ' / ' + queue.length,
+        position: range + ' / ' + queueAnswers(queue) + ' 道',
         audio: session.audio || settings.audio, oralKey: sessionKey + ':' + session.createdAt + ':' + item.id,
         lock(started) {
           attempts.push(started);
@@ -520,7 +544,7 @@
     const showFeedback = locked && !test;
     const limit = (session.audio || settings.audio).testPlays;
     const stage = (item.track === 'logic' ? logicStages : item.track === 'listening' ? listeningStages : [])[item.stage];
-    const progress = (session.index + 1) + ' / ' + queue.length;
+    const progress = (queueAnswers(queue.slice(0, session.index)) + 1) + ' / ' + queueAnswers(queue) + ' 道';
     const feedback = !showFeedback ? '' :
       '<section class="p0-feedback"><h2>首次答案 ' + scoreText(attempt.firstGrade.correct) + '</h2><p>' +
       escape(attempt.first.answer) + '</p>' +

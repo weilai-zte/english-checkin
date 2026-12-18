@@ -279,3 +279,18 @@ def test_listening_short_checks_are_spaced_and_do_not_replace_the_main_work():
         const done = p0.correct(due[1],p0.start(due[1],{answer:'yes'},spotTime,'2026-12-15'),{answer:'yes'},spotTime);
         assert.deepEqual(training('2026-12-29',[start,done]).map(q => q.stage),[3,1]);
     """)
+
+def test_expanded_specialty_bank_has_valid_canonical_answers():
+    run_engine("""
+      const bank = require('./data/p0_bank.json');
+      assert(bank.length >= 500 && bank.length <= 600);
+      assert.equal(new Set(bank.map(item=>item.id)).size,bank.length);
+      assert.equal(new Set(bank.map(item=>item.family)).size,bank.length);
+      for(const item of bank) {
+        assert(item.answers?.length || item.fields?.length, item.id);
+        if(item.options) assert(item.answers.every(answer=>item.options.includes(answer)),item.id);
+        const response={answer:item.answers?.[0],evidence:item.required||[],pos:item.pos,
+          fieldAnswers:item.fields?.map(field=>field.answers[0])};
+        assert.equal(p0.grade(item,response).correct,true,item.id);
+      }
+    """)

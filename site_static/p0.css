@@ -36,6 +36,8 @@
 .p0-daily-title { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
 .p0-daily-title span { color: var(--text-2); font-size: .88rem; }
 .p0-daily-weak { border-top: 3px solid var(--accent); }
+.p0 #p0-selected-answers { font-weight: 650; }
+.p0-count-note { color: var(--text-2); font-size: .88rem; }
 .p0-daily-plan { display: grid; row-gap: .4rem; padding-left: 0; }
 .p0-daily-plan li { display: flex; gap: .4rem .65rem; flex-wrap: wrap; align-items: baseline; }
 .p0-daily-plan span { color: var(--text-2); font-size: .88rem; }
